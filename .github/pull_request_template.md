@@ -17,3 +17,5 @@
 ## Переобход в Вебмастере
 
 <!-- новая статья, https://probarium.ru/blog/, статьи с обратными ссылками -->
+
+После merge и выкладки эти адреса уйдут в Яндекс через IndexNow автоматически (workflow `indexnow`); проверка списка — `node scripts/indexnow.js origin/main HEAD --dry-run`.
