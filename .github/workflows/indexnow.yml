@@ -1,0 +1,103 @@
+name: indexnow
+
+# Сообщает Яндексу (IndexNow) о новых и изменённых страницах после выкладки на Timeweb.
+#   push в main     — изменённые *.html между github.event.before и github.sha (scripts/indexnow.js);
+#   workflow_dispatch — адреса вручную (urls) или все статьи блога из sitemap.xml (all_blog).
+# Сначала ждёт, пока https://probarium.ru/version.txt не станет равен коммиту (раз в 60 с, до 40 минут):
+# Яндекс должен прийти уже за новой версией страницы. Не дождались — предупреждение, ничего не отправляем.
+# Ошибки IndexNow не роняют этот workflow и никак не влияют на deploy-dist.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Адреса через пробел или с новой строки (https://probarium.ru/... или blog/<slug>/index.html). Пусто — не используется.'
+        required: false
+        default: ''
+      all_blog:
+        description: 'Отправить все статьи блога из sitemap.xml'
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: 'Только показать адреса, ничего не отправлять'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Коммиты before / after
+        id: rev
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          AFTER="${GITHUB_SHA}"
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              BEFORE="$(git rev-parse HEAD~1)"
+            elif ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$BEFORE" || BEFORE="$(git rev-parse HEAD~1)"
+            fi
+          fi
+          echo "before=${BEFORE}" >> "$GITHUB_OUTPUT"
+          echo "after=${AFTER}" >> "$GITHUB_OUTPUT"
+          echo "before=${BEFORE:-—} after=${AFTER}"
+
+      - name: Ожидание выкладки (version.txt = коммит)
+        id: wait
+        env:
+          SHA: ${{ steps.rev.outputs.after }}
+        run: |
+          for i in $(seq 1 40); do
+            v="$(curl -fsS -m 20 "https://probarium.ru/version.txt?t=$(date +%s)" 2>/dev/null || true)"
+            if [ "$v" = "$SHA" ]; then echo "Выложено: ${SHA:0:7} (попытка $i)"; echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "ждём ($i/40): на сайте '${v:0:7}', нужен ${SHA:0:7}"
+            sleep 60
+          done
+          echo "::warning title=IndexNow::За 40 минут probarium.ru/version.txt не стал равен ${SHA:0:7} — адреса не отправлены"
+          echo "ok=0" >> "$GITHUB_OUTPUT"
+
+      - name: IndexNow
+        if: steps.wait.outputs.ok == '1'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ steps.rev.outputs.before }}
+          AFTER: ${{ steps.rev.outputs.after }}
+          URLS: ${{ github.event.inputs.urls }}
+          ALL_BLOG: ${{ github.event.inputs.all_blog }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          DRY=""; [ "$DRY_RUN" = "true" ] && DRY="--dry-run"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            if [ "$ALL_BLOG" = "true" ]; then
+              node scripts/indexnow.js --all-blog $DRY
+            elif [ -n "$(echo "$URLS" | tr -d '[:space:]')" ]; then
+              # shellcheck disable=SC2086
+              node scripts/indexnow.js $DRY --files $(echo "$URLS" | tr ',\n' '  ')
+            else
+              echo "::warning title=IndexNow::Не заданы ни urls, ни all_blog — нечего отправлять"
+            fi
+          else
+            node scripts/indexnow.js "$BEFORE" "$AFTER" $DRY
+          fi
