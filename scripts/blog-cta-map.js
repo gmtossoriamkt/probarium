@@ -90,6 +90,7 @@ const CLUSTER_OF = {
   'klinicheskaya-ocenka-ili-ki': 'forms',
   'ki-dlya-analoga': 'forms',
   'priznanie-zarubezhnyh-ki-medizdeliya': 'forms',
+  'dostatochno-li-zarubezhnyh-dannyh-dlya-registracii': 'forms',
   'dizajn-klinicheskogo-issledovaniya-medizdeliya-vidy': 'forms',
   'kriterii-vklyucheniya-isklyucheniya-ki': 'forms',
   'konechnye-tochki-ki-medizdeliya-kak-vybrat': 'forms',

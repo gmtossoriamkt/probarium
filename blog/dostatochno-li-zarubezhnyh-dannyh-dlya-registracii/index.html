@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C232E">
+<title>Достаточно ли зарубежных данных для регистрации в РФ</title>
+<meta name="description" content="Как проверить, хватит ли зарубежных клинических данных медизделия: матрица «утверждение — доказательство — пробел», качество исследований, три исхода.">
+<link rel="canonical" href="https://probarium.ru/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Достаточно ли зарубежных данных для регистрации в РФ">
+<meta property="og:description" content="Как проверить, хватит ли зарубежных клинических данных медизделия: матрица «утверждение — доказательство — пробел», качество исследований, три исхода.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://probarium.ru/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/">
+<meta property="og:image" content="https://probarium.ru/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Probarium">
+<meta property="article:published_time" content="2026-11-30T10:00:00+03:00">
+<meta property="article:modified_time" content="2026-11-30T10:00:00+03:00">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --blue-deep:#0F2A4D;
+  --blue-sky:#378ADD;
+  --blue-pale:#E6F1FB;
+  --gold:#B3701A;
+  --gold-pale:#FFFFFF;
+  --graphite:#2C2C2A;
+  --gray-text:#5F5E5A;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --border:#DCE2E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--graphite);background:var(--bg);line-height:1.6;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--blue-deep);font-weight:700;line-height:1.25;}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.skip-link{position:absolute;top:-40px;left:8px;background:var(--blue-deep);color:#fff;padding:8px 14px;border-radius:6px;z-index:100;}
+.skip-link:focus{top:8px;}
+
+header.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--blue-deep);font-family:'Space Grotesk',Arial,sans-serif;}
+.logo svg{flex-shrink:0;}
+nav.main-nav ul{list-style:none;display:flex;gap:28px;}
+nav.main-nav a{font-size:14px;font-weight:500;color:var(--graphite);}
+nav.main-nav a:hover, nav.main-nav a:focus-visible{color:var(--blue-deep);}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;}
+.btn-primary{background:var(--gold);color:var(--gold-pale);}
+.btn-primary:hover, .btn-primary:focus-visible{background:#9E620F;}
+.btn-outline{background:transparent;color:var(--blue-deep);border-color:var(--blue-deep);}
+.btn-outline:hover, .btn-outline:focus-visible{background:var(--blue-pale);}
+.header-cta{font-size:13px;padding:10px 18px;}
+
+.breadcrumbs{padding:16px 0 0;font-size:13px;color:var(--gray-text);}
+.breadcrumbs a{color:var(--blue-sky);}
+.breadcrumbs span[aria-current]{color:var(--graphite);}
+
+.page-intro{padding:28px 0 20px;}
+.page-intro h1{font-size:32px;max-width:760px;margin-bottom:16px;}
+.page-intro p.lead{font-size:16px;color:var(--gray-text);max-width:680px;margin-bottom:24px;}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+section{padding:48px 0;}
+.section-head{max-width:680px;margin:0 0 28px;}
+.section-head h2{font-size:24px;margin-bottom:8px;}
+.section-head p{color:var(--gray-text);font-size:14px;}
+
+details.faq-item{background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;margin-bottom:10px;}
+details.faq-item summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary::after{content:'+';float:right;font-weight:400;color:var(--blue-sky);}
+details.faq-item[open] summary::after{content:'\2212';}
+details.faq-item p{margin-top:10px;font-size:14px;color:var(--gray-text);}
+
+.final-cta{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px;
+  display:flex;gap:40px;flex-wrap:wrap;}
+.final-cta .copy{flex:1;min-width:260px;}
+.final-cta .copy h2{font-size:24px;margin-bottom:10px;}
+.final-cta .copy p{color:var(--gray-text);font-size:14px;max-width:400px;}
+.final-cta form{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;}
+.final-cta input, .final-cta select, .final-cta textarea{
+  padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--gray-text);}
+.consent input{width:16px;height:16px;margin-top:2px;flex-shrink:0;padding:0;}
+@media (max-width:374px){
+  .final-cta{padding:24px;}
+  .final-cta .copy,.final-cta form{min-width:0;flex-basis:100%;}
+}
+
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.related-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:14px;font-weight:600;color:var(--blue-deep);}
+.related-card:hover{border-color:var(--blue-sky);}
+
+footer{background:var(--white);border-top:1px solid var(--border);padding:40px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px;}
+.footer-col h3{font-size:13px;color:var(--graphite);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:13px;color:var(--gray-text);}
+.footer-col a:hover{color:var(--blue-deep);}
+.footer-col li.footer-social{display:flex;gap:12px;margin-top:14px;}
+.footer-col .footer-social a{display:inline-flex;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease;}
+.footer-col .footer-social a:hover,.footer-col .footer-social a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--gold);}
+@media (prefers-reduced-motion:reduce){.footer-col .footer-social a{transition:none;}.footer-col .footer-social a:hover{transform:none;}}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray-text);}
+
+@media (max-width:820px){
+  nav.main-nav{display:none;}
+  .page-intro h1{font-size:26px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0;}
+.burger span{display:block;width:100%;height:2.5px;background:var(--blue-deep);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:2px;background:var(--white);border-top:1px solid var(--border);padding:8px 24px 20px;}
+.mobile-nav a{padding:13px 0;font-size:15px;font-weight:500;color:var(--graphite);border-bottom:1px solid var(--border);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav.open{display:flex;}
+body.nav-open{overflow:hidden;}
+.logo svg{flex-shrink:0;}
+@media (max-width:1100px){
+  nav.main-nav{display:none;}
+  .header-cta{display:none;}
+  .burger{display:flex;}
+}
+
+.article-body{max-width:760px;}
+.article-body h2{font-size:22px;margin:32px 0 14px;}
+.article-body h3{font-size:17px;margin:22px 0 8px;color:var(--blue-deep);}
+.article-body p{font-size:15px;color:var(--graphite);margin-bottom:14px;}
+.article-body p.lead-note{font-size:13px;color:var(--gray-text);font-style:italic;margin-bottom:24px;}
+.article-body ul, .article-body ol{margin:0 0 16px 20px;font-size:15px;color:var(--graphite);}
+.article-body li{margin-bottom:8px;}
+.article-body strong{color:var(--blue-deep);}
+.article-body a.inline-link{color:var(--blue-sky);text-decoration:underline;}
+.article-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray-text);margin-bottom:8px;}
+.article-meta span{background:var(--blue-pale);color:#0C447C;padding:3px 10px;border-radius:12px;font-weight:600;}
+.warn-box{background:#FFF4E5;border:1px solid #F0C888;border-left:4px solid var(--gold);border-radius:8px;
+  padding:16px 20px;margin:8px 0 20px;}
+.warn-box strong{display:block;color:#9E620F;margin-bottom:6px;font-size:14px;}
+.warn-box p{font-size:14px;color:var(--graphite);margin-bottom:0;}
+.chain-box{background:var(--blue-pale);border:1px solid #C7DEF3;border-radius:8px;padding:16px 20px;margin:8px 0 20px;font-size:14px;}
+.article-body table{width:100%;border-collapse:collapse;font-size:14px;margin:0;}
+.article-body th, .article-body td{border:1px solid var(--border);padding:10px 12px;text-align:left;}
+.article-body th{background:var(--blue-pale);color:var(--blue-deep);font-weight:600;}
+.article-body table + p{margin-top:-6px;}
+.table-wrap{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch;}
+.table-wrap table{min-width:520px;}
+.article-body blockquote{border-left:4px solid var(--blue-sky);background:var(--blue-pale);border-radius:0 8px 8px 0;padding:12px 18px;margin:8px 0 18px;font-size:15px;color:var(--graphite);font-style:italic;}
+</style>
+<link rel="stylesheet" href="/assets/css/header-fx.css">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/modern.css">
+<script defer src="/assets/modern.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<!--pb:header-->
+<header class="site-header">
+  <div class="container header-row pb-hdr">
+    <a href="/" class="logo" aria-label="Probarium, на главную">
+      <svg width="44" height="44" viewBox="0 0 60 60" role="img" aria-hidden="true">
+        <path d="M15,18 C15,26 27,26 27,34 C27,42 15,42 15,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M27,18 C27,26 15,26 15,34 C15,42 27,42 27,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="21" cy="26" r="3.4" fill="#B3701A"/><circle cx="21" cy="34" r="3.4" fill="#B3701A"/><circle cx="21" cy="42" r="3.4" fill="#B3701A"/>
+      </svg>
+      Probarium
+    </a>
+    <div class="pb-hdr-contacts">
+      <a class="pb-hdr-tel" href="tel:+79853169104" data-ym-goal="phone_click" aria-label="Позвонить: +7 985 316-91-04"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="pb-hdr-text">+7 985 316-91-04</span></a>
+      <a class="pb-hdr-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span class="pb-hdr-text">info@probarium.ru</span></a>
+      <a class="pb-hdr-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX"></a>
+    </div>
+    <a href="/kontakty/" class="btn btn-primary header-cta">Оставить заявку</a>
+    <button type="button" class="pb-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pbMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="pb-menu-backdrop" hidden></div>
+<div class="pb-menu" id="pbMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <div class="pb-menu-top">
+    <button type="button" class="pb-menu-close" aria-label="Закрыть меню"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="pb-menu-body">
+    <nav class="pb-menu-nav" aria-label="Основная навигация">
+      <ul>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccServices">Услуги <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccServices" hidden>
+            <li><a class="pb-sub-link" href="/klinicheskie-ispytaniya-medizdeliy/">Клинические испытания МИ<small>Анализ данных, с участием человека, ИВД</small></a></li>
+            <li><a class="pb-sub-link" href="/doklinicheskie-issledovaniya/">Доклиника и токсикология<small>Биосовместимость, GLP</small></a></li>
+            <li><a class="pb-sub-link" href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания<small>Включая электробезопасность, ЭМС, ПО</small></a></li>
+            <li><a class="pb-sub-link" href="/registraciya-medizdeliy/">Регистрация МИ<small>РФ и ЕАЭС</small></a></li>
+            <li><a class="pb-sub-link" href="/razrabotka-dokumentatsii/">Разработка документации<small>Протоколы, отчёты, досье</small></a></li>
+            <li><a class="pb-sub-link" href="/uslugi/">Все услуги</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/dorozhnaya-karta/">Как мы работаем</a></li>
+        <li><a class="pb-menu-link" href="/kejsy/">Кейсы</a></li>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccKnowledge">База знаний <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccKnowledge" hidden>
+            <li><a class="pb-sub-link" href="/npa/">НПА и стандарты</a></li>
+            <li><a class="pb-sub-link" href="/biblioteka/">Библиотека</a></li>
+            <li><a class="pb-sub-link" href="/blog/">Блог</a></li>
+            <li><a class="pb-sub-link" href="/glossariy/">Глоссарий</a></li>
+            <li><a class="pb-sub-link" href="/faq/">Вопросы и ответы</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/o-kompanii/">О компании</a></li>
+        <li><a class="pb-menu-link" href="/kontakty/">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="pb-menu-foot">
+      <div class="pb-menu-contacts">
+        <a class="pb-menu-tel" href="tel:+79853169104" data-ym-goal="phone_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 985 316-91-04</span></a>
+        <a class="pb-menu-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span>info@probarium.ru</span></a>
+      </div>
+      <div class="pb-menu-msg">
+        <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="pb-msg"><svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" class="pb-msg"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX" loading="lazy"></a>
+      </div>
+      <a href="/kontakty/" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
+    </div>
+  </div>
+</div>
+<!--/pb:header-->
+<main id="main">
+
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки">
+    <a href="/">Главная</a> / <a href="/blog/">Блог</a> / <span aria-current="page">Достаточность зарубежных данных</span>
+  </nav>
+
+  <div class="container page-intro">
+    <div class="article-meta"><span>Клинические испытания медизделий</span><span>9 мин чтения</span><span>30 ноября 2026</span></div>
+    <p style="font-size:13px;color:var(--gray-text);margin-bottom:16px;">Автор: <strong style="color:var(--blue-deep);">Артемий-Татуш Танделов</strong>, генеральный директор Probarium</p>
+    <h1>Достаточно ли зарубежных данных для регистрации в РФ: как оценить</h1>
+    <p class="lead">У производителя есть зарубежные отчёты о клинических исследованиях, публикации и данные пострегистрационного наблюдения. Прежде чем передавать их в российскую медицинскую организацию, стоит честно ответить на один вопрос: подтверждают ли эти данные всё, что написано в документации на изделие. Ниже — пошаговая проверка: матрица «утверждение — доказательство — пробел — действие», оценка качества каждого исследования, проверка покрытия и три возможных исхода.</p>
+  </div>
+
+  <section>
+    <div class="container article-body">
+
+<!--enh:toc-->
+      <details class="toc" open>
+        <summary>Содержание</summary>
+        <ol>
+          <li><a href="#sut-v-chetyreh-predlozheniyah">Суть в четырёх предложениях</a></li>
+          <li><a href="#pravovaya-ramka-v-odnom-abzace">Правовая рамка в одном абзаце</a></li>
+          <li><a href="#chto-imenno-proveryaet-medicinskaya-organizaciya">Что именно проверяет медицинская организация</a></li>
+          <li><a href="#shag-1-razlozhite-dokumentaciyu-na-utverzhdeniya">Шаг 1. Разложите документацию на утверждения</a></li>
+          <li><a href="#shag-2-zapolnite-matricu-dostatochnosti">Шаг 2. Заполните матрицу достаточности</a></li>
+          <li><a href="#shag-3-ocenite-kachestvo-kazhdogo-issledovaniya">Шаг 3. Оцените качество каждого исследования</a></li>
+          <li><a href="#shag-4-proverte-pokrytie">Шаг 4. Проверьте покрытие</a></li>
+          <li><a href="#shag-5-tri-ishoda-ocenki">Шаг 5. Три исхода оценки</a></li>
+          <li><a href="#chek-list-pered-podachey-v-medicinskuyu-organiza">Чек-лист перед подачей в медицинскую организацию</a></li>
+          <li><a href="#tipichnye-oshibki">Типичные ошибки</a></li>
+          <li><a href="#chastye-voprosy">Частые вопросы</a></li>
+          <li><a href="#normativnaya-baza">Нормативная база</a></li>
+        </ol>
+      </details>
+<!--/enh:toc-->
+
+
+      <h2 id="sut-v-chetyreh-predlozheniyah">Суть в четырёх предложениях</h2>
+
+      <p>Числового порога достаточности зарубежных данных в национальных нормах нет: медицинская организация оценивает полноту и достаточность представленных документов и определяет, подтверждают ли они назначение, показания и характеристики, заявленные в документации на изделие (приказ Минздрава № 421н, п. 39 «а», 40). Поэтому данные оцениваются не «в целом», а по каждому утверждению документации: какое показание, характеристика или группа пациентов чем подтверждены и где пробел. Каждое исследование проверяется отдельно — дизайн, выборка, конечные точки, срок наблюдения, полнота отчёта, возможность проверки и то, на той ли модели и версии оно проведено. Итог — один из трёх исходов: данных хватает для испытаний в форме анализа и оценки клинических данных, часть показаний лучше убрать из документации или нужны испытания с участием человека.</p>
+
+      <p>Правовая рамка — почему зарубежное исследование не засчитывается автоматически, но входит в исходные документы, и чем отличается подход ЕАЭС, — разобрана в опорной статье <a href="/blog/priznanie-zarubezhnyh-ki-medizdeliya/">«Признание зарубежных КИ медизделия в России»</a>. Здесь — практика проверки собственного пакета. Отбор публикаций описан отдельно в материале <a href="/blog/literatura-dlya-klinicheskoy-ocenki-medizdeliya/">о литературе для клинической оценки</a>, а поиск пробелов под правила Союза — в статье <a href="/blog/gap-analiz-klinicheskoj-chasti-dosye-eaes/">о гэп-анализе клинической части досье под ЕАЭС</a>.</p>
+
+      <h2 id="pravovaya-ramka-v-odnom-abzace">Правовая рамка в одном абзаце</h2>
+
+      <p>По национальной процедуре клинические испытания проводит медицинская организация, а сведения о клиническом применении изделия, в том числе за пределами России, — обзоры, отчёты, публикации, анализ риска — заявитель передаёт ей вместе с заявлением; документы на иностранном языке представляются с заверенным переводом (приказ № 421н, п. 32 «б»). Испытания с участием человека проводятся в случаях, перечисленных в п. 31, в том числе если анализ и оценка клинических данных не подтвердили эффективность и безопасность (подп. «д»); в остальных случаях — посредством анализа и оценки клинических данных. Значит, достаточность зарубежных данных решает вопрос только тогда, когда других оснований п. 31 — нового вида изделия, новых материалов, изменений конструкции, расширения показаний и т. д. — нет. Поэтому начинайте оценку с проверки этих оснований: если одно из них есть, данные пойдут на обоснование программы испытаний, а не вместо них.</p>
+
+      <h2 id="chto-imenno-proveryaet-medicinskaya-organizaciya">Что именно проверяет медицинская организация</h2>
+
+      <p>Приказ № 421н не задаёт для клинических данных количественных критериев, но прямо называет, что определяется в ходе испытаний. Результаты считаются отрицательными, если не выполнено хотя бы одно из условий п. 41 — поэтому каждое из них стоит превратить в вопрос к своему пакету.</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Что определяется по приказу № 421н</th><th>Вопрос к вашим зарубежным данным</th></tr>
+        <tr><td>Полнота и достаточность сведений и документов, представленных заявителем (п. 39 «а»)</td><td>Есть ли полные отчёты и протоколы, а не только рефераты? Переведены ли ключевые документы?</td></tr>
+        <tr><td>Соответствие документации назначению и показаниям к применению (п. 40 «б», 41 «б»)</td><td>Покрыто ли каждое показание и каждая группа пациентов из инструкции хотя бы одним исследованием?</td></tr>
+        <tr><td>Полнота и достоверность заявленных характеристик (п. 40 «в», 41 «в»)</td><td>Подтверждены ли клинически значимые характеристики — точность, срок применения, заявленные преимущества?</td></tr>
+        <tr><td>Качество, эффективность и безопасность применения (п. 40 «г», 41 «г»)</td><td>Есть ли данные по клинически значимым конечным точкам и полный учёт нежелательных событий?</td></tr>
+        <tr><td>Сведения о корректирующих действиях, приостановлении применения, изъятиях и отзывах (п. 39 «б»)</td><td>Собраны ли зарубежные отзывы, уведомления о безопасности и принятые меры?</td></tr>
+        <tr><td>Анализ литературы, соотнесённой с назначением и методом использования (п. 39 «в»)</td><td>Относятся ли публикации именно к вашему изделию и заявленному способу применения?</td></tr>
+      </table>
+      </div>
+
+      <p>Главный вывод: достаточность измеряется против вашей собственной документации. Те же данные могут быть достаточны для узкой инструкции и недостаточны для широкой.</p>
+
+      <h2 id="shag-1-razlozhite-dokumentaciyu-na-utverzhdeniya">Шаг 1. Разложите документацию на утверждения</h2>
+
+      <p>Выпишите из эксплуатационной и технической документации всё, что требует клинического подтверждения. Каждое утверждение — отдельная строка будущей матрицы:</p>
+
+      <ul>
+        <li>назначение и каждое показание к применению по отдельности;</li>
+        <li>противопоказания и ограничения;</li>
+        <li>группы пациентов: возраст, тяжесть состояния, анатомические особенности, особые группы;</li>
+        <li>пользователь и условия применения (стационар, амбулаторно, на дому);</li>
+        <li>клинически значимые характеристики и заявленные преимущества;</li>
+        <li>длительность применения или контакта с организмом;</li>
+        <li>модели, исполнения и версии программного обеспечения, если их несколько.</li>
+      </ul>
+
+      <p>Формулировки берите дословно из проекта документации, которая пойдёт в досье. Если инструкция ещё не готова — сначала зафиксируйте её проект: иначе оценивать нечего.</p>
+
+      <h2 id="shag-2-zapolnite-matricu-dostatochnosti">Шаг 2. Заполните матрицу достаточности</h2>
+
+      <p>Для каждого утверждения укажите, какие данные его подтверждают, насколько полно, где пробел и что с ним делать. Ниже — шаблон с условным примером заполнения (не реальное изделие):</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Утверждение в документации</th><th>Чем подтверждается</th><th>Покрытие</th><th>Пробел</th><th>Действие</th></tr>
+        <tr><td>Основное показание</td><td>Многоцентровое исследование: протокол, полный отчёт; две полнотекстовые публикации</td><td>Все модели в заявлении, взрослые пациенты</td><td>Нет</td><td>—</td></tr>
+        <tr><td>Дополнительное показание</td><td>Серия случаев, доступен только реферат</td><td>Одна модель</td><td>Нет полного текста, мало данных о безопасности</td><td>Получить полный текст или отчёт; иначе — исключить показание</td></tr>
+        <tr><td>Применение у детей</td><td>Данных нет</td><td>—</td><td>Полный</td><td>Исключить из инструкции или планировать испытание с участием человека</td></tr>
+        <tr><td>Длительность применения</td><td>Исследования с наблюдением короче заявленного срока</td><td>Частичное</td><td>Нет данных о поздних осложнениях</td><td>Данные пострегистрационного наблюдения и регистров или корректировка формулировки</td></tr>
+        <tr><td>Новая версия ПО</td><td>Исследования на предыдущей версии</td><td>Частичное</td><td>Не обосновано, что изменения не влияют на клиническое применение</td><td>Анализ различий версий; при влиянии на назначение — новые данные</td></tr>
+      </table>
+      </div>
+
+      <p>В колонке «Чем подтверждается» указывайте конкретный документ и страницу — это пригодится и медицинской организации, и при ответе на замечания экспертизы.</p>
+
+      <h2 id="shag-3-ocenite-kachestvo-kazhdogo-issledovaniya">Шаг 3. Оцените качество каждого исследования</h2>
+
+      <p>Количество исследований не заменяет их качества. Каждый источник из матрицы проверьте по семи критериям. Ориентир для неопубликованных исследований — международный стандарт ISO 14155 (не нормативный акт РФ).</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Критерий</th><th>Что проверить</th><th>Красный флаг</th></tr>
+        <tr><td>Дизайн</td><td>Сравнительное, одногрупповое, ретроспективное; отвечает ли дизайн на вопрос, который вы им закрываете</td><td>Ретроспективный обзор без описания отбора случаев</td></tr>
+        <tr><td>Выборка</td><td>Размер и его обоснование; критерии включения совпадают с заявленной популяцией</td><td>Выборка без расчёта; популяция уже заявленной</td></tr>
+        <tr><td>Конечные точки</td><td>Клинически значимые, заданы заранее, связаны с показанием</td><td>Только технические показатели или точки выбраны после анализа</td></tr>
+        <tr><td>Срок наблюдения</td><td>Соизмерим с длительностью применения и временем развития осложнений</td><td>Наблюдение короче заявленного срока применения</td></tr>
+        <tr><td>Полнота отчёта</td><td>Протокол, полный отчёт, статистика, все нежелательные события и выбывшие</td><td>Только реферат, постер или презентация</td></tr>
+        <tr><td>Верифицируемость</td><td>Одобрение этического комитета, перечень центров, регистрация исследования, доступ к первичным данным</td><td>Невозможно установить, кто, где и когда проводил</td></tr>
+        <tr><td>Изделие</td><td>Модель, версия ПО, материалы и комплектация как в российском досье</td><td>Исследование на предыдущем поколении без анализа различий</td></tr>
+      </table>
+      </div>
+
+      <p>Исследование с красным флагом не обязательно выбрасывать: оно может служить вспомогательным источником. Но закрывать им ключевое утверждение матрицы рискованно. Если данные получены для другого изделия, сначала нужно <a href="/blog/obosnovanie-ekvivalentnosti-medizdeliya/">обосновать эквивалентность</a>.</p>
+
+      <h2 id="shag-4-proverte-pokrytie">Шаг 4. Проверьте покрытие</h2>
+
+      <p>Качественные исследования ещё не значат, что покрыто всё. Пройдите по пяти срезам:</p>
+
+      <ul>
+        <li><strong>Модели и версии.</strong> Для каждой модели и исполнения в заявлении — собственные данные или обоснование, что различия не влияют на безопасность и эффективность.</li>
+        <li><strong>Показания.</strong> Ни одно показание из инструкции не должно опираться только на общие рассуждения или данные о другом показании.</li>
+        <li><strong>Группы пациентов.</strong> Возраст, тяжесть, сопутствующие состояния; особые группы — только если они действительно входили в исследования. Переносимость результатов на российскую практику — отдельный вопрос, его стоит разобрать с медицинской организацией заранее.</li>
+        <li><strong>Безопасность.</strong> Нежелательные события из исследований плюс жалобы, данные пострегистрационного наблюдения, отзывы и корректирующие действия за рубежом — медицинская организация оценивает их по п. 39 «б» приказа № 421н.</li>
+        <li><strong>Сопоставимые изделия.</strong> Приказ предусматривает анализ и оценку сведений о взаимозаменяемых медицинских изделиях (п. 39 «ж») — подготовьте сравнение, а не оставляйте его на усмотрение медицинской организации.</li>
+      </ul>
+
+      <h2 id="shag-5-tri-ishoda-ocenki">Шаг 5. Три исхода оценки</h2>
+
+      <p>По итогам матрицы пакет попадает в один из трёх сценариев. Решение о форме испытаний принимается не в одиночку: программу испытаний медицинская организация составляет совместно с заявителем (приказ № 421н, п. 34), поэтому матрицу стоит обсудить с ней до подачи заявления.</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Исход</th><th>Когда</th><th>Что дальше</th></tr>
+        <tr><td>Данных хватает</td><td>Все утверждения покрыты проверяемыми исследованиями, оснований п. 31 приказа № 421н нет</td><td>Испытания в форме анализа и оценки клинических данных: обзор данных, анализ риска, заверенные переводы, выбор медицинской организации</td></tr>
+        <tr><td>Сузить показания</td><td>Пробелы по отдельным показаниям, группам или моделям, а испытание ради них не оправдано</td><td>Скорректировать документацию до подачи. Расширение показаний позже само станет основанием для испытаний с участием человека (п. 31 «г»)</td></tr>
+        <tr><td>Нужны испытания с участием человека</td><td>Пробел по основному показанию, данные непроверяемы или есть иное основание п. 31</td><td>Зарубежные данные — основа программы: <a href="/blog/konechnye-tochki-ki-medizdeliya-kak-vybrat/">конечные точки</a>, расчёт выборки, критерии включения; разрешение и совет по этике — по применимости</td></tr>
+      </table>
+      </div>
+
+      <p>Второй исход часто оказывается самым быстрым путём к регистрации: узкая, но полностью подтверждённая инструкция лучше широкой, по которой результат испытаний окажется отрицательным.</p>
+
+      <h2 id="chek-list-pered-podachey-v-medicinskuyu-organiza">Чек-лист перед подачей в медицинскую организацию</h2>
+
+      <ol>
+        <li>Проект эксплуатационной документации зафиксирован, утверждения выписаны построчно.</li>
+        <li>Проверено, нет ли оснований для испытаний с участием человека по п. 31 приказа № 421н, кроме недостатка данных.</li>
+        <li>Для каждого утверждения в матрице указан конкретный источник со ссылкой на страницу.</li>
+        <li>По ключевым утверждениям есть полные отчёты или полнотекстовые публикации, а не рефераты.</li>
+        <li>Каждое исследование оценено по дизайну, выборке, конечным точкам, сроку наблюдения, полноте и верифицируемости.</li>
+        <li>Для всех моделей и версий есть данные или обоснование, что различия не влияют на применение.</li>
+        <li>Собраны сведения о жалобах, отзывах, корректирующих действиях и уведомлениях о безопасности за рубежом.</li>
+        <li>Подготовлено сравнение с взаимозаменяемыми изделиями.</li>
+        <li>Пробелы закрыты одним из способов: дополнительный источник, сужение формулировки или план испытаний.</li>
+        <li>Заказаны заверенные переводы документов на иностранном языке.</li>
+      </ol>
+
+      <h2 id="tipichnye-oshibki">Типичные ошибки</h2>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Ошибка</th><th>Чем грозит</th><th>Как правильно</th></tr>
+        <tr><td>Оценивать данные «в целом», без привязки к инструкции</td><td>Пробелы по отдельным показаниям всплывают в ходе испытаний</td><td>Матрица по каждому утверждению документации</td></tr>
+        <tr><td>Считать, что много публикаций — значит достаточно</td><td>Публикации о других моделях или способах применения не закрывают ваши утверждения</td><td>Проверять соотнесённость с назначением и методом использования</td></tr>
+        <tr><td>Закрывать ключевое показание рефератом</td><td>Данные признают неполными</td><td>Полный отчёт, протокол или полнотекстовая публикация</td></tr>
+        <tr><td>Игнорировать срок наблюдения</td><td>Не подтверждена безопасность на заявленный срок применения</td><td>Добавить данные наблюдения или скорректировать формулировку</td></tr>
+        <tr><td>Оставить в инструкции показания «на будущее»</td><td>Отрицательный результат или испытания с участием человека</td><td>Сузить показания до подтверждённых, расширять — отдельным этапом</td></tr>
+        <tr><td>Не раскрыть зарубежные отзывы</td><td>Потеря доверия, вопросы экспертизы</td><td>Раскрыть и показать принятые меры</td></tr>
+      </table>
+      </div>
+
+      <h2 id="chastye-voprosy">Частые вопросы</h2>
+
+      <details class="faq-item"><summary>Есть ли норматив, сколько зарубежных исследований достаточно для регистрации?</summary><p>Нет. Приказ № 421н не задаёт числовых порогов: медицинская организация оценивает полноту и достаточность документов и то, подтверждают ли они назначение, показания и характеристики изделия.</p></details>
+      <details class="faq-item"><summary>Можно ли обойтись без испытаний с участием человека, если зарубежных данных много?</summary><p>Только если данные подтверждают эффективность и безопасность по всем заявленным утверждениям и нет других оснований из п. 31 приказа № 421н — например, нового вида изделия или новых материалов. Иначе данные используются для обоснования программы испытаний.</p></details>
+      <details class="faq-item"><summary>Что делать, если данные покрывают не все показания?</summary><p>Либо исключить неподтверждённые показания из документации до подачи, либо планировать испытания с участием человека по этим показаниям. Учтите, что последующее расширение показаний само является основанием для таких испытаний.</p></details>
+      <details class="faq-item"><summary>Подойдут ли исследования на предыдущей модели?</summary><p>Подойдут, если обосновано, что различия между моделями не влияют на безопасность и эффективность. Если изменения затрагивают назначение или принцип действия, данных о предыдущей модели обычно недостаточно.</p></details>
+      <details class="faq-item"><summary>Нужно ли раскрывать зарубежные отзывы и уведомления о безопасности?</summary><p>Да. Медицинская организация оценивает сведения о корректирующих действиях, приостановлении применения, изъятиях и отзывах изделия, поэтому их лучше раскрыть сразу вместе с принятыми мерами.</p></details>
+
+      <h2 id="normativnaya-baza">Нормативная база</h2>
+
+      <ul>
+        <li>Приказ Минздрава России от 13.05.2026 № 421н «Об утверждении Порядка проведения оценки соответствия медицинских изделий в форме технических испытаний, токсикологических исследований, клинических испытаний в целях государственной регистрации медицинских изделий» (действует с 01.09.2026): п. 30, 31, 32 «б», 34, 39 «а», «б», «в», «ж», 40, 41.</li>
+        <li>Постановление Правительства РФ от 30.11.2024 № 1684 «Об утверждении Правил государственной регистрации медицинских изделий» — общие положения о клинических испытаниях (подробно — в <a href="/blog/priznanie-zarubezhnyh-ki-medizdeliya/">опорной статье</a>).</li>
+        <li>ISO 14155 — международный стандарт, ориентир; не нормативный акт РФ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="related-h2" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head"><h2 id="related-h2">Смежные разделы</h2></div>
+      <div class="related-grid">
+        <a class="related-card" href="/blog/priznanie-zarubezhnyh-ki-medizdeliya/">Признание зарубежных КИ медизделия в России</a>
+        <a class="related-card" href="/blog/literatura-dlya-klinicheskoy-ocenki-medizdeliya/">Какие литературные данные примет экспертиза</a>
+        <a class="related-card" href="/blog/obosnovanie-ekvivalentnosti-medizdeliya/">Обоснование эквивалентности</a>
+        <a class="related-card" href="/blog/nuzhny-li-ki/">Нужны ли клинические испытания вашему медизделию</a>
+        <a class="related-card" href="/blog/gap-analiz-klinicheskoj-chasti-dosye-eaes/">Гэп-анализ клинической части досье под ЕАЭС</a>
+      </div>
+    </div>
+  </section>
+
+<!--enh:next-->
+  <section class="next-steps" aria-labelledby="next-h2">
+    <div class="container">
+      <h2 id="next-h2">Что делать дальше</h2>
+      <div class="next-grid">
+        <div class="next-card"><h3>Подобрать форму испытаний</h3><p>Ответьте на три вопроса об изделии — определитель подскажет рекомендуемую форму.</p><a href="/podbor-ispytaniy/" class="btn btn-outline" data-goal="forms_from_article">Пройти определитель</a></div>
+        <div class="next-card"><h3>Рассчитать стоимость</h3><p>Ориентировочный расчёт по направлению испытаний — в калькуляторе.</p><a href="/kalkulyator/" class="btn btn-outline" data-goal="calc_from_article">Открыть калькулятор</a></div>
+        <div class="next-card"><h3>Обсудить проект</h3><p>Расскажите об изделии — менеджер свяжется и предложит маршрут испытаний.</p><a href="#cta-form" class="btn btn-primary" data-goal="article_cta_click" data-prefill="Вопрос из статьи: Достаточность зарубежных данных" data-need="Не знаю, нужна консультация">Оставить заявку</a></div>
+      </div>
+    </div>
+  </section>
+<!--/enh:next-->
+
+  <section id="final-cta">
+    <div class="container">
+      <div class="final-cta">
+        <div class="copy">
+          <h2>Не уверены, хватит ли ваших зарубежных данных?</h2>
+          <p>Probarium помогает разложить документацию на утверждения, оценить зарубежные отчёты и публикации по матрице достаточности и выбрать форму испытаний вместе с медицинской организацией.</p>
+          <p style="margin-top:14px;"><a href="/klinicheskie-ispytaniya-medizdeliy/" class="btn btn-outline" data-goal="article_cta_click">Обсудить проект →</a></p>
+        </div>
+        <form id="cta-form" aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с сайта Probarium (blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii)">
+          <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="source_url" value="https://probarium.ru/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/">
+          <input type="hidden" name="source_article" value="Достаточность зарубежных данных">
+          <label class="visually-hidden" for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+          <label class="visually-hidden" for="company">Компания</label>
+          <input id="company" name="company" type="text" placeholder="Компания">
+          <label class="visually-hidden" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email" required>
+          <label class="visually-hidden" for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Телефон (необязательно)" autocomplete="tel">
+          <label class="visually-hidden" for="need">Что нужно</label>
+          <select id="need" name="need">
+            <option>Клинические испытания</option>
+            <option>Доклиника и токсикология</option>
+            <option>Технические испытания</option>
+            <option>Не знаю, нужна консультация</option>
+          </select>
+          <label class="visually-hidden" for="message">Комментарий</label>
+          <textarea id="message" name="message" rows="3" placeholder="Кратко об изделии и предполагаемой форме испытаний"></textarea>
+          <label class="consent">
+            <input type="checkbox" name="consent_pd" value="yes" required>
+            <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent_offer" value="yes" required>
+            <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
+          </label>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Услуги</h3>
+        <ul>
+          <li><a href="/klinicheskie-ispytaniya-medizdeliy/">КИ медизделий</a></li>
+          <li><a href="/doklinicheskie-issledovaniya/">Доклиника и токсикология</a></li>
+          <li><a href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Компания</h3>
+        <ul>
+          <li><a href="/o-kompanii/">О компании</a></li>
+          <li><a href="/komanda/">Команда</a></li>
+          <li><a href="/licenzii-sertifikaty/">Партнёры и аккредитованные центры</a></li>
+          <li><a href="/kejsy/">Кейсы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="/npa/">НПА</a></li>
+          <li><a href="/reestry/">Реестры</a></li>
+          <li><a href="/glossariy/">Глоссарий</a></li>
+          <li><a href="/blog/">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <ul>
+          <li><a href="tel:+79853169104">+7 985 316-91-04</a></li>
+          <li><a href="mailto:info@probarium.ru">info@probarium.ru</a></li>
+          <li class="footer-social">
+            <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="40" height="40" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+            <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="40" height="40" alt="MAX" style="border-radius:9px;"></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Probarium, клиническое подразделение ГМТ · ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834</span>
+      <span>
+        <a href="/privacy/">Конфиденциальность</a> ·
+        <a href="/cookie/">Cookie</a> ·
+        <a href="/cookie/" data-cookie-settings>Настройки cookie</a> ·
+        <a href="/terms/">Соглашение</a> ·
+        <a href="/disclaimer/">Отказ от ответственности</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Достаточно ли зарубежных данных для регистрации в РФ: как оценить",
+  "description": "Как проверить, хватит ли зарубежных клинических данных медизделия: матрица «утверждение — доказательство — пробел», качество исследований, три исхода.",
+  "inLanguage": "ru",
+  "image": [
+    "https://probarium.ru/assets/og-cover.jpg"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Артемий-Татуш Танделов",
+    "jobTitle": "Генеральный директор Probarium",
+    "url": "https://probarium.ru/komanda/",
+    "sameAs": [
+      "https://t.me/tandelovtat"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Probarium",
+    "url": "https://probarium.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://probarium.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://probarium.ru/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/"
+  },
+  "datePublished": "2026-11-30T10:00:00+03:00",
+  "dateModified": "2026-11-30T10:00:00+03:00"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://probarium.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://probarium.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Достаточность зарубежных данных",
+      "item": "https://probarium.ru/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Есть ли норматив, сколько зарубежных исследований достаточно для регистрации?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Приказ № 421н не задаёт числовых порогов: медицинская организация оценивает полноту и достаточность документов и то, подтверждают ли они назначение, показания и характеристики изделия."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли обойтись без испытаний с участием человека, если зарубежных данных много?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Только если данные подтверждают эффективность и безопасность по всем заявленным утверждениям и нет других оснований из п. 31 приказа № 421н — например, нового вида изделия или новых материалов. Иначе данные используются для обоснования программы испытаний."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что делать, если данные покрывают не все показания?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Либо исключить неподтверждённые показания из документации до подачи, либо планировать испытания с участием человека по этим показаниям. Учтите, что последующее расширение показаний само является основанием для таких испытаний."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Подойдут ли исследования на предыдущей модели?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Подойдут, если обосновано, что различия между моделями не влияют на безопасность и эффективность. Если изменения затрагивают назначение или принцип действия, данных о предыдущей модели обычно недостаточно."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли раскрывать зарубежные отзывы и уведомления о безопасности?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Медицинская организация оценивает сведения о корректирующих действиях, приостановлении применения, изъятиях и отзывах изделия, поэтому их лучше раскрыть сразу вместе с принятыми мерами."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="/assets/js/header-fx.js" defer></script>
+<script src="/assets/js/article-cta.js" defer></script>
+<script src="/assets/js/leads.js" defer></script>
+<script src="/assets/js/cookie-banner.js" defer></script>
+</body>
+</html>
