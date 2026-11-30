@@ -647,7 +647,7 @@ document.getElementById("submitApp").addEventListener("click", ()=>{
     return;
   }
   if(!document.getElementById("consentPd").checked || !document.getElementById("consentOffer").checked){
-    err.textContent = "Для отправки заявки отметьте согласие на обработку персональных данных и принятие условий оферты.";
+    err.textContent = "Отметьте согласия, без них мы не можем принять заявку.";
     err.style.display = "block";
     return;
   }
