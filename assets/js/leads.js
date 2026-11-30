@@ -109,7 +109,7 @@
           var ok = document.createElement('div');
           ok.className = 'form-thanks'; ok.setAttribute('role', 'status');
           ok.style.cssText = 'background:#fff;border-radius:16px;padding:28px;font-weight:600;color:#0F2A4D;font-size:18px;line-height:1.4;';
-          ok.textContent = 'Спасибо, заявка отправлена. Мы свяжемся с вами в течение рабочего дня.';
+          ok.textContent = 'Спасибо, заявка отправлена. Ответим в течение 2 рабочих дней.';
           form.replaceWith(ok);
           return;
         }
