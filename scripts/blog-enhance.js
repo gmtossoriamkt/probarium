@@ -9,6 +9,7 @@
 // запуске заменяются, а не дублируются. Тематика CTA задаётся в scripts/blog-cta-map.js.
 
 const fs = require('fs');
+const { fieldsHtml, stepsHtml } = require('./lead-form.js'); // форма заявки v2 (общая с остальными страницами)
 const path = require('path');
 const {CARDS, CLUSTERS, CLUSTER_OF, HUBS, PROGRAM_MEMBERS, CROSS, POINTERS} = require('./blog-cta-map');
 
@@ -49,20 +50,10 @@ function formHtml(slug, canon, topic) {
           <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
           <input type="hidden" name="source_url" value="${canon}">
           <input type="hidden" name="source_article" value="${esc(topic)}">
-          <label class="visually-hidden" for="name">Имя</label>
-          <input id="name" name="name" type="text" placeholder="Ваше имя" required>
-          <label class="visually-hidden" for="company">Компания</label>
-          <input id="company" name="company" type="text" placeholder="Компания">
-          <label class="visually-hidden" for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="Email" required>
-          <label class="visually-hidden" for="phone">Телефон</label>
-          <input id="phone" name="phone" type="tel" placeholder="Телефон (необязательно)" autocomplete="tel">
-          <label class="visually-hidden" for="need">Что нужно</label>
-          <select id="need" name="need">
-${NEEDS.map(n => `            <option>${n}</option>`).join('\n')}
-          </select>
-          <label class="visually-hidden" for="message">Комментарий</label>
-          <textarea id="message" name="message" rows="3" placeholder="Кратко об изделии и предполагаемой форме испытаний"></textarea>
+${fieldsHtml({indent: '          ', placeholder: 'Например: нужна ли клиническая оценка, нужны ли испытания с участием человека, что отвечать на замечания экспертизы.', need: `<label class="visually-hidden" for="need">Что нужно</label>
+<select id="need" name="need">
+${NEEDS.map(n => `<option>${n}</option>`).join('\n')}
+</select>`})}
           <label class="consent">
             <input type="checkbox" name="consent_pd" value="yes" required>
             <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
@@ -72,6 +63,7 @@ ${NEEDS.map(n => `            <option>${n}</option>`).join('\n')}
             <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
           </label>
           <button type="submit" class="btn btn-primary">Отправить заявку</button>
+${stepsHtml('          ')}
         </form>`;
 }
 
