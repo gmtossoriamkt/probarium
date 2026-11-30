@@ -2,5 +2,6 @@
 # По одной записи в строке: «папка/» — папка верхнего уровня, остальное — файл верхнего уровня.
 scripts/
 seo-audit/
+seo-nov/
 content-plan.csv
 factcheck/
