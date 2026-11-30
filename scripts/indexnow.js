@@ -11,8 +11,9 @@
 // страницы), адрес — https://probarium.ru/путь/ со слэшем.
 // Что не отправляется: удалённые файлы; 404.html и файл верификации Яндекса; служебное (scripts/, seo-audit/,
 // seo-nov/, точечные папки, всё из .deployignore); страницы с <meta name="robots" content="noindex…"> и закрытые
-// в robots.txt (Disallow); страницы, у которых изменились только общая шапка (<!--pb:header-->…<!--/pb:header-->)
-// или метки версий ассетов ?v=… — содержимое для поисковика не поменялось. Изменения в assets/ сами по себе
+// в robots.txt (Disallow); страницы, у которых изменились только общая шапка (<!--pb:header-->…<!--/pb:header-->),
+// форма заявки (<form action="https://functions.yandexcloud.net/…">…</form>) или метки версий ассетов ?v=… —
+// содержимое для поисковика не поменялось. Изменения в assets/ сами по себе
 // ничего не отправляют.
 //
 // Ответ 200/202 — успех. Любая ошибка отправки печатается в лог (::warning:: для GitHub Actions), но код выхода 0:
@@ -91,12 +92,15 @@ function fileToUrl(rel, content) {
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const gitShow = (rev, file) => { try { return git('show', `${rev}:${file}`); } catch (e) { return null; } };
 
-// содержимое для поисковика: без общей шапки, встроенных стилей и скриптов шаблона (JSON-LD сохраняется) и меток ?v= ассетов
+// содержимое для поисковика: без общей шапки, встроенных стилей и скриптов шаблона (JSON-LD сохраняется), формы заявки и меток ?v= ассетов
 const normalize = h => h
   .replace(/<!--pb:header-->[\s\S]*?<!--\/pb:header-->/g, '')
   .replace(/<header\b[\s\S]*?<\/header>/g, '')
   .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, '')   // JS шаблона; JSON-LD остаётся
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '')
+  // форма заявки (поля, подсказки, списки, согласия, шаги под кнопкой) — служебный блок, не содержимое страницы;
+  // блок «Что происходит после заявки» (<!--lf:after-->) стоит вне формы и изменением содержимого считается
+  .replace(/<form\b[^>]*action="https:\/\/functions\.yandexcloud\.net\/[^"]*"[^>]*>[\s\S]*?<\/form>/g, '<form-lead>')
   .replace(/(\.(?:css|js))\?v=[0-9a-zA-Z]+/g, '$1')
   .replace(/\s+/g, ' ').trim();
 
@@ -115,7 +119,7 @@ function fromCommits(before, after) {
     if (!url) { skipped.push(`${file} — служебный, noindex или закрыт в robots.txt`); continue; }
     if (st === 'M') {
       const old = gitShow(before, file);
-      if (old !== null && normalize(old) === normalize(now)) { skipped.push(`${file} — изменились только шапка или ?v= ассетов`); continue; }
+      if (old !== null && normalize(old) === normalize(now)) { skipped.push(`${file} — изменились только шапка, форма заявки или ?v= ассетов`); continue; }
     }
     urls.push(url);
   }

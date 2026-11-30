@@ -444,14 +444,49 @@ body.nav-open{overflow:hidden;}
         </div>
         <form aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST"><input type="hidden" name="_subject" value="Заявка с сайта Probarium (tehnicheskie-ispytaniya-medizdeliy_validaciya-po)">
 <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <!--lf:fields-->
           <label class="visually-hidden" for="name">Имя</label>
-          <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
           <label class="visually-hidden" for="company">Компания</label>
-          <input id="company" name="company" type="text" placeholder="Компания">
-          <label class="visually-hidden" for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="Email" required>
-          <label class="visually-hidden" for="message">Комментарий</label>
+          <input id="company" name="company" type="text" placeholder="Компания или ИП" autocomplete="organization">
+          <label class="visually-hidden" for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Телефон" autocomplete="tel" aria-describedby="lf-contact-hint">
+          <label class="visually-hidden" for="email">Рабочая почта</label>
+          <input id="email" name="email" type="email" placeholder="Рабочая почта" autocomplete="email" aria-describedby="lf-contact-hint">
+          <p class="lf-hint" id="lf-contact-hint">Достаточно одного из двух: телефон или email</p>
+          <p class="lf-hint">Чем точнее данные, тем конкретнее будет первый разговор. Не знаете ответа: выберите «Не знаю», разберёмся вместе.</p>
+          <label class="visually-hidden" for="product_type">Что за изделие</label>
+          <select id="product_type" name="product_type">
+            <option value="">Что за изделие (необязательно)</option>
+            <option>Медицинское изделие (оборудование, расходные материалы)</option>
+            <option>Программное обеспечение, в том числе с ИИ</option>
+            <option>Диагностика in vitro (ИВД)</option>
+            <option>Имплантируемое изделие</option>
+            <option>Другое</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="risk_class">Класс потенциального риска</label>
+          <select id="risk_class" name="risk_class">
+            <option value="">Класс потенциального риска (необязательно)</option>
+            <option>1</option>
+            <option>2а</option>
+            <option>2б</option>
+            <option>3</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="stage">На каком вы этапе</label>
+          <select id="stage" name="stage">
+            <option value="">На каком вы этапе (необязательно)</option>
+            <option>Идея или концепт</option>
+            <option>Есть образец или прототип</option>
+            <option>Идут технические испытания</option>
+            <option>Готовим досье на регистрацию</option>
+            <option>Получили замечания экспертизы</option>
+            <option>Другое</option>
+          </select>
+          <label class="visually-hidden" for="message">Что нужно сделать или с чем столкнулись</label>
           <textarea id="message" name="message" rows="3" placeholder="Заявленное назначение и класс безопасности ПО, если известен"></textarea>
+          <!--/lf:fields-->
           <label class="consent">
 <input type="checkbox" name="consent_pd" value="yes" required>
 <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
@@ -461,6 +496,7 @@ body.nav-open{overflow:hidden;}
 <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
 </label>
           <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <!--lf:steps--><ol class="lf-steps"><li>Менеджер свяжется с вами в течение 2 рабочих дней.</li><li>Разберём изделие и предложим подходящую форму испытаний.</li><li>После уточнения исходных данных пришлём расчёт сроков и стоимости.</li></ol><!--/lf:steps-->
         </form>
       </div>
     </div>

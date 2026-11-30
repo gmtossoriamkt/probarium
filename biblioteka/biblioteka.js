@@ -196,6 +196,7 @@ function bindGlobalEvents() {
         let body = {};
         try { body = await res.json(); } catch (e) {}
         if (res.ok && body.ok === true) {
+          try { if (typeof window.ym === "function") window.ym(113257593, "reachGoal", "lead_submit"); } catch (e) {}
           successEl.hidden = false;
           askForm.reset();
         } else {

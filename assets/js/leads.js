@@ -6,6 +6,10 @@
  *  • Неотправленная из-за сети или ответа сервера 5xx заявка сохраняется в браузере и досылается при следующем заходе.
  *    Ошибки проверки (4xx) в очередь не попадают.
  *
+ *  • Перед отправкой — проверка в браузере: имя, телефон или email (достаточно одного), формат email и телефона,
+ *    оба согласия; новые поля формы v2 (product_type, risk_class, stage, need) уходят в функцию как есть.
+ *  • После успеха — цель Метрики lead_submit, если счётчик загружен (после согласия на cookie); без счётчика ошибок нет.
+ *
  *  window.ProbariumLeads.submit(fields) — программная отправка (используется классификатором МИ).
  */
 (function(){
@@ -13,17 +17,22 @@
   var COUNTER = 113257593;
   var QKEY = 'probarium_lead_queue_v1';
   var MAIL = 'info@probarium.ru';
-  var GENERIC = 'Не удалось отправить заявку. Напишите нам на ' + MAIL;
+  var PHONE_HREF = 'tel:+79853169104', PHONE_TEXT = '+7 985 316-91-04';
+  var GENERIC = 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз или напишите на ' + MAIL + '.';
+  var NO_CONTACT = 'Укажите телефон или email, чтобы мы могли с вами связаться.';
+  var NO_CONSENT = 'Отметьте согласия, без них мы не можем принять заявку.';
   var MESSAGES = {
-    no_consent_pd: 'Нужно согласие на обработку персональных данных',
-    no_consent_offer: 'Нужно принять условия оферты',
-    no_contact: 'Укажите email или телефон',
+    no_consent_pd: NO_CONSENT,
+    no_consent_offer: NO_CONSENT,
+    no_contact: NO_CONTACT,
     bad_email: 'Проверьте адрес email',
     bad_phone: 'Проверьте номер телефона',
     rate_limited: 'Слишком много попыток, попробуйте позже или напишите на ' + MAIL
   };
 
-  function goal(name, params){ try{ if(typeof ym === 'function') ym(COUNTER, 'reachGoal', name, params || {}); }catch(e){} }
+  function goal(name, params){ try{ if(typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', name, params || {}); }catch(e){} }
+  /* Цель «заявка отправлена»: только если счётчик загружен (analytics.js подключается после согласия на cookie) */
+  function leadGoal(){ try{ if(typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', 'lead_submit'); }catch(e){} }
   var article = (location.pathname.match(/\/blog\/([^\/]+)\//) || [])[1] || '';
 
   function on(v){ return v === true || v === 'on' || v === 'yes' || v === 'true' || v === '1'; }
@@ -79,6 +88,29 @@
     return normalize(o);
   }
 
+  /* Проверка в браузере. Возвращает {text, field} или null */
+  var PHONE_RE = /^[+()\d\s\-.]{6,25}$/;
+  function digits(v){ return (v.match(/\d/g) || []).length; }
+  function validate(form){
+    var f = function(n){ return form.querySelector('[name="' + n + '"]'); };
+    var val = function(el){ return el ? String(el.value || '').trim() : ''; };
+    var name = f('name'), phone = f('phone'), email = f('email');
+    if(name && name.required && !val(name)) return {text: 'Укажите, как к вам обращаться.', field: name};
+    if((phone || email) && !val(phone) && !val(email)) return {text: NO_CONTACT, field: phone || email};
+    if(val(phone) && (!PHONE_RE.test(val(phone)) || digits(val(phone)) < 10)) return {text: MESSAGES.bad_phone, field: phone};
+    if(val(email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val(email))) return {text: MESSAGES.bad_email, field: email};
+    var pd = f('consent_pd'), off = f('consent_offer');
+    if((pd && !pd.checked) || (off && !off.checked)) return {text: NO_CONSENT, field: (pd && !pd.checked) ? pd : off};
+    return null;
+  }
+  function markInvalid(form, el){
+    [].forEach.call(form.querySelectorAll('[aria-invalid="true"]'), function(x){ x.removeAttribute('aria-invalid'); });
+    if(!el) return;
+    el.setAttribute('aria-invalid', 'true');
+    if(el.name === 'phone' || el.name === 'email'){ ['phone', 'email'].forEach(function(n){ var x = form.querySelector('[name="' + n + '"]'); if(x && !String(x.value).trim()) x.setAttribute('aria-invalid', 'true'); }); }
+    try{ el.focus(); }catch(e){}
+  }
+
   function showError(form, text){
     var el = form.querySelector('.form-error');
     if(!el){
@@ -93,10 +125,15 @@
   function bind(form){
     if(form.dataset.leadsBound) return;
     form.dataset.leadsBound = '1';
+    if(window.fetch && window.FormData && window.Promise) form.setAttribute('novalidate', '');   // свои сообщения вместо подсказок браузера
+    form.addEventListener('input', function(e){ if(e.target && e.target.getAttribute('aria-invalid')) markInvalid(form, null); });
     form.addEventListener('submit', function(e){
       if(!window.fetch || !window.FormData || !window.Promise) return;   // совсем старый браузер — обычная отправка
       e.preventDefault();
       if(form.dataset.sending === '1') return;
+      var bad = validate(form);
+      if(bad){ showError(form, bad.text); markInvalid(form, bad.field); return; }
+      markInvalid(form, null);
       form.dataset.sending = '1';
       var btn = form.querySelector('button[type="submit"]');
       var label = btn ? btn.textContent : '';
@@ -106,11 +143,16 @@
       post(fields).then(function(r){
         if(r.ok){
           goal(article ? 'article_form_submit' : 'form_submit', {page: location.pathname});
+          leadGoal();
           var ok = document.createElement('div');
-          ok.className = 'form-thanks'; ok.setAttribute('role', 'status');
+          ok.className = 'form-thanks'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
           ok.style.cssText = 'background:#fff;border-radius:16px;padding:28px;font-weight:600;color:#0F2A4D;font-size:18px;line-height:1.4;';
-          ok.textContent = 'Спасибо, заявка отправлена. Ответим в течение 2 рабочих дней.';
+          ok.appendChild(document.createTextNode('Спасибо, заявка отправлена. Ответим в течение 2 рабочих дней. Если вопрос срочный, позвоните: '));
+          var tel = document.createElement('a'); tel.href = PHONE_HREF; tel.textContent = PHONE_TEXT; tel.setAttribute('data-ym-goal', 'phone_click');
+          tel.style.cssText = 'color:inherit;text-decoration:underline;white-space:nowrap;';
+          ok.appendChild(tel); ok.appendChild(document.createTextNode('.'));
           form.replaceWith(ok);
+          try{ ok.focus(); }catch(e){}
           return;
         }
         if(retriable(r)) queuePush(fields);   // не теряем заявку при сбое сети или сервера
@@ -129,7 +171,8 @@
       return post(fields).then(function(r){
         if(!r.ok && retriable(r)) queuePush(fields);
         goal(r.ok ? 'form_submit' : 'form_error', {page: location.pathname});
-        return {ok: r.ok, message: r.message, known: !!MESSAGES[r.error], contacts: 'Напишите на ' + MAIL + ' или позвоните +7 985 316-91-04.'};
+        if(r.ok) leadGoal();
+        return {ok: r.ok, message: r.message, known: !!MESSAGES[r.error], contacts: 'Напишите на ' + MAIL + ' или позвоните ' + PHONE_TEXT + '.'};
       });
     }
   };
