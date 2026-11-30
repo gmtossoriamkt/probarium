@@ -23,7 +23,7 @@ const TITLES = {
   'statisticheskaya-moshchnost-issledovaniya-medizdeliya': 'Статистическая мощность КИ медизделия простыми словами',
   'zamechanie-k-raschetu-vyborki-kak-otvechat': 'Замечание к расчёту выборки КИ: как пересчитать',
   // развести с «Клиническая оценка медизделия по правилам ЕАЭС» (seo-nov): национальная процедура РФ
-  'klinicheskaya-ocenka-medizdeliya-po-literature': 'Анализ клинических данных медизделия по приказу 421н',
+  'klinicheskaya-ocenka-medizdeliya-po-literature': 'Клиническая оценка по литературе: порядок по 421н',
 };
 const H1S = {
   'protokol-programma-ki-medizdeliya-ekspertiza': 'Экспертиза протокола (программы) КИ медизделия: что проверяет эксперт и как подготовиться',
