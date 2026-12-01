@@ -91,6 +91,7 @@ const CLUSTER_OF = {
   'ki-dlya-analoga': 'forms',
   'priznanie-zarubezhnyh-ki-medizdeliya': 'forms',
   'dostatochno-li-zarubezhnyh-dannyh-dlya-registracii': 'forms',
+  'dannye-ce-mark-dlya-registracii-v-rossii': 'forms',
   'dizajn-klinicheskogo-issledovaniya-medizdeliya-vidy': 'forms',
   'kriterii-vklyucheniya-isklyucheniya-ki': 'forms',
   'konechnye-tochki-ki-medizdeliya-kak-vybrat': 'forms',
