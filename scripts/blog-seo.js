@@ -84,3 +84,6 @@ for (const d of fs.readdirSync(path.join(ROOT, 'blog'))) {
   if (fs.existsSync(f) && process_(f, d)) n++;
 }
 console.log('blog-seo: обновлено статей:', n);
+
+// og:image / twitter:image на страницах, где их нет (scripts/og-meta.js; идемпотентно, существующие og:image не меняет)
+require('./og-meta.js').run({ quiet: true });
