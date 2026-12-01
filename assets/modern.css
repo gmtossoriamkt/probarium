@@ -248,3 +248,4 @@ form [aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38
 .pb-clients-cta{margin:24px 0 0;font-size:16px;color:var(--gray-text);}
 .pb-clients-cta a{color:var(--blue-sky);font-weight:600;text-decoration:underline;}
 @media (max-width:640px){.pb-clients{grid-template-columns:1fr;gap:0;}}
+.pb-clients-lead{font-size:17px;line-height:1.5;color:var(--gray-text);margin:0 0 20px;max-width:760px;}
