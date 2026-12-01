@@ -308,7 +308,9 @@ function ldArticle(file, slug) {
       });
       if (items.length > 8) {
         const toc = marker('toc', `      <details class="toc" open>\n        <summary>Содержание</summary>\n        <ol>\n${items.map(i => `          <li><a href="#${i.id}">${esc(i.text)}</a></li>`).join('\n')}\n        </ol>\n      </details>`);
-        body = body.replace('<div class="container article-body">', '<div class="container article-body">\n\n' + toc + '\n');
+        // переводы строк после открывающего тега заменяются целиком: тогда вставка даёт то же, что и повторный прогон
+        // (удаление старого оглавления выше съедает переводы строк после него), и скрипт сходится с первого прогона
+        body = body.replace(/<div class="container article-body">\n*/, '<div class="container article-body">\n\n' + toc + '\n\n\n');
       }
       h = h.slice(0, bs) + body + h.slice(be);
     }
