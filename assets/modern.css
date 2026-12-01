@@ -240,3 +240,11 @@ form [aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38
 .lf-after-steps h3{font-size:17px;line-height:1.3;margin:0 0 6px;color:var(--blue-deep);}
 .lf-after-steps p{font-size:15px;line-height:1.5;color:var(--gray-text);margin:0;}
 .lf-after-prep{margin:18px 0 0;font-size:15px;line-height:1.5;color:var(--gray-text);max-width:760px;}
+
+/* Блок «Наши клиенты» (/kejsy/ и главная): простой список, 2 колонки на широких экранах */
+.pb-clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;max-width:860px;}
+.pb-clients li{font-size:17px;line-height:1.4;color:var(--blue-deep);padding:12px 0 12px 22px;border-bottom:1px solid var(--border);position:relative;overflow-wrap:anywhere;}
+.pb-clients li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.pb-clients-cta{margin:24px 0 0;font-size:16px;color:var(--gray-text);}
+.pb-clients-cta a{color:var(--blue-sky);font-weight:600;text-decoration:underline;}
+@media (max-width:640px){.pb-clients{grid-template-columns:1fr;gap:0;}}
