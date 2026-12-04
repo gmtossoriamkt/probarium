@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C232E">
+<title>Зарубежные клинические данные и популяция РФ — Probarium</title>
+<meta name="description" content="Как обосновать применимость зарубежных клинических данных для медизделия в РФ: целевая популяция, клинический контекст, эквивалентность и дополнительные данные.">
+<link rel="canonical" href="https://probarium.ru/blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Зарубежные клинические данные и популяция РФ">
+<meta property="og:description" content="Как обосновать применимость зарубежных клинических данных для медизделия в РФ: целевая популяция, клинический контекст, эквивалентность и дополнительные данные.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://probarium.ru/blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf/">
+<meta property="og:image" content="https://probarium.ru/assets/img/blog/foreign-data-transfer-rf.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="660">
+<meta property="og:image:alt" content="Схема оценки применимости зарубежных клинических данных">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://probarium.ru/assets/img/blog/foreign-data-transfer-rf.svg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Probarium">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --blue-deep:#0F2A4D;
+  --blue-sky:#378ADD;
+  --blue-pale:#E6F1FB;
+  --gold:#B3701A;
+  --gold-pale:#FFFFFF;
+  --graphite:#2C2C2A;
+  --gray-text:#5F5E5A;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --border:#DCE2E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--graphite);background:var(--bg);line-height:1.6;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--blue-deep);font-weight:700;line-height:1.25;}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.skip-link{position:absolute;top:-40px;left:8px;background:var(--blue-deep);color:#fff;padding:8px 14px;border-radius:6px;z-index:100;}
+.skip-link:focus{top:8px;}
+
+header.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--blue-deep);font-family:'Space Grotesk',Arial,sans-serif;}
+.logo svg{flex-shrink:0;}
+nav.main-nav ul{list-style:none;display:flex;gap:28px;}
+nav.main-nav a{font-size:14px;font-weight:500;color:var(--graphite);}
+nav.main-nav a:hover, nav.main-nav a:focus-visible{color:var(--blue-deep);}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;}
+.btn-primary{background:var(--gold);color:var(--gold-pale);}
+.btn-primary:hover, .btn-primary:focus-visible{background:#9E620F;}
+.btn-outline{background:transparent;color:var(--blue-deep);border-color:var(--blue-deep);}
+.btn-outline:hover, .btn-outline:focus-visible{background:var(--blue-pale);}
+.header-cta{font-size:13px;padding:10px 18px;}
+
+.breadcrumbs{padding:16px 0 0;font-size:13px;color:var(--gray-text);}
+.breadcrumbs a{color:var(--blue-sky);}
+.breadcrumbs span[aria-current]{color:var(--graphite);}
+
+.page-intro{padding:28px 0 20px;}
+.page-intro h1{font-size:32px;max-width:760px;margin-bottom:16px;}
+.page-intro p.lead{font-size:16px;color:var(--gray-text);max-width:680px;margin-bottom:24px;}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+section{padding:48px 0;}
+.section-head{max-width:680px;margin:0 0 28px;}
+.section-head h2{font-size:24px;margin-bottom:8px;}
+.section-head p{color:var(--gray-text);font-size:14px;}
+
+details.faq-item{background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;margin-bottom:10px;}
+details.faq-item summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary::after{content:'+';float:right;font-weight:400;color:var(--blue-sky);}
+details.faq-item[open] summary::after{content:'\2212';}
+details.faq-item p{margin-top:10px;font-size:14px;color:var(--gray-text);}
+
+.final-cta{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px;
+  display:flex;gap:40px;flex-wrap:wrap;}
+.final-cta .copy{flex:1;min-width:260px;}
+.final-cta .copy h2{font-size:24px;margin-bottom:10px;}
+.final-cta .copy p{color:var(--gray-text);font-size:14px;max-width:400px;}
+.final-cta form{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;}
+.final-cta input, .final-cta select, .final-cta textarea{
+  padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--gray-text);}
+.consent input{width:16px;height:16px;margin-top:2px;flex-shrink:0;padding:0;}
+@media (max-width:374px){
+  .final-cta{padding:24px;}
+  .final-cta .copy,.final-cta form{min-width:0;flex-basis:100%;}
+}
+
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.related-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:14px;font-weight:600;color:var(--blue-deep);}
+.related-card:hover{border-color:var(--blue-sky);}
+
+footer{background:var(--white);border-top:1px solid var(--border);padding:40px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px;}
+.footer-col h3{font-size:13px;color:var(--graphite);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:13px;color:var(--gray-text);}
+.footer-col a:hover{color:var(--blue-deep);}
+.footer-col li.footer-social{display:flex;gap:12px;margin-top:14px;}
+.footer-col .footer-social a{display:inline-flex;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease;}
+.footer-col .footer-social a:hover,.footer-col .footer-social a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--gold);}
+@media (prefers-reduced-motion:reduce){.footer-col .footer-social a{transition:none;}.footer-col .footer-social a:hover{transform:none;}}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray-text);}
+
+@media (max-width:820px){
+  nav.main-nav{display:none;}
+  .page-intro h1{font-size:26px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0;}
+.burger span{display:block;width:100%;height:2.5px;background:var(--blue-deep);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:2px;background:var(--white);border-top:1px solid var(--border);padding:8px 24px 20px;}
+.mobile-nav a{padding:13px 0;font-size:15px;font-weight:500;color:var(--graphite);border-bottom:1px solid var(--border);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav.open{display:flex;}
+body.nav-open{overflow:hidden;}
+.logo svg{flex-shrink:0;}
+@media (max-width:1100px){
+  nav.main-nav{display:none;}
+  .header-cta{display:none;}
+  .burger{display:flex;}
+}
+
+.article-body{max-width:760px;}
+.article-body h2{font-size:22px;margin:32px 0 14px;}
+.article-body h3{font-size:17px;margin:22px 0 8px;color:var(--blue-deep);}
+.article-body p{font-size:15px;color:var(--graphite);margin-bottom:14px;}
+.article-body p.lead-note{font-size:13px;color:var(--gray-text);font-style:italic;margin-bottom:24px;}
+.article-body ul, .article-body ol{margin:0 0 16px 20px;font-size:15px;color:var(--graphite);}
+.article-body li{margin-bottom:8px;}
+.article-body strong{color:var(--blue-deep);}
+.article-body a.inline-link{color:var(--blue-sky);text-decoration:underline;}
+.article-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray-text);margin-bottom:8px;}
+.article-meta span{background:var(--blue-pale);color:#0C447C;padding:3px 10px;border-radius:12px;font-weight:600;}
+.warn-box{background:#FFF4E5;border:1px solid #F0C888;border-left:4px solid var(--gold);border-radius:8px;
+  padding:16px 20px;margin:8px 0 20px;}
+.warn-box strong{display:block;color:#9E620F;margin-bottom:6px;font-size:14px;}
+.warn-box p{font-size:14px;color:var(--graphite);margin-bottom:0;}
+.chain-box{background:var(--blue-pale);border:1px solid #C7DEF3;border-radius:8px;padding:16px 20px;margin:8px 0 20px;font-size:14px;}
+.article-body table{width:100%;border-collapse:collapse;font-size:14px;margin:0;}
+.article-body th, .article-body td{border:1px solid var(--border);padding:10px 12px;text-align:left;}
+.article-body th{background:var(--blue-pale);color:var(--blue-deep);font-weight:600;}
+.article-body table + p{margin-top:-6px;}
+.table-wrap{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch;}
+.table-wrap table{min-width:520px;}
+.article-body blockquote{border-left:4px solid var(--blue-sky);background:var(--blue-pale);border-radius:0 8px 8px 0;padding:12px 18px;margin:8px 0 18px;font-size:15px;color:var(--graphite);font-style:italic;}
+</style>
+<link rel="stylesheet" href="/assets/css/header-fx.css?v=7f39336e">
+<link rel="stylesheet" href="/assets/css/article.css?v=75d90ccb">
+<link rel="stylesheet" href="/assets/modern.css?v=c7a3eb07">
+<script defer src="/assets/modern.js?v=27ba95a5"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<!--pb:header-->
+<header class="site-header">
+  <div class="container header-row pb-hdr">
+    <a href="/" class="logo" aria-label="Probarium, на главную">
+      <svg width="44" height="44" viewBox="0 0 60 60" role="img" aria-hidden="true">
+        <path d="M15,18 C15,26 27,26 27,34 C27,42 15,42 15,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M27,18 C27,26 15,26 15,34 C15,42 27,42 27,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="21" cy="26" r="3.4" fill="#B3701A"/><circle cx="21" cy="34" r="3.4" fill="#B3701A"/><circle cx="21" cy="42" r="3.4" fill="#B3701A"/>
+      </svg>
+      Probarium
+    </a>
+    <div class="pb-hdr-contacts">
+      <a class="pb-hdr-tel" href="tel:+79853169104" data-ym-goal="phone_click" aria-label="Позвонить: +7 985 316-91-04"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="pb-hdr-text">+7 985 316-91-04</span></a>
+      <a class="pb-hdr-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span class="pb-hdr-text">info@probarium.ru</span></a>
+      <a class="pb-hdr-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX"></a>
+    </div>
+    <a href="/kontakty/" class="btn btn-primary header-cta">Оставить заявку</a>
+    <button type="button" class="pb-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pbMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="pb-menu-backdrop" hidden></div>
+<div class="pb-menu" id="pbMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <div class="pb-menu-top">
+    <button type="button" class="pb-menu-close" aria-label="Закрыть меню"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="pb-menu-body">
+    <nav class="pb-menu-nav" aria-label="Основная навигация">
+      <ul>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccServices">Услуги <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccServices" hidden>
+            <li><a class="pb-sub-link" href="/klinicheskie-ispytaniya-medizdeliy/">Клинические испытания МИ<small>Анализ данных, с участием человека, ИВД</small></a></li>
+            <li><a class="pb-sub-link" href="/doklinicheskie-issledovaniya/">Доклиника и токсикология<small>Биосовместимость, GLP</small></a></li>
+            <li><a class="pb-sub-link" href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания<small>Включая электробезопасность, ЭМС, ПО</small></a></li>
+            <li><a class="pb-sub-link" href="/registraciya-medizdeliy/">Регистрация МИ<small>РФ и ЕАЭС</small></a></li>
+            <li><a class="pb-sub-link" href="/razrabotka-dokumentatsii/">Разработка документации<small>Протоколы, отчёты, досье</small></a></li>
+            <li><a class="pb-sub-link" href="/uslugi/">Все услуги</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/dorozhnaya-karta/">Как мы работаем</a></li>
+        <li><a class="pb-menu-link" href="/kejsy/">Кейсы</a></li>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccKnowledge">База знаний <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccKnowledge" hidden>
+            <li><a class="pb-sub-link" href="/npa/">НПА и стандарты</a></li>
+            <li><a class="pb-sub-link" href="/biblioteka/">Библиотека</a></li>
+            <li><a class="pb-sub-link" href="/blog/">Блог</a></li>
+            <li><a class="pb-sub-link" href="/glossariy/">Глоссарий</a></li>
+            <li><a class="pb-sub-link" href="/faq/">Вопросы и ответы</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/o-kompanii/">О компании</a></li>
+        <li><a class="pb-menu-link" href="/kontakty/">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="pb-menu-foot">
+      <div class="pb-menu-contacts">
+        <a class="pb-menu-tel" href="tel:+79853169104" data-ym-goal="phone_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 985 316-91-04</span></a>
+        <a class="pb-menu-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span>info@probarium.ru</span></a>
+      </div>
+      <div class="pb-menu-msg">
+        <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="pb-msg"><svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" class="pb-msg"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX" loading="lazy"></a>
+      </div>
+      <a href="/kontakty/" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
+    </div>
+  </div>
+</div>
+<!--/pb:header-->
+<main id="main">
+
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки">
+    <a href="/">Главная</a> / <a href="/blog/">Блог</a> / <span aria-current="page">Применимость зарубежных данных</span>
+  </nav>
+
+  <div class="container page-intro">
+    <div class="article-meta"><span>Клинические испытания медизделий</span><span>8 мин чтения</span><span>4 декабря 2026</span></div>
+    <p style="font-size:13px;color:var(--gray-text);margin-bottom:16px;">Автор: <strong style="color:var(--blue-deep);">Артемий-Татуш Танделов</strong>, генеральный директор Probarium</p>
+    <h1>Применимость зарубежных данных к российской популяции</h1>
+    <p class="lead">После проверки, достаточно ли зарубежных данных для регистрации, возникает следующий вопрос: можно ли перенести выводы на пациентов и условия применения в России. Разбираем, как оценить применимость доказательств, не сводя анализ к стране проведения исследования или гражданству участников.</p>
+  </div>
+
+  <section>
+    <div class="container article-body">
+      <h2>Короткий ответ</h2>
+
+      <p>Само по себе зарубежное происхождение данных не исключает их использования для медицинского изделия в процедуре ЕАЭС. Для испытаний вне Союза Решение Совета ЕЭК № 29 устанавливает критерии признания данных источником клинических данных; далее нужно показать, что они подтверждают заявленные показания и назначение изделия. Применимость к целевой популяции оценивают через конкретные клинические, технические и организационные различия, способные изменить результат. Если такие различия важны и не закрыты имеющимися доказательствами, нужно определить, какие дополнительные данные снимут неопределённость.</p>
+
+      <p>Речь не о механическом сравнении «зарубежного» и «российского» пациента. Критерии признания зарубежных данных и общую оценку их достаточности мы разбираем в статье <a href="/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/">«Достаточно ли зарубежных данных для регистрации в РФ»</a>; здесь фокус — на переносе выводов на целевую популяцию и условия применения.</p>
+
+      <figure class="article-illustration" style="margin:28px 0 32px;">
+        <img src="/assets/img/blog/foreign-data-transfer-rf.svg" width="1200" height="660" alt="Три шага оценки применимости зарубежных данных: проверить источник, сопоставить условия и обосновать вывод" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px;">
+        <figcaption style="margin-top:8px;font-size:13px;color:var(--gray-text);">Схема: как оценить применимость зарубежных клинических данных к целевой популяции.</figcaption>
+      </figure>
+
+      <h2>Что значит «данные применимы»</h2>
+
+      <p>В практическом обосновании полезно разделить три вопроса. Первый — можно ли рассматривать источник как клинические данные о самом изделии или доказанном эквивалентном изделии. Второй — подходят ли дизайн, объём и качество данных для проверки именно заявленных показаний и характеристик. Третий — можно ли распространить полученный результат на целевую популяцию и обычные условия применения в России.</p>
+
+      <p>Эти выводы не взаимозаменяемы. Публикация в хорошем журнале не делает исследование автоматически релевантным конкретной модели, а признание испытания по формальным критериям не доказывает, что в России совпадают популяция, клиническая практика и сценарий использования. В отчёте нужна цепочка от данных к конкретному утверждению об эффективности и безопасности.</p>
+
+      <p>В рамках ЕАЭС Решение Совета № 29 допускает признание зарубежных клинических данных источником при выполнении критериев Правил. Приложение № 6 к Рекомендации Коллегии ЕЭК № 27 уточняет, какую информацию о данных, группах пациентов, критериях отбора, методах, центрах и результатах включать в отчёт о клиническом доказательстве. Рекомендация помогает подготовить и оценить досье, но сама по себе не является обязательным нормативным актом.</p>
+
+      <h2>Какие различия нужно сопоставить</h2>
+
+      <p>Сравнивайте не страны вообще, а факторы, связанные с назначением конкретного медицинского изделия. Для каждого фактора запишите, что было в исследовании, что предполагается в российской практике, может ли различие повлиять на результат и какими данными это проверяется.</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Фактор</th><th>Что сопоставить</th><th>Когда различие важно</th></tr>
+        <tr><td>Целевая группа</td><td>Заболевание и тяжесть, возраст, анатомические или физиологические особенности, сопутствующие состояния, критерии включения и исключения.</td><td>Если исследование исключало значимую часть целевой группы или представлены только отдельные подгруппы.</td></tr>
+        <tr><td>Изделие и назначение</td><td>Версия и конфигурация изделия, принадлежности, программное обеспечение, показания, противопоказания, условия применения.</td><td>Если испытанная модель или сценарий использования отличаются от заявленных в досье.</td></tr>
+        <tr><td>Клинический процесс</td><td>Методика процедуры, подготовка пациента, последовательность действий, сопутствующая терапия, квалификация и обучение пользователя.</td><td>Если результат зависит от действий специалиста, интерфейса, обучения или доступного оборудования.</td></tr>
+        <tr><td>Методы и конечные точки</td><td>Определения исходов, метод измерения, референсный метод, сроки наблюдения, правила регистрации неблагоприятных событий.</td><td>Если показатель не отражает заявленную клиническую пользу или измеряется иначе.</td></tr>
+        <tr><td>Центры и среда</td><td>Тип клиник и лабораторий, оборудование, расходные материалы, температурные и иные условия, практика контроля качества.</td><td>Если характеристики площадки влияют на работу изделия или воспроизводимость результата.</td></tr>
+        <tr><td>Состав и источники данных</td><td>Страны и центры, набор пациентов, распределение по ключевым характеристикам, пропуски и ограничения анализа.</td><td>Если неизвестно, кого включили, или выборка не покрывает важные группы и сценарии.</td></tr>
+      </table>
+      </div>
+
+      <h2>Пошаговая оценка применимости</h2>
+
+      <ol>
+        <li>Опишите целевое использование изделия в России: назначение, популяцию, место применения, пользователя и ожидаемый результат. Сверьте его с инструкцией и досье.</li>
+        <li>Зафиксируйте, какие выводы нужно подтвердить: эффективность, безопасность, диагностические показатели или работу в определённых условиях. Не обобщайте результат за пределы конечных точек и групп, которые исследовались.</li>
+        <li>Проверьте связь источника с изделием. Если данные получены для другого изделия, сначала отдельно докажите эквивалентность по критериям Правил ЕАЭС; похожей технологии или одинакового назначения недостаточно.</li>
+        <li>Составьте таблицу различий между исследованием и российскими условиями. Оцените не только наличие различия, но и направление возможного влияния, клиническую значимость и наличие данных, которые это влияние проверяют.</li>
+        <li>Проверьте ограничения и риск смещения: размер и структура выборки, пропущенные пациенты, подгруппы, неоднородность результатов между центрами, потери при наблюдении, полнота регистрации неблагоприятных событий.</li>
+        <li>Сформулируйте вывод по каждому утверждению: переносимо; переносимо при оговорённых ограничениях; или данных недостаточно. Для последнего варианта укажите, какой пробел нужно закрыть и почему выбранный источник сможет это сделать.</li>
+      </ol>
+
+      <h2>Что особенно важно для разных видов изделий</h2>
+
+      <h3>Обычные медицинские изделия</h3>
+
+      <p>Для оборудования и инструментов оцените, насколько результат зависит от оператора, техники выполнения процедуры, обучения, доступности принадлежностей и инфраструктуры. Если в России изделие будет использоваться в другом клиническом алгоритме или менее опытными пользователями, это может быть существеннее страны набора пациентов.</p>
+
+      <h3>Изделия для диагностики in vitro</h3>
+
+      <p>Для ИВД сопоставляют клинический спектр образцов и пациентов, заболевание и его тяжесть, тип биоматериала, референсный метод, популяцию сравнения и лабораторные условия. Распространённость заболевания влияет на прогностические значения результата, а структура клинического спектра может влиять на оценку диагностической чувствительности и специфичности. Перенос цифр без описания набора и метода сравнения может дать неверное представление о работе теста в российской практике.</p>
+
+      <h3>Программное обеспечение и ИИ</h3>
+
+      <p>Для программного обеспечения особенно важны источники данных, характеристики выборки и распределение клинических случаев. В Приложении № 6 к Рекомендации № 27 отдельно перечислены характеристики выборки, включая расовые, гендерно-демографические и иные характеристики, источники и места формирования наборов, способ разметки, независимость тестовой выборки и ограничения. Это методический ориентир для анализа применимости, а не универсальное требование использовать только российские данные.</p>
+
+      <h2>Когда нужны дополнительные данные</h2>
+
+      <p>Если выявленное различие способно изменить безопасность или эффективность, сначала проверьте, можно ли оценить его по уже имеющимся материалам: анализу подгрупп, дополнительному анализу исходных наборов, данным пострегистрационного применения или исследованиям эквивалентного изделия. Объём и дизайн дополнения должны отвечать конкретному пробелу, а не воспроизводить зарубежное исследование целиком без обоснования.</p>
+
+      <p>Если данных недостаточно, возможны разные варианты: дополнительный анализ, сбор клинических данных в нужной группе, оценка работы в реальном клиническом процессе или новое клиническое исследование. Выбор зависит от открытого вопроса, вида изделия, заявленного применения, риска и применимой процедуры. Необходимость локального исследования нельзя вывести только из того, что основное исследование было проведено за рубежом.</p>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Результат сопоставления</th><th>Что делать</th><th>Как сформулировать вывод</th></tr>
+        <tr><td>Различия не влияют на заявленные характеристики или покрыты данными</td><td>Показать логику и источники в отчёте; обозначить границы вывода.</td><td>Данные поддерживают заявленное применение при перечисленных условиях.</td></tr>
+        <tr><td>Есть ограниченный пробел, который можно закрыть существующими материалами</td><td>Провести дополнительный анализ, представить результаты по подгруппам, центрам или сценарию применения.</td><td>Вывод применим к указанным группам и условиям; ограничения описаны.</td></tr>
+        <tr><td>Ключевое различие не оценено и может изменить клинический результат</td><td>Определить цель, популяцию и конечную точку дополнительных данных; обосновать дизайн.</td><td>Для переноса вывода данных недостаточно; требуется закрыть конкретный пробел.</td></tr>
+      </table>
+      </div>
+
+      <h2>Типичные ошибки при переносе данных</h2>
+
+      <div class="table-wrap">
+      <table>
+        <tr><th>Ошибка</th><th>Почему это слабое обоснование</th><th>Как исправить</th></tr>
+        <tr><td>Считать, что для любого изделия обязателен отдельный набор пациентов из России</td><td>В критериях ЕАЭС для признания зарубежных данных нет универсального правила «только российская выборка»; конкретную применимость всё равно нужно обосновать.</td><td>Указать важное различие для изделия и данные, показывающие его влияние или отсутствие влияния.</td></tr>
+        <tr><td>Подменять клинические данные сертификатом CE или регистрацией в другой стране</td><td>Регуляторный статус не заменяет оценку клинического источника, заявленного назначения и характеристик изделия.</td><td>Разделить доказательства соответствия требованиям рынка и клиническое доказательство для заявлений об изделии.</td></tr>
+        <tr><td>Переносить результаты с похожего изделия без доказательства эквивалентности</td><td>Данные другого изделия могут не относиться к модели, материалам, версии ПО или принадлежностям в досье.</td><td>Сначала обосновать эквивалентность по критериям Правил ЕАЭС; отдельно оценить клинические различия.</td></tr>
+        <tr><td>Считать, что отсутствие статистически значимой разницы доказывает эквивалентность популяций</td><td>Незначимый результат может быть следствием малой выборки или недостаточной мощности анализа.</td><td>Оценить доверительные интервалы, клиническую значимость, план анализа и достаточность выборки.</td></tr>
+        <tr><td>Ссылаться на ICH E5(R1) как на обязательное правило для медизделий</td><td>ICH E5 описывает переносимость зарубежных данных о лекарственных препаратах, а не общий обязательный стандарт для медицинских изделий.</td><td>Использовать нормы и методические рекомендации, применимые к медицинским изделиям; лекарственную аналогию обозначать как аналогию.</td></tr>
+      </table>
+      </div>
+
+      <h2>Нормативная база</h2>
+
+      <p>Для маршрута ЕАЭС основа оценки зарубежных клинических данных — <a href="https://docs.eaeunion.org/documents/306/2245/">Решение Совета Евразийской экономической комиссии от 12 февраля 2016 г. № 29</a> «О Правилах проведения клинических и клинико-лабораторных испытаний (исследований) медицинских изделий», в частности пункт 5 Правил о признании зарубежных данных и пункт 7 об эквивалентности. Пункт 5 предусматривает варианты подтверждения зарубежных данных публикациями в специализированных журналах или отчётами ВОЗ либо представлением результатов испытаний по рекомендациям IMDRF с возможностью верифицировать соответствие.</p>
+
+      <p>Содержание отчёта раскрывает <a href="https://docs.eaeunion.org/documents/431/9790/">Рекомендация Коллегии ЕЭК от 23 декабря 2024 г. № 27</a> и её Приложение № 6. Руководство описывает сведения о данных, группах пациентов, сроках, методах, центрах, результатах и ограничениях; для программного обеспечения отдельно рассматриваются характеристики выборки и наборов данных. Это рекомендации по подготовке и экспертной оценке досье, а не нормативный акт, устанавливающий обязательный «мостовой» дизайн.</p>
+
+      <p>Если регистрация идёт по национальным правилам России, применяйте соответствующую национальную процедуру, включая <a href="https://roszdravnadzor.gov.ru/documents/86353">Правила государственной регистрации медицинских изделий, утверждённые постановлением Правительства РФ от 30 ноября 2024 г. № 1684</a>. Критерии Решения № 29 относятся к маршруту ЕАЭС и не заменяют анализ требований национального маршрута.</p>
+
+      <p><strong>Важно:</strong> ICH E5(R1) называется «Ethnic Factors in the Acceptability of Foreign Clinical Data» и посвящено лекарственным препаратам. Его можно упомянуть как отраслевой пример анализа региональных факторов, но нельзя представлять как обязательное правило регистрации медицинских изделий в России или ЕАЭС. <a href="https://ich.org/guidelines/e5/">Официальная страница ICH E5(R1)</a>.</p>
+
+      <h2>Частые вопросы</h2>
+
+      <details class="faq-item"><summary>Нужно ли обязательно включать российских пациентов в зарубежное клиническое исследование?</summary><p>Универсальное требование о российской выборке для каждого медицинского изделия из критериев пункта 5 Правил ЕАЭС не следует. Заявитель должен показать, что зарубежные данные подтверждают заявленные показания и применимы к целевой популяции и условиям использования.</p></details>
+      <details class="faq-item"><summary>Обязателен ли отдельный мостовой клинический тест?</summary><p>Нет, нельзя выводить его необходимость только из страны проведения исходного исследования. Сначала определяют конкретный пробел; дополнительные данные собирают, если его не закрывают анализы, имеющиеся исследования или иные применимые клинические данные.</p></details>
+      <details class="faq-item"><summary>Достаточно ли наличия CE mark или регистрации изделия за рубежом?</summary><p>Нет. Статус изделия на другом рынке не заменяет оценку клинических данных, назначения, версии изделия и применимости результата. Для данных другого изделия также нужно обосновать эквивалентность.</p></details>
+      <details class="faq-item"><summary>Как оценивать применимость данных для ИВД?</summary><p>Сопоставляют целевую популяцию и клинический спектр образцов, референсный метод, тип материала, лабораторные условия и заявленные показатели. Отдельно учитывают, как распространённость заболевания и состав выборки влияют на интерпретацию результатов.</p></details>
+      <details class="faq-item"><summary>Можно ли использовать ICH E5(R1) для медизделий?</summary><p>ICH E5(R1) разработана для лекарственных препаратов. Она не устанавливает обязательный порядок оценки клинических данных медицинского изделия; для него используют применимые правила и рекомендации по медицинским изделиям.</p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="related-h2" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head"><h2 id="related-h2">Смежные разделы</h2></div>
+      <div class="related-grid">
+        <a class="related-card" href="/blog/dostatochno-li-zarubezhnyh-dannyh-dlya-registracii/">Достаточно ли зарубежных данных для регистрации в РФ</a>
+        <a class="related-card" href="/blog/dannye-ce-mark-dlya-registracii-v-rossii/">Данные CE mark для регистрации в России</a>
+        <a class="related-card" href="/blog/priznanie-zarubezhnyh-ki-medizdeliya/">Признание зарубежных КИ медизделия</a>
+      </div>
+    </div>
+  </section>
+
+<!--enh:next-->
+  <section class="next-steps" aria-labelledby="next-h2">
+    <div class="container">
+      <h2 id="next-h2">Что делать дальше</h2>
+      <div class="next-grid">
+        <div class="next-card"><h3>Подобрать форму испытаний</h3><p>Ответьте на три вопроса об изделии — определитель подскажет рекомендуемую форму.</p><a href="/podbor-ispytaniy/" class="btn btn-outline" data-goal="forms_from_article">Пройти определитель</a></div>
+        <div class="next-card"><h3>Рассчитать стоимость</h3><p>Ориентировочный расчёт по направлению испытаний — в калькуляторе.</p><a href="/kalkulyator/" class="btn btn-outline" data-goal="calc_from_article">Открыть калькулятор</a></div>
+        <div class="next-card"><h3>Обсудить проект</h3><p>Расскажите об изделии — менеджер свяжется и предложит маршрут испытаний.</p><a href="#cta-form" class="btn btn-primary" data-goal="article_cta_click" data-prefill="Вопрос из статьи: Применимость зарубежных данных" data-need="Не знаю, нужна консультация">Оставить заявку</a></div>
+      </div>
+    </div>
+  </section>
+<!--/enh:next-->
+
+  <section id="final-cta">
+    <div class="container">
+      <div class="final-cta">
+        <div class="copy">
+          <h2>Нужно оценить применимость данных к вашему изделию?</h2>
+          <p>Probarium сопоставит зарубежные клинические материалы с назначением медицинского изделия, целевой популяцией и выбранной процедурой регистрации, а затем обозначит, какие пробелы нужно закрыть.</p>
+          <p style="margin-top:14px;"><a href="/kontakty/" class="btn btn-outline" data-goal="article_cta_click">Обсудить клинические данные →</a></p>
+        </div>
+        <form id="cta-form" aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с сайта Probarium (blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf)">
+          <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="source_url" value="https://probarium.ru/blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf/">
+          <input type="hidden" name="source_article" value="Применимость зарубежных данных">
+          <!--lf:fields-->
+          <label class="visually-hidden" for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          <label class="visually-hidden" for="company">Компания</label>
+          <input id="company" name="company" type="text" placeholder="Компания или ИП" autocomplete="organization">
+          <label class="visually-hidden" for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Телефон" autocomplete="tel" aria-describedby="lf-contact-hint">
+          <label class="visually-hidden" for="email">Рабочая почта</label>
+          <input id="email" name="email" type="email" placeholder="Рабочая почта" autocomplete="email" aria-describedby="lf-contact-hint">
+          <p class="lf-hint" id="lf-contact-hint">Достаточно одного из двух: телефон или email</p>
+          <label class="visually-hidden" for="need">Что нужно</label>
+          <select id="need" name="need">
+            <option>Клинические испытания</option>
+            <option>Доклиника и токсикология</option>
+            <option>Технические испытания</option>
+            <option>Не знаю, нужна консультация</option>
+          </select>
+          <p class="lf-hint">Чем точнее данные, тем конкретнее будет первый разговор. Не знаете ответа: выберите «Не знаю», разберёмся вместе.</p>
+          <label class="visually-hidden" for="product_type">Что за изделие</label>
+          <select id="product_type" name="product_type">
+            <option value="">Что за изделие (необязательно)</option>
+            <option>Медицинское изделие (оборудование, расходные материалы)</option>
+            <option>Программное обеспечение, в том числе с ИИ</option>
+            <option>Диагностика in vitro (ИВД)</option>
+            <option>Имплантируемое изделие</option>
+            <option>Другое</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="risk_class">Класс потенциального риска</label>
+          <select id="risk_class" name="risk_class">
+            <option value="">Класс потенциального риска (необязательно)</option>
+            <option>1</option>
+            <option>2а</option>
+            <option>2б</option>
+            <option>3</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="stage">На каком вы этапе</label>
+          <select id="stage" name="stage">
+            <option value="">На каком вы этапе (необязательно)</option>
+            <option>Идея или концепт</option>
+            <option>Есть образец или прототип</option>
+            <option>Идут технические испытания</option>
+            <option>Готовим досье на регистрацию</option>
+            <option>Получили замечания экспертизы</option>
+            <option>Другое</option>
+          </select>
+          <label class="visually-hidden" for="message">Что нужно сделать или с чем столкнулись</label>
+          <textarea id="message" name="message" rows="3" placeholder="Например: нужна ли клиническая оценка, нужны ли испытания с участием человека, что отвечать на замечания экспертизы."></textarea>
+          <!--/lf:fields-->
+          <label class="consent">
+            <input type="checkbox" name="consent_pd" value="yes" required>
+            <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent_offer" value="yes" required>
+            <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
+          </label>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <!--lf:steps--><ol class="lf-steps"><li>Менеджер свяжется с вами в течение 2 рабочих дней.</li><li>Разберём изделие и предложим подходящую форму испытаний.</li><li>После уточнения исходных данных пришлём расчёт сроков и стоимости.</li></ol><!--/lf:steps-->
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Услуги</h3>
+        <ul>
+          <li><a href="/klinicheskie-ispytaniya-medizdeliy/">КИ медизделий</a></li>
+          <li><a href="/doklinicheskie-issledovaniya/">Доклиника и токсикология</a></li>
+          <li><a href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Компания</h3>
+        <ul>
+          <li><a href="/o-kompanii/">О компании</a></li>
+          <li><a href="/komanda/">Команда</a></li>
+          <li><a href="/licenzii-sertifikaty/">Партнёры и аккредитованные центры</a></li>
+          <li><a href="/kejsy/">Кейсы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="/npa/">НПА</a></li>
+          <li><a href="/reestry/">Реестры</a></li>
+          <li><a href="/glossariy/">Глоссарий</a></li>
+          <li><a href="/blog/">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <ul>
+          <li><a href="tel:+79853169104">+7 985 316-91-04</a></li>
+          <li><a href="mailto:info@probarium.ru">info@probarium.ru</a></li>
+          <li class="footer-social">
+            <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="40" height="40" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+            <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="40" height="40" alt="MAX" style="border-radius:9px;"></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Probarium, клиническое подразделение ГМТ · ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834</span>
+      <span>
+        <a href="/privacy/">Конфиденциальность</a> ·
+        <a href="/cookie/">Cookie</a> ·
+        <a href="/cookie/" data-cookie-settings>Настройки cookie</a> ·
+        <a href="/terms/">Соглашение</a> ·
+        <a href="/disclaimer/">Отказ от ответственности</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Применимость зарубежных данных к российской популяции",
+  "description": "Как обосновать применимость зарубежных клинических данных для медизделия в РФ: целевая популяция, клинический контекст, эквивалентность и дополнительные данные.",
+  "image": "https://probarium.ru/assets/img/blog/foreign-data-transfer-rf.svg",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://probarium.ru/blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf/",
+  "author": {
+    "@type": "Person",
+    "name": "Артемий-Татуш Танделов",
+    "jobTitle": "Генеральный директор Probarium"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Probarium",
+    "url": "https://probarium.ru/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://probarium.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://probarium.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Применимость зарубежных данных",
+      "item": "https://probarium.ru/blog/zarubezhnye-klinicheskie-dannye-populyaciya-rf/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Нужно ли обязательно включать российских пациентов в зарубежное клиническое исследование?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Универсальное требование о российской выборке для каждого медицинского изделия из критериев пункта 5 Правил ЕАЭС не следует. Заявитель должен показать, что зарубежные данные подтверждают заявленные показания и применимы к целевой популяции и условиям использования."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Обязателен ли отдельный мостовой клинический тест?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, нельзя выводить его необходимость только из страны проведения исходного исследования. Сначала определяют конкретный пробел; дополнительные данные собирают, если его не закрывают анализы, имеющиеся исследования или иные применимые клинические данные."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Достаточно ли наличия CE mark или регистрации изделия за рубежом?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Статус изделия на другом рынке не заменяет оценку клинических данных, назначения, версии изделия и применимости результата. Для данных другого изделия также нужно обосновать эквивалентность."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как оценивать применимость данных для ИВД?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Сопоставляют целевую популяцию и клинический спектр образцов, референсный метод, тип материала, лабораторные условия и заявленные показатели. Отдельно учитывают, как распространённость заболевания и состав выборки влияют на интерпретацию результатов."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли использовать ICH E5(R1) для медизделий?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ICH E5(R1) разработана для лекарственных препаратов. Она не устанавливает обязательный порядок оценки клинических данных медицинского изделия; для него используют применимые правила и рекомендации по медицинским изделиям."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="/assets/js/header-fx.js?v=2d519155" defer></script>
+<script src="/assets/js/article-cta.js?v=026d0dd2" defer></script>
+<script src="/assets/js/leads.js?v=86d73e4c" defer></script>
+<script src="/assets/js/cookie-banner.js?v=2aa6cad1" defer></script>
+</body>
+</html>
