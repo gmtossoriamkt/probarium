@@ -95,6 +95,7 @@ const CLUSTER_OF = {
   'dizajn-klinicheskogo-issledovaniya-medizdeliya-vidy': 'forms',
   'kriterii-vklyucheniya-isklyucheniya-ki': 'forms',
   'konechnye-tochki-ki-medizdeliya-kak-vybrat': 'forms',
+  'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'forms',
 };
 
 // Хабы кластеров для перелинковки: все статьи кластера получают ссылку на хаб(ы)
