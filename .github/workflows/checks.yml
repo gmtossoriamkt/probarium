@@ -1,0 +1,29 @@
+name: checks
+
+# Проверки PR до слияния в main. Production-деплой остаётся только в deploy-dist.yml.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: check-site
+        run: node scripts/check-site.js
+      - name: check-injections
+        run: bash scripts/check-injections.sh
+      - name: build-dist
+        run: node scripts/build-dist.js
+      - name: Проверка собранного сайта
+        run: |
+          test -f dist/404.html && test -f dist/index.html
+          for p in scripts CLAUDE.md AUDIT_TODO.md CNAME .github .githooks .git .claude .local; do
+            if [ -e "dist/$p" ]; then echo "::error::В dist попало служебное: $p"; exit 1; fi
+          done
