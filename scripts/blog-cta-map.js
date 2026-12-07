@@ -21,10 +21,12 @@ const CLUSTERS = {
   docs:    {cards: ['docs', 'service', 'calc'],  inline: {text: 'Готовите документы к подаче?', card: 'docs'}},
   clinic:  {cards: ['clinic', 'service', 'calc'], inline: {text: 'Выбираете клинику для КИ?', card: 'clinic'}},
   forms:   {cards: ['forms', 'calc', 'ask'],     inline: {text: 'Не уверены, какая форма испытаний нужна изделию?', card: 'forms'}},
+  cro:     {cards: ['service', 'ask', 'calc'],   inline: {text: 'Нужен план клинических испытаний для вашего изделия?', card: 'ask'}},
   general: {cards: ['forms', 'calc', 'ask'],     inline: {text: 'Нужна помощь с вашим проектом?', card: 'ask'}},
 };
 
 const CLUSTER_OF = {
+  'kak-vybrat-cro-dlya-ki-medizdeliy': 'cro',
   // сроки, стоимость, ускорение, выборка/мощность (численные оценки)
   'skolko-dlyatsya-ki-medizdeliya-sroki-po-etapam': 'cost',
   'sroki-vydachi-razresheniya-na-ki': 'cost',
