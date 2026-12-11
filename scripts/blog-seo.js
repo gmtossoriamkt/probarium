@@ -26,6 +26,7 @@ const TITLES = {
   'klinicheskaya-ocenka-medizdeliya-po-literature': 'Клиническая оценка по литературе: порядок по 421н',
   'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'Зарубежные клинические данные и популяция РФ',
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'Как выбрать CRO для КИ медизделия',
+  'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'КИ медизделия под ключ: этапы и состав работ',
 };
 const H1S = {
   'protokol-programma-ki-medizdeliya-ekspertiza': 'Экспертиза протокола (программы) КИ медизделия: что проверяет эксперт и как подготовиться',
@@ -43,6 +44,7 @@ const DESCRIPTIONS = {
   'otkazali-v-razreshenii': 'Отказали в разрешении на КИ медизделия: типичные причины отказа Росздравнадзора и стратегия повторной подачи заявления с учётом замечаний.',
   'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'Как обосновать применимость зарубежных клинических данных для медизделия в РФ: целевая популяция, клинический контекст, эквивалентность и дополнительные данные.',
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'Как выбрать CRO для клинических испытаний медицинского изделия: оцените опыт с медизделиями, центры, команду, методологию, качество, сроки и договор.',
+  'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'Что включает организация клинических испытаний медизделия под ключ: этапы CRO, документы, центр, контроль качества, границы ответственности и сметы.',
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
