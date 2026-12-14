@@ -27,7 +27,7 @@ const TITLES = {
   'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'Зарубежные клинические данные и популяция РФ',
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'Как выбрать CRO для КИ медизделия',
   'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'КИ медизделия под ключ: этапы и состав работ',
-  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Смена CRO: как передать проект КИ новому подрядчику',
+  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.',
 };
 const H1S = {
   'protokol-programma-ki-medizdeliya-ekspertiza': 'Экспертиза протокола (программы) КИ медизделия: что проверяет эксперт и как подготовиться',
