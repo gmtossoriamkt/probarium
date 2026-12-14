@@ -27,7 +27,7 @@ const TITLES = {
   'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'Зарубежные клинические данные и популяция РФ',
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'Как выбрать CRO для КИ медизделия',
   'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'КИ медизделия под ключ: этапы и состав работ',
-  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.',
+  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Смена CRO: как передать проект КИ новому подрядчику',
 };
 const H1S = {
   'protokol-programma-ki-medizdeliya-ekspertiza': 'Экспертиза протокола (программы) КИ медизделия: что проверяет эксперт и как подготовиться',
@@ -46,7 +46,7 @@ const DESCRIPTIONS = {
   'zarubezhnye-klinicheskie-dannye-populyaciya-rf': 'Как обосновать применимость зарубежных клинических данных для медизделия в РФ: целевая популяция, клинический контекст, эквивалентность и дополнительные данные.',
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'Как выбрать CRO для клинических испытаний медицинского изделия: оцените опыт с медизделиями, центры, команду, методологию, качество, сроки и договор.',
   'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'Что включает организация клинических испытаний медизделия под ключ: этапы CRO, документы, центр, контроль качества, границы ответственности и сметы.',
-  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Как сменить подрядчика по клиническому испытанию медизделия: какие документы и данные принять, как сохранить безопасность, роли участников и непрерывность проекта.',
+  'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.',
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
