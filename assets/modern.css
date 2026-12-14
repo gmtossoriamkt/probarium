@@ -249,3 +249,10 @@ form [aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38
 .pb-clients-cta a{color:var(--blue-sky);font-weight:600;text-decoration:underline;}
 @media (max-width:640px){.pb-clients{grid-template-columns:1fr;gap:0;}}
 .pb-clients-lead{font-size:17px;line-height:1.5;color:var(--gray-text);margin:0 0 20px;max-width:760px;}
+
+
+/* На мобильных блоговые заголовки и текст располагаются ближе к центру */
+@media (max-width:640px){
+  .container.page-intro:has(.article-meta),
+  .container.article-body{padding-left:32px;padding-right:32px;}
+}
