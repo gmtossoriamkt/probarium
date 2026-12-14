@@ -161,8 +161,8 @@ else {
 let cardCount = 0;
 if (fs.existsSync('blog/index.html')) {
   const idx = read('blog/index.html');
-  const cards = [...idx.matchAll(/<article class="case-card">\s*<span class="tag">([^<]*)<\/span>\s*<h3><a href="(\/blog\/[^"]+)">([^<]+)<\/a><\/h3>/g)]
-    .map(m => ({ tag: m[1], url: m[2], name: unent(m[3]) }));
+  const cards = [...idx.matchAll(/<article class="case-card">\s*<span class="tag">([\s\S]*?)<\/span>\s*<h3><a href="(\/blog\/[^"]+)">([^<]+)<\/a><\/h3>/g)]
+    .map(m => ({ tag: strip(m[1]), url: m[2], name: unent(m[3]) }));
   cardCount = cards.length;
   const dateOf = tag => { const m = tag.match(/(\d+) (\S+) (\d{4})\s*$/); return m && MONTHS[m[2]] ? +m[3] * 10000 + MONTHS[m[2]] * 100 + +m[1] : null; };
   const slugs = new Set();
