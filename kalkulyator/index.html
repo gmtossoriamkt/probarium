@@ -311,7 +311,8 @@ body.nav-open{overflow:hidden;}
             <option>Другое</option>
           </select>
           <label class="visually-hidden" for="cp-message">Что нужно сделать или с чем столкнулись</label>
-          <textarea id="cp-message" name="message" rows="3" placeholder="Параметры проекта (тип продукта, направление)"></textarea>
+          <textarea id="cp-message" name="message" rows="3" placeholder="Дополнительные сведения о проекте"></textarea>
+          <p class="lf-hint">При отправке к заявке будут добавлены выбранные параметры и результат расчёта.</p>
           <!--/lf:fields-->
           <label class="consent">
 <input type="checkbox" name="consent_pd" value="yes" required>
@@ -449,6 +450,27 @@ updateDirectionOptions();
   if(m && sel && directions.mi.some(function(d){ return d.value === m[1]; })){ sel.value = m[1]; }
 })();
 calculate();
+(function(){
+  var form = document.querySelector('form[aria-label="Форма запроса точного КП"]');
+  var message = document.getElementById('cp-message');
+  var previousCalculation = '';
+  if(!form || !message) return;
+  form.addEventListener('submit', function(){
+    calculate();
+    var direction = document.getElementById('direction');
+    var centers = document.getElementById('centers').value;
+    var preclinical = document.getElementById('doklinika').checked;
+    var details = message.value;
+    if(previousCalculation && details.indexOf(previousCalculation) === 0){
+      details = details.slice(previousCalculation.length);
+    }
+    previousCalculation = 'Расчёт на сайте\nНаправление: ' + direction.options[direction.selectedIndex].text +
+      '\nКлинических центров: ' + centers + '\nДоклиника: ' + (preclinical ? 'да' : 'нет') +
+      '\n' + document.getElementById('price-out').textContent +
+      '\n' + document.getElementById('timeline-out').textContent + '\n\n';
+    message.value = previousCalculation + details;
+  }, true);
+})();
 </script>
 
 

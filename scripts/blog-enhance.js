@@ -160,8 +160,7 @@ function enhanceArticle(file, slug) {
 function latestHtml() {
   const idx = fs.readFileSync(path.join(ROOT, 'blog/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const cards = [...idx.matchAll(/<article class="case-card">([\s\S]*?)<\/article>/g)].slice(0, 3).map(m => {
-    const tag = (m[1].match(/<span class="tag">([\s\S]*?)<\/span>/) || [])[1] || '';
-    const date = (tag.split('·')[1] || '').trim();
+    const date = ((m[1].match(/<time\b[^>]*>([\s\S]*?)<\/time>/) || [])[1] || '').trim();
     const a = m[1].match(/<h3><a href="([^"]+)">([\s\S]*?)<\/a><\/h3>/);
     const p = (m[1].match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '';
     return {date, href: a[1], title: a[2], text: p};

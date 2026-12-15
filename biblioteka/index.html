@@ -1,19 +1,8 @@
-<!--
-  Страница раздела "Библиотека" — med-local.ru/biblioteka/
-
-  Как подключить:
-  1. Разместите этот HTML в шаблоне раздела вашей CMS (или как отдельный статический шаблон).
-  2. Подключите biblioteka.css и biblioteka.js (пути ниже — поправьте под структуру сайта).
-  3. Данные документов лежат в biblioteka-data.json — грузятся через fetch() в biblioteka.js.
-     На проде замените путь на реальный API-эндпоинт или сгенерированный JSON из вашей CMS/БД.
-  4. Сами PDF-файлы разложите по путям, указанным в biblioteka-data.json (поле fileUrl),
-     например /files/biblioteka/po-s-ii/gost-iec-62304-....pdf
-  5. Для SEO рекомендуется ТАКЖE сгенерировать отдельную статическую страницу на каждый
-     документ (шаблон — card-template-example.html из предыдущей поставки) — модалка на этой
-     странице ускоряет и упрощает UX, а отдельные страницы дают возможность индексации в
-     поисковиках по прямому URL документа.
--->
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Библиотека НПА и ГОСТов для медицинских изделий — Probarium</title>
 <meta name="description" content="Бесплатная база нормативных документов и стандартов для медицинских изделий. Скачивайте любой документ одним нажатием — без регистрации.">
 <meta property="og:title" content="Библиотека НПА и ГОСТов для медицинских изделий — Probarium">
@@ -29,6 +18,9 @@
 <link rel="canonical" href="https://probarium.ru/biblioteka/">
 <link rel="stylesheet" href="biblioteka.css?v=2">
 
+</head>
+<body>
+<main>
 <section class="lib">
 
   <nav class="lib-breadcrumbs" aria-label="Хлебные крошки">
@@ -111,7 +103,11 @@
   </div>
 </div>
 
+</main>
 <div class="lib-legal">ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834 · <a href="/privacy/">Политика конфиденциальности</a> · <a href="/cookie/">Политика cookie</a> · <a href="/cookie/" data-cookie-settings>Настройки cookie</a></div>
 
 <script src="biblioteka.js?v=1" defer></script>
 <script src="/assets/js/cookie-banner.js" defer></script>
+
+</body>
+</html>
