@@ -377,3 +377,15 @@ header.site-header .pb-hdr .header-cta.btn:hover,
 @media(max-width:340px){
   .pb-menu .pb-menu-body{padding-inline-start:40px;padding-inline-end:12px}
 }
+
+
+/* Keep page content aligned with the header on narrow screens. */
+.container.breadcrumbs,.container.page-intro{padding-inline:24px}
+@media(max-width:640px){
+  body .container{padding-inline:clamp(20px,6vw,28px)!important}
+  .container.page-intro .btn{max-width:100%;white-space:normal;text-align:center}
+}
+.blog-list-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.blog-list-controls[hidden],.cases>.case-card[hidden]{display:none!important}
+.blog-list-count{color:var(--gray-text,#506675);font-size:14px}
+.blog-list-controls button:focus-visible{outline:2px solid #006b78;outline-offset:3px}
