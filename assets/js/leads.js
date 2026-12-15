@@ -122,9 +122,37 @@
     el.textContent = text;
   }
 
+  // Необязательные сведения доступны по запросу. Без JavaScript поля остаются видимыми.
+  function simplifyFields(form){
+    var pairs = ['product_type', 'risk_class', 'stage'].map(function(name){
+      var select = form.querySelector('select[name="' + name + '"]');
+      var label = select && select.id ? form.querySelector('label[for="' + select.id + '"]') : null;
+      return {select: select, label: label};
+    });
+    if(pairs.some(function(p){ return !p.select || !p.label || p.select.required ||
+      p.select.parentNode !== form || p.label.parentNode !== form; })) return;
+    var details = document.createElement('details');
+    details.className = 'lead-details';
+    details.style.cssText = 'margin:8px 0 14px;line-height:1.5;';
+    var summary = document.createElement('summary');
+    summary.textContent = 'Добавить сведения об изделии (необязательно)';
+    summary.style.cssText = 'cursor:pointer;font-weight:600;color:inherit;';
+    details.appendChild(summary);
+    details.open = pairs.some(function(p){ return !!p.select.value; });
+    form.insertBefore(details, pairs[0].label);
+    pairs.forEach(function(p){ details.appendChild(p.label); details.appendChild(p.select); });
+  }
+
   function bind(form){
     if(form.dataset.leadsBound) return;
     form.dataset.leadsBound = '1';
+    simplifyFields(form);
+    var started = false;
+    form.addEventListener('focusin', function(e){
+      if(!started && e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){
+        started = true; goal('lead_form_start', {page: location.pathname});
+      }
+    });
     if(window.fetch && window.FormData && window.Promise) form.setAttribute('novalidate', '');   // свои сообщения вместо подсказок браузера
     form.addEventListener('input', function(e){ if(e.target && e.target.getAttribute('aria-invalid')) markInvalid(form, null); });
     form.addEventListener('submit', function(e){
@@ -132,7 +160,7 @@
       e.preventDefault();
       if(form.dataset.sending === '1') return;
       var bad = validate(form);
-      if(bad){ showError(form, bad.text); markInvalid(form, bad.field); return; }
+      if(bad){ goal('lead_validation_error', {page: location.pathname, field: bad.field ? bad.field.name : 'unknown'}); showError(form, bad.text); markInvalid(form, bad.field); return; }
       markInvalid(form, null);
       form.dataset.sending = '1';
       var btn = form.querySelector('button[type="submit"]');
