@@ -30,9 +30,15 @@
     rate_limited: 'Слишком много попыток, попробуйте позже или напишите на ' + MAIL
   };
 
-  function goal(name, params){ try{ if(typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', name, params || {}); }catch(e){} }
-  /* Цель «заявка отправлена»: только если счётчик загружен (analytics.js подключается после согласия на cookie) */
-  function leadGoal(){ try{ if(typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', 'lead_submit'); }catch(e){} }
+  /* Аналитика разрешена только после согласия на cookie, включая повторную отправку. */
+  function goal(name, params){
+    try {
+      if(localStorage.getItem('cookieConsent') !== 'accepted' ||
+        window['disableYaCounter' + COUNTER] || typeof window.ym !== 'function') return;
+      window.ym(COUNTER, 'reachGoal', name, params || {});
+    } catch(e){}
+  }
+  function leadGoal(){ goal('lead_submit'); }
   var article = (location.pathname.match(/\/blog\/([^\/]+)\//) || [])[1] || '';
 
   function on(v){ return v === true || v === 'on' || v === 'yes' || v === 'true' || v === '1'; }
@@ -78,7 +84,7 @@
     var f = Object.assign({}, next.f); f._subject = '[ПОВТОРНАЯ ОТПРАВКА] ' + (f._subject || 'Заявка с сайта Probarium');
     post(f).then(function(r){
       queueSet(r.ok || !retriable(r) ? q : [next].concat(q));   // 4xx не повторяем
-      if(r.ok){ goal('lead_resent'); if(q.length) queueFlush(); }
+      if(r.ok){ goal('lead_resent'); leadGoal(); if(q.length) queueFlush(); }
     });
   }
 
