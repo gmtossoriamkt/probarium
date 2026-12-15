@@ -256,3 +256,107 @@ form [aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38
   .container.page-intro:has(.article-meta),
   .container.article-body{padding-left:32px;padding-right:32px;}
 }
+
+/* Клиническая палитра и оформление интерфейса */
+:root{
+  --blue-deep:#12334b; --ink:#102b40; --blue-sky:#176d96; --blue-pale:#e7f4f8;
+  --gold:#006b78; --gold-pale:#fff; --bg:#f3f8fb; --tint:#eaf3f8;
+  --border:#ccdce6; --gray-text:#485d6d;
+  --radius:12px; --radius-sm:8px;
+  --shadow-sm:0 2px 8px rgba(18,51,75,.06);
+  --shadow-md:0 10px 24px rgba(18,51,75,.11);
+}
+body{background:#f3f8fb;color:#203848}
+header.site-header{background:#fff;border-bottom:1px solid #c4d8e4}
+header.site-header.scrolled{background:#fff;box-shadow:0 4px 14px rgba(18,51,75,.10)}
+.btn{border-radius:8px}
+.btn-primary,.btn-primary:hover,.btn-primary:focus-visible{
+  background:#006b78;color:#fff;border-color:#006b78;
+  box-shadow:0 3px 9px rgba(0,107,120,.18);
+}
+.btn-primary:hover,.btn-primary:focus-visible{background:#005762;border-color:#005762}
+.btn-outline{background:#fff;border-color:#8ba9bc;color:#12334b}
+.btn-outline:hover,.btn-outline:focus-visible{background:#e7f4f8;border-color:#176d96}
+.section-head::before{color:#006b78;letter-spacing:.10em}
+.section-head::after{background:#007785;width:42px;height:3px;border-radius:0}
+.card,.form-card,.case-card,.segment,.risk-card,.related-card,.trigger,details.faq-item{
+  border-color:#ccdce6;border-radius:12px;
+}
+.card:hover,.form-card:hover,.case-card:hover,.segment:hover,.related-card:hover,.trigger:hover{
+  border-color:#6c9fb4;box-shadow:0 7px 18px rgba(18,51,75,.10);
+}
+.card::after,.pb-progress{background:linear-gradient(90deg,#176d96,#008894)}
+.card a.more,.form-card a.more{color:#17648b}
+:focus-visible{outline:2px solid #087a91;outline-offset:3px}
+body.home-page .hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(115deg,#102c43 0%,#163e56 62%,#165468 100%);
+  border-bottom:1px solid #426d80;
+}
+body.home-page .hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(157,219,230,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(157,219,230,.10) 1px,transparent 1px);
+  background-size:36px 36px;mask-image:none;-webkit-mask-image:none;
+}
+body.home-page .hero h1{color:#fff}
+body.home-page .hero .home-kicker{
+  color:#9fe2e6;font-size:13px;letter-spacing:.035em;
+  border-left:3px solid #65d5da;padding-left:10px;
+}
+body.home-page .hero .hero-subtitle{color:#e1eef5}
+body.home-page .hero .home-hero-note{color:#b9d2df}
+body.home-page .hero .hero-actions .btn-primary{
+  background:#74dce0;color:#102c43;border-color:#74dce0;box-shadow:none;
+}
+body.home-page .hero .hero-actions .btn-primary:hover{background:#a4edf0;border-color:#a4edf0}
+body.home-page .hero .hero-actions .btn-outline{
+  background:transparent;color:#f3f9fc;border-color:#91afbf;box-shadow:none;
+}
+body.home-page .hero .hero-actions .btn-outline:hover{background:#234e65}
+body.home-page .hero .hero-media{
+  background:#173b50;border:1px solid #608597;border-radius:14px;padding:6px;
+  box-shadow:0 16px 34px rgba(4,21,34,.24);transform:none;
+}
+body.home-page .hero .hero-media img{border-radius:9px;mask-image:none;-webkit-mask-image:none}
+body.home-page .hero-media figcaption{
+  display:flex;align-items:center;gap:8px;padding:10px 8px 5px;
+  color:#c8e1eb;font:500 12px/1.4 ui-monospace,Consolas,monospace;
+}
+body.home-page .hero-media figcaption::before{
+  content:"";width:8px;height:8px;flex:none;border:1px solid #74dce0;
+  background:#74dce0;border-radius:50%;
+}
+body.home-page .trust-strip{background:#fff;border-color:#cbdce6}
+body.home-page .home-start{background:#eaf3f8;border-color:#cbdce6}
+body.home-page .home-start-link{
+  border-radius:10px;border:1px solid #c6d9e5;border-left:3px solid #168391;
+  background:#fff;box-shadow:0 2px 7px rgba(18,51,75,.05);
+}
+body.home-page .home-start-number,body.home-page .home-start-arrow{color:#006b78}
+body.home-page .hero a:focus-visible{outline:3px solid #a4edf0;outline-offset:3px}
+@media(max-width:640px){
+  body.home-page .hero .home-kicker{font-size:12px}
+  body.home-page .hero .hero-media{padding:4px;border-radius:12px}
+  body.home-page .hero-media figcaption{font-size:11px;padding:8px 6px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.form-card,.case-card,.segment,.related-card,.trigger,.btn{transition:none}
+}
+
+/* Единый цвет действий в шапке, меню и мобильной панели */
+header.site-header .pb-hdr .header-cta.btn,
+.pb-menu .btn.pb-menu-cta,.pb-dock a.d-main{
+  background:#006b78;color:#fff;border-color:#006b78;box-shadow:none;
+}
+header.site-header .pb-hdr .header-cta.btn:hover,
+.pb-menu .btn.pb-menu-cta:hover,.pb-dock a.d-main:hover{
+  background:#005762;color:#fff;border-color:#005762;
+}
+.pb-menu-nav a[aria-current="page"]{color:#005762;background:#e7f4f8}
+.pb-burger:hover,.pb-burger:focus-visible,.pb-burger[aria-expanded="true"],
+.pb-menu-close:hover,.pb-msg:hover,.pb-hdr-contacts a.pb-hdr-max:hover{background:#e7f4f8;border-color:#006b78}
+@media(min-width:801px){
+  body.home-page .hero .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  body.home-page .hero h1{font-size:clamp(36px,3.7vw,54px)}
+}
