@@ -177,7 +177,29 @@
     }
   };
 
+  // Передаём только выбранную услугу из каталога. Сообщение остаётся редактируемым.
+  function prefillService(){
+    if(location.pathname !== '/kontakty/') return;
+    var services = {
+  "clinical-data": "Анализ клинических данных",
+  "human-studies": "Испытания с участием человека",
+  "ivd": "Клинико-лабораторные испытания ИВД",
+  "toxicology": "Токсикология медизделий",
+  "emc": "Испытания ЭМС",
+  "software": "Валидация ПО медизделий",
+  "registration": "Испытания для досье",
+  "documentation": "Разработка протокола и досье",
+  "ethics": "Сопровождение этического комитета",
+  "selection": "Подбор услуги"
+};
+    var key = new URLSearchParams(location.search).get('service');
+    if(!Object.prototype.hasOwnProperty.call(services, key)) return;
+    var message = document.querySelector('form[action*="functions.yandexcloud.net"] [name="message"]');
+    if(message && !message.value.trim()) message.value = 'Интересует услуга: ' + services[key] + '\n';
+  }
+
   function init(){
+    prefillService();
     [].forEach.call(document.querySelectorAll('form[action*="functions.yandexcloud.net"]'), bind);
     queueFlush();
   }
