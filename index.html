@@ -379,8 +379,63 @@ body.nav-open{overflow:hidden;}
 <link rel="stylesheet" href="/assets/css/header-fx.css">
 <link rel="stylesheet" href="/assets/modern.css">
 <script defer src="/assets/modern.js"></script>
+<style>
+/* Главная страница */
+.home-page .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(44px,6vw,92px) 0;background:linear-gradient(115deg,#edf5fc 0%,#f8fbff 58%,#e3effb 100%);border-bottom:1px solid #d7e4f1;}
+.home-page .hero::before{background:radial-gradient(ellipse at 85% 10%,rgba(55,138,221,.14),transparent 55%);mask-image:none;-webkit-mask-image:none;}
+.home-page .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(28px,4.5vw,68px);align-items:center;}
+.home-page .hero-text{min-width:0;}
+.home-page .home-kicker{display:inline-block;margin-bottom:17px;color:#24578b;font-size:13px;font-weight:700;letter-spacing:.035em;}
+.home-page .hero h1{font-size:clamp(36px,4.1vw,58px);line-height:1.08;letter-spacing:-.035em;color:#0f2a4d;margin:0 0 19px;max-width:650px;overflow-wrap:break-word;}
+.home-page .hero .hero-subtitle{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#30465f;max-width:570px;margin:0 0 24px;}
+.home-page .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0;}
+.home-page .hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 19px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.35;text-align:center;}
+.home-page .hero-actions .btn-primary{background:#ff701f;color:#102a4b;border:1px solid #ff701f;box-shadow:0 5px 14px rgba(197,81,12,.18);}
+.home-page .hero-actions .btn-primary:hover{background:#ff853f;border-color:#ff853f;}
+.home-page .hero-actions .btn-outline{background:#fff;color:#0f2a4d;border:1px solid #829bb5;box-shadow:none;}
+.home-page .hero-actions .btn-outline:hover{background:#e4f0fb;}
+.home-page .home-hero-note{margin:17px 0 0;color:#405974;font-size:13px;line-height:1.5;}
+.home-page .hero-media{margin:0;transform:none;min-width:0;border:1px solid #b7cee5;background:#dce9f5;border-radius:20px;padding:5px;box-shadow:0 18px 42px rgba(15,42,77,.16);overflow:hidden;}
+.home-page .hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:15px;mask-image:none;-webkit-mask-image:none;}
+.home-page .trust-strip{background:#fff;padding:14px 0;}
+.home-page .trust-strip ul{color:#435a73;font-size:13px;row-gap:7px;}
+.home-page .home-start{background:#f1f6fc;padding:clamp(38px,5vw,68px) 0;border-bottom:1px solid #dce6f1;}
+.home-page .home-start-head{margin-bottom:22px;}
+.home-page .home-start-head h2{font-size:clamp(28px,3vw,40px);line-height:1.2;color:#0f2a4d;margin:0 0 5px;}
+.home-page .home-start-head p{color:#40556b;font-size:16px;margin:0;}
+.home-page .home-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.home-page .home-start-link{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:20px 38px 20px 20px;background:#fff;border:1px solid #cbdceb;border-radius:15px;color:#30465f;line-height:1.45;transition:box-shadow .2s,border-color .2s,transform .2s;}
+.home-page .home-start-link:hover{border-color:#5689bc;box-shadow:0 8px 20px rgba(15,42,77,.1);transform:translateY(-2px);}
+.home-page .home-start-number{font-family:ui-monospace,monospace;font-size:12px;color:#24578b;font-weight:700;margin-bottom:3px;}
+.home-page .home-start-link strong{font-size:19px;color:#0f2a4d;line-height:1.3;}
+.home-page .home-start-link span:not(.home-start-number):not(.home-start-arrow){font-size:14px;}
+.home-page .home-start-arrow{position:absolute;right:17px;top:19px;color:#24578b;font-size:20px;}
+.home-page #uslugi .section-head{max-width:850px;}
+.home-page #uslugi .card{border-radius:16px;border-color:#d4e1ee;box-shadow:0 4px 12px rgba(15,42,77,.05);}
+.home-page .hero a:focus-visible,.home-page .home-start-link:focus-visible{outline:3px solid #1766ad;outline-offset:3px;}
+@media(max-width:800px){
+ .home-page .hero-grid{grid-template-columns:1fr;gap:24px;}
+ .home-page .hero-media{max-width:620px;}
+ .home-page .hero h1{max-width:620px;}
+}
+@media(max-width:640px){
+ .home-page .container{padding-left:20px;padding-right:20px;}
+ .home-page .hero{padding:36px 0 32px;}
+ .home-page .hero h1{font-size:clamp(32px,8.2vw,43px);}
+ .home-page .hero .hero-subtitle{font-size:16px;margin-bottom:20px;}
+ .home-page .home-kicker{margin-bottom:12px;font-size:12px;}
+ .home-page .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;}
+ .home-page .hero-actions .btn{width:100%;}
+ .home-page .hero-media{border-radius:15px;padding:4px;}
+ .home-page .hero-media img{border-radius:11px;}
+ .home-page .home-start-grid{grid-template-columns:1fr;gap:10px;}
+ .home-page .home-start-link{padding:14px 38px 14px 16px;}
+ .home-page .trust-strip ul li{border:0;padding:0 8px;font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){.home-page .home-start-link{transition:none;}.home-page .home-start-link:hover{transform:none;}}
+</style>
 </head>
-<body>
+<body class="home-page">
 <a href="#main" class="skip-link">Перейти к содержимому</a>
 
 <!--pb:header-->
@@ -456,17 +511,17 @@ body.nav-open{overflow:hidden;}
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="home-title">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">&gt; Агрегатор клинических испытаний медизделий</span>
-        <h1>Клинические испытания медизделий — <span style="color:var(--gold);">подбор центра и сопровождение.</span></h1>
-        <p class="hero-subtitle">Контрактная исследовательская организация (агрегатор) полного цикла: клинические испытания медицинских изделий и всё, что для них нужно — доклиника, токсикология, технические испытания — для регистрации в РФ и ЕАЭС (Евразийский экономический союз).</p>
-        <p class="lead">Подбираем подходящий центр с учётом назначения изделия и требований к испытаниям. Сопровождаем подготовку документов и этапы регистрации.</p>
+        <span class="home-kicker">Probarium · Клинические исследования</span>
+        <h1 id="home-title">Клинические испытания медицинских изделий</h1>
+        <p class="hero-subtitle">Подберём аккредитованный центр и поможем подготовить документы для испытаний и регистрации изделия в РФ и ЕАЭС.</p>
         <div class="hero-actions">
-          <a href="/podbor-ispytaniy/" class="btn btn-primary">Подобрать форму испытаний</a>
+          <a href="/podbor-ispytaniy/" class="btn btn-primary">Подобрать испытания</a>
           <a href="/kalkulyator/" class="btn btn-outline">Рассчитать стоимость</a>
         </div>
+        <p class="home-hero-note">Клинические, технические и доклинические испытания</p>
       </div>
       <div class="hero-media">
         <picture>
@@ -476,7 +531,6 @@ body.nav-open{overflow:hidden;}
       </div>
     </div>
   </section>
-
   <div class="trust-strip">
     <div class="container">
       <ul aria-label="Стандарты клинических испытаний медизделий">
@@ -487,10 +541,17 @@ body.nav-open{overflow:hidden;}
     </div>
   </div>
 
-  <!-- ЧТО МЫ ДЕЛАЕМ -->
-  <section class="thesis" aria-label="Ключевой тезис">
+  <section class="home-start" aria-labelledby="home-start-title">
     <div class="container">
-      <p class="thesis-text">Ядро работы Probarium — <em>клинические испытания медицинских изделий.</em></p>
+      <div class="home-start-head">
+        <h2 id="home-start-title">С чего начать</h2>
+        <p>Выберите задачу, чтобы узнать о подходящем этапе работы.</p>
+      </div>
+      <div class="home-start-grid">
+        <a class="home-start-link" href="/klinicheskie-ispytaniya-medizdeliy/"><span class="home-start-number" aria-hidden="true">01</span><strong>Клинические испытания</strong><span>Варианты исследований и сопровождение</span><span class="home-start-arrow" aria-hidden="true">↗</span></a>
+        <a class="home-start-link" href="/tehnicheskie-ispytaniya-medizdeliy/"><span class="home-start-number" aria-hidden="true">02</span><strong>Технические испытания</strong><span>Проверка характеристик изделия</span><span class="home-start-arrow" aria-hidden="true">↗</span></a>
+        <a class="home-start-link" href="/razrabotka-dokumentatsii/"><span class="home-start-number" aria-hidden="true">03</span><strong>Разработка документов</strong><span>Протоколы, отчёты и досье</span><span class="home-start-arrow" aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
 
