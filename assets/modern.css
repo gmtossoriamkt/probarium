@@ -360,3 +360,20 @@ header.site-header .pb-hdr .header-cta.btn:hover,
   body.home-page .hero .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
   body.home-page .hero h1{font-size:clamp(36px,3.7vw,54px)}
 }
+
+/* Панель навигации: отступ слева и выравнивание к правому краю */
+.pb-menu .pb-menu-body{
+  width:100%;max-width:520px;margin-inline-start:auto;
+  padding:8px 24px 28px 72px;box-sizing:border-box;
+}
+.pb-menu .pb-menu-nav,.pb-menu .pb-menu-foot{width:100%}
+.pb-menu .pb-acc-list .pb-sub-link{padding-inline-start:16px}
+@media(min-width:641px) and (max-width:1099.98px){
+  .pb-menu{width:min(480px,100%);box-shadow:-12px 0 40px rgba(15,42,77,.18)}
+}
+@media(max-width:640px){
+  .pb-menu .pb-menu-body{padding:8px 16px 24px clamp(48px,17vw,88px)}
+}
+@media(max-width:340px){
+  .pb-menu .pb-menu-body{padding-inline-start:40px;padding-inline-end:12px}
+}
