@@ -97,8 +97,8 @@ function write(file, doc) {
 
 // --- blog/index.html ---
 const idx = read('blog/index.html');
-const CARD_RE = /<article class="case-card">\s*<span class="tag">([^<]*)<\/span>\s*<h3><a href="(\/blog\/[^"]+)">([^<]+)<\/a><\/h3>/g;
-const cards = [...idx.text.matchAll(CARD_RE)].map(m => ({ index: m.index, tag: m[1], url: m[2], name: unesc(m[3]) }));
+const CARD_RE = /<article class="case-card">\s*<span class="tag">([\s\S]*?)<\/span>\s*<h3><a href="(\/blog\/[^"]+)">([^<]+)<\/a><\/h3>/g;
+const cards = [...idx.text.matchAll(CARD_RE)].map(m => ({ index: m.index, tag: norm(m[1]), url: m[2], name: unesc(m[3]) }));
 if (!cards.length) fail('в blog/index.html не найдено ни одной карточки (<article class="case-card">)');
 const url = '/blog/' + slug + '/';
 if (cards.some(c => c.url === url)) fail('карточка ' + slug + ' уже есть в blog/index.html');
@@ -111,7 +111,7 @@ if (dateKey < firstKey) fail('дата ' + dateIso + ' раньше первой
 const eol = '\n';
 const card =
   '<article class="case-card">' + eol +
-  '          <span class="tag">' + esc(category) + ' · ' + dateRu + '</span>' + eol +
+  '          <span class="tag">' + esc(category) + '<span class="tag-separator" aria-hidden="true"> · </span><time class="publication-date" datetime="' + dateIso + '">' + dateRu + '</time></span>' + eol +
   '          <h3><a href="' + url + '">' + esc(title) + '</a></h3>' + eol +
   '          <p>' + esc(desc) + '</p>' + eol +
   '        </article>' + eol + '        ';
