@@ -27,6 +27,7 @@ const CLUSTERS = {
 
 const CLUSTER_OF = {
   'kak-vybrat-cro-dlya-ki-medizdeliy': 'cro',
+  'kontrol-raboty-cro-ki-medizdeliya': 'cro',
   'klinicheskie-ispytaniya-medizdeliya-pod-klyuch': 'cro',
   'peredat-klinicheskoe-ispytanie-drugomu-podryadchiku': 'cro',
   // сроки, стоимость, ускорение, выборка/мощность (численные оценки)
