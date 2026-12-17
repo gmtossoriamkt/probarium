@@ -1,0 +1,119 @@
+const fs = require('node:fs')
+const {execFileSync} = require('node:child_process')
+const assert = require('node:assert/strict')
+process.chdir(require('node:path').resolve(__dirname,'..'))
+const read = p => fs.readFileSync(p,'utf8').replaceAll('\r','')
+const site = 'https://probarium.ru'
+const sample = 'kontrol-raboty-cro-ki-medizdeliya'
+const template = read('blog/'+sample+'/index.html')
+const ref = {
+ z:['ISO 10993-1:2025, карточка стандарта','https://www.iso.org/standard/10993-1'],
+ r:['Росздравнадзор, клинические испытания и документы','https://roszdravnadzor.gov.ru/medproducts/clinical'],
+ n:['Росздравнадзор, порядок оценки соответствия','https://roszdravnadzor.gov.ru/medproducts/clinical/documents/91431'],
+ p:['Реестр выданных разрешений Росздравнадзора','https://roszdravnadzor.gov.ru/services/clinic/'],
+ e:['Правила ЕАЭС, решение Совета ЕЭК № 29','https://docs.eaeunion.org/documents/306/2245/'],
+ c:['IMDRF, клиническая оценка','https://www.imdrf.org/documents/clinical-evaluation'],
+ i:['IMDRF, клинические исследования','https://www.imdrf.org/documents/clinical-investigation'],
+ ...Object.fromEntries(Object.entries({
+ d:['Дизайн клинических исследований изделий','design-considerations-pivotal-clinical-investigations-medical-devices'],
+ m:['Мониторинг с учётом рисков','risk-based-approach-monitoring-clinical-investigations-questions-and-answers'],
+ s:['Электронные первичные данные','electronic-source-data-clinical-investigations'],
+ t:['Технологии удалённого сбора данных','digital-health-technologies-remote-data-acquisition-clinical-investigations'],
+ b:['Биологическая оценка и управление рисками','use-international-standard-iso-10993-1-biological-evaluation-medical-devices-part-1-evaluation-and']
+ }).map(([k,[title,url]])=>[k,['FDA, '+title,'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/'+url]]))
+}
+const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const list = read('scripts/articles.txt').trim().split(/\n\n+/).map(block=>{
+ const [head,desc,lead,...lines]=block.split('\n')
+ const [num,slug,title,h1,refs,links]=head.split('|')
+ assert(/^[a-z0-9-]+$/.test(slug) && lines.length>=7 && desc.length>=90 && desc.length<=200,head)
+ return {num,slug,title,h1,refs,links,desc,lead,lines,url:site+'/blog/'+slug+'/'}
+})
+for(const key of ['slug','num','title','h1','desc']) assert.equal(new Set(list.map(a=>a[key])).size,list.length,key)
+function render(a,date){
+ const {slug,title,h1,desc,lead,lines,links,refs}=a
+ const faq=[],body=[],toc=[]
+ let cta
+ for(const line of lines){
+   const [key,...parts]=line.split('|')
+   if(key==='?'){assert.equal(parts.length,2);faq.push({'@type':'Question',name:parts[0],acceptedAnswer:{'@type':'Answer',text:parts[1]}});continue}
+   if(key==='!'){cta=parts[0];continue}
+   const id='part-'+(toc.length+1)
+   toc.push('<li><a href="#'+id+'">'+escape(key)+'</a></li>')
+   body.push('<h2 id="'+id+'">'+escape(key)+'</h2>')
+   for(const p of parts) body.push(p.startsWith('*')?'<ul>'+p.slice(1).split('~').map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':p.startsWith('#')?'<h3>'+escape(p.slice(1))+'</h3>':'<p>'+escape(p)+'</p>')
+ }
+ assert(cta && faq.length>=2 && toc.length>=4 && body.join('').includes('<h3>'),slug)
+ const content=['<details class="toc" open><summary>Содержание</summary><ol>'+toc.join('')+'</ol></details>',...body,
+ '<h2 id="faq">Частые вопросы</h2>',...faq.map(q=>'<details class="faq-item"><summary>'+escape(q.name)+'</summary><p>'+escape(q.acceptedAnswer.text)+'</p></details>'),
+ '<h2 id="sources">Источники</h2><ul>',...[...refs].map(k=>'<li><a href="'+ref[k][1]+'">'+ref[k][0]+'</a></li>'),'</ul>',
+ /[cimdtsb]/.test(refs)?'<p>Международные рекомендации приведены для разбора методики. Применимые требования зависят от выбранной процедуры регистрации в РФ или ЕАЭС.</p>':''].join('\n')
+ const related=links.split(' ').map(link=>{
+   const name=read('blog/'+link+'/index.html').match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g,'')
+   return '<a class="related-card" href="/blog/'+link+'/">'+name+'</a>'
+ }).join('\n')
+ const ru=new Date(date).toLocaleDateString('ru-RU',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).replace(/\sг\.$/,'')
+ const stamp=date+'T09:00:00+03:00'
+ const html=template.replaceAll(sample,slug).replaceAll('2026-12-16T10:00:00+03:00',stamp)
+ .replaceAll('Контроль работы CRO',escape(title)).replaceAll(template.match(/<title>(.*?)<\/title>/)[1],escape(title))
+ .replaceAll(template.match(/name="description" content="([^"]+)/)[1],escape(desc))
+ .replace(/property="og:image:alt" content="[^"]+"/,'property="og:image:alt" content="Probarium"')
+ .replace('16 декабря 2026',ru).replace('8 мин чтения',Math.max(2,Math.ceil(content.split(/\s+/).length/190))+' мин чтения')
+ .replace(/Автор: <strong.*?<\/strong>, генеральный директор Probarium/,'Редакция Probarium')
+ .replace(/<h1>.*?<\/h1>/,'<h1>'+escape(h1)+'</h1>').replace(/<p class="lead">.*?<\/p>/,'<p class="lead">'+escape(lead)+'</p>')
+ .replace(/<!--enh:toc-->[^]*?(?=<section aria-labelledby="related-h2")/,content+'\n</div></section>\n')
+ .replace(/<div class="related-grid">[^]*?<\/div>/,'<div class="related-grid">'+related+'</div></div>')
+ .replace(/<h2>Нужен план контроля CRO[^]*?<\/p>/,'<h2>Обсудить проект с Probarium</h2><p>'+escape(cta)+'</p>')
+ .replace(/<script type="application\/ld\+json">([^]*?)<\/script>/g,(_,raw)=>{
+ const j=JSON.parse(raw)
+ if(j['@type']==='BlogPosting') Object.assign(j,{headline:h1,description:desc,author:{'@type':'Organization',name:'Probarium',url:site+'/'}})
+ if(j['@type']==='FAQPage') j.mainEntity=faq
+ if(j['@type']==='BreadcrumbList') j.itemListElement.at(-1).name=h1
+ return '<script type="application/ld+json">\n'+JSON.stringify(j,null,2)+'\n</script>'
+ })
+ assert(html.includes(content) && html.includes(escape(cta)) && html.includes(related))
+ return html
+}
+const preview=process.argv[2]==='--preview'
+assert(!preview || !process.env.GITHUB_ACTIONS,'Preview only in a disposable local copy')
+const previous=preview?'':read(process.argv[2])
+const now=new Date(Date.now()+10800000).toISOString()
+const today=now.slice(0,10)
+const released=[]
+for(const a of list){
+ if(!previous.includes('<loc>'+a.url+'</loc>')) continue
+ const match=previous.match(new RegExp('<loc>'+a.url.replaceAll('.','\\.')+'</loc>\\s*<lastmod>([0-9-]+)</lastmod>'))
+ assert(match && a===list[released.length] && match[1]<=today,'Unexpected queue order or date '+a.slug)
+ released.push([a,match[1]])
+}
+let fresh=false
+const next=list[released.length]
+const occupied=read('blog/index.html').includes('datetime="'+today+'"') || released.some(([,d])=>d===today)
+if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && now.slice(11,16)>='09:00' && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
+ released.push([next,today]);fresh=true
+}
+if(preview){
+ let day=new Date('2026-12-17')
+ for(const a of list){
+ while([0,6].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate()+1)
+ released.push([a,day.toISOString().slice(0,10)])
+ day.setUTCDate(day.getUTCDate()+1)
+ }
+}
+const deploy=process.env.GITHUB_EVENT_NAME!=='schedule'||fresh
+const latest=released.at(-1)?.[0].url||''
+const result='deploy='+(deploy?'yes':'no')+'\nfresh='+(fresh?'yes':'no')+'\nlatest='+latest+'\nleft='+(list.length-released.length)+'\n'
+console.log(result)
+if(process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,result)
+if(!deploy)process.exit(0)
+for(const [a,date] of released){
+ const dir='blog/'+a.slug
+ assert(!fs.existsSync(dir),a.slug)
+ fs.mkdirSync(dir)
+ fs.writeFileSync(dir+'/index.html',render(a,date))
+ execFileSync(process.execPath,['scripts/add-blog-card.js','--slug',a.slug,'--title',a.h1,'--desc',a.desc,'--date',date,...(preview?['--preview-queue']:[])],{stdio:'inherit'})
+}
+if(latest){
+ const sm=read('sitemap.xml').replace(/(<loc>https:\/\/probarium\.ru\/blog\/<\/loc>\s*<lastmod>)[^<]+/,(_,m)=>m+released.at(-1)[1])
+ fs.writeFileSync('sitemap.xml',sm)
+}

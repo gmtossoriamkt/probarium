@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Добавляет карточку статьи ПЕРВОЙ в blog/index.html, пересобирает ItemList (JSON-LD) и добавляет запись в sitemap.xml.
+// Добавляет карточку статьи по дате в blog/index.html, пересобирает ItemList (JSON-LD) и добавляет запись в sitemap.xml.
 //
 // Пример:
 //   node scripts/add-blog-card.js --slug kak-chitat-smetu-ki-medizdeliya \
@@ -17,8 +17,8 @@
 //
 // Проверки (при любой ошибке — код 1 и файлы не меняются):
 //   • slug: латиница/цифры/дефисы, папка статьи существует, такой карточки и записи в sitemap ещё нет;
-//   • дата: реальная календарная дата, не раньше даты текущей первой карточки (иначе нарушится порядок
-//     «от новых к старым») и не в будущем; совпадает с datePublished в JSON-LD статьи;
+//   • дата: реальная календарная дата, в порядке
+//     «от новых к старым» и не в будущем; совпадает с datePublished в JSON-LD статьи;
 //   • title и desc совпадают с H1 и description статьи (расхождение — предупреждение);
 //   • после вставки ItemList перестраивается из карточек (position = порядок на странице).
 // После запуска: node scripts/check-site.js, обратные ссылки в «Читайте также», проверка diff, push в main — только через PR.
@@ -38,7 +38,7 @@ function parseArgs(argv) {
     const k = argv[i];
     if (!k.startsWith('--')) fail('неожиданный аргумент: ' + k);
     const name = k.slice(2);
-    if (name === 'dry-run' || name === 'no-check') { a[name] = true; continue; }
+    if (name === 'preview-queue' || name === 'dry-run' || name === 'no-check') { a[name] = true; continue; }
     if (i + 1 >= argv.length) fail('у параметра --' + name + ' нет значения');
     a[name] = argv[++i];
   }
@@ -68,7 +68,7 @@ if (isNaN(parsed) || parsed.toISOString().slice(0, 10) !== dateIso) fail('нес
 const dateRu = +dm[3] + ' ' + MONTHS[+dm[2] - 1] + ' ' + dm[1];
 const dateKey = +dm[1] * 10000 + +dm[2] * 100 + +dm[3];
 const today = new Date(); const todayKey = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
-if (dateKey > todayKey) fail('дата публикации ' + dateIso + ' в будущем');
+if (dateKey > todayKey && (!args['preview-queue'] || process.env.GITHUB_ACTIONS)) fail('дата публикации ' + dateIso + ' в будущем');
 
 // --- статья ---
 const articleFile = path.join('blog', slug, 'index.html');
@@ -106,7 +106,8 @@ if (cards.some(c => c.url === url)) fail('карточка ' + slug + ' уже �
 const tagDate = tag => { const m = tag.match(/(\d+) (\S+) (\d{4})\s*$/); const mi = m ? MONTHS.indexOf(m[2]) : -1; return m && mi >= 0 ? +m[3] * 10000 + (mi + 1) * 100 + +m[1] : null; };
 const firstKey = tagDate(cards[0].tag);
 if (firstKey === null) fail('не удалось разобрать дату первой карточки: «' + cards[0].tag + '»');
-if (dateKey < firstKey) fail('дата ' + dateIso + ' раньше первой карточки (' + cards[0].tag.match(/\d+ \S+ \d{4}\s*$/)[0] + '): вставка первой нарушит порядок «от новых к старым»');
+const before = cards.find(c => tagDate(c.tag) <= dateKey);
+if (!before) fail('нет более старых карточек');
 
 const eol = '\n';
 const card =
@@ -115,7 +116,7 @@ const card =
   '          <h3><a href="' + url + '">' + esc(title) + '</a></h3>' + eol +
   '          <p>' + esc(desc) + '</p>' + eol +
   '        </article>' + eol + '        ';
-const at = idx.text.lastIndexOf('<article class="case-card">', cards[0].index + 1);
+const at = idx.text.lastIndexOf('<article class="case-card">', before.index + 1);
 idx.text = idx.text.slice(0, at) + card + idx.text.slice(at);
 
 // ItemList из карточек
@@ -134,7 +135,7 @@ const loc = ORIGIN + '/blog/' + slug + '/';
 if (sm.text.includes('<loc>' + loc + '</loc>')) fail('запись ' + slug + ' уже есть в sitemap.xml');
 const entry = '  <url><loc>' + loc + '</loc><lastmod>' + dateIso + '</lastmod></url>';
 // ставим перед записью предыдущей первой статьи; если её нет — перед </urlset>
-const prevLoc = ORIGIN + cards[0].url;
+const prevLoc = ORIGIN + before.url;
 const prevRe = new RegExp('^[ \\t]*<url><loc>' + prevLoc.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '</loc>', 'm');
 const pm = sm.text.match(prevRe);
 if (pm) sm.text = sm.text.slice(0, pm.index) + entry + '\n' + sm.text.slice(pm.index);
