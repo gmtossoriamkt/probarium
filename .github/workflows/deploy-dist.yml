@@ -8,12 +8,16 @@ name: deploy-dist
 # Приложение Timeweb должно собираться из ветки timeweb-dist, а не из main (см. раздел «Выкладка» в CLAUDE.md).
 
 on:
+  schedule:
+    - cron: '0 6 * * 1-5' # 09:00 Europe/Moscow
+    - cron: '37 6 * * 1-5' # резерв при пропуске основного запуска
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: deploy-dist
@@ -21,6 +25,8 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.repository.private == false)
+    timeout-minutes: 32
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,15 +37,26 @@ jobs:
         with:
           node-version: 22
 
+      - name: Собрать очередь с учётом уже опубликованных страниц
+        id: queue
+        run: |
+          git fetch origin +refs/heads/timeweb-dist:refs/remotes/origin/timeweb-dist +refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git show origin/timeweb-dist:sitemap.xml > "$RUNNER_TEMP/previous.xml"
+          node scripts/release.cjs "$RUNNER_TEMP/previous.xml"
       - name: check-site
+        if: steps.queue.outputs.deploy == 'yes'
         run: node scripts/check-site.js
 
       - name: check-injections
+        if: steps.queue.outputs.deploy == 'yes'
         run: bash scripts/check-injections.sh
 
       - name: build-dist
+        if: steps.queue.outputs.deploy == 'yes'
         run: |
           node scripts/build-dist.js
+          echo "$GITHUB_RUN_ID" > dist/release-id.txt
           printf '%s' "${GITHUB_SHA}" > dist/version.txt
           test -f dist/404.html && test -f dist/index.html
           for p in scripts CLAUDE.md AUDIT_TODO.md CNAME .github .githooks .git .claude .local; do
@@ -48,7 +65,10 @@ jobs:
           echo "dist: $(find dist -type f | wc -l) файлов, $(du -sh dist | cut -f1)"
 
       - name: Публикация в timeweb-dist (только содержимое dist)
+        if: steps.queue.outputs.deploy == 'yes'
         run: |
+          git fetch origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           export GIT_INDEX_FILE="$(mktemp -u)"
@@ -58,15 +78,44 @@ jobs:
           git push -f origin "${COMMIT}:refs/heads/timeweb-dist"
           echo "timeweb-dist обновлена: ${COMMIT:0:7} ← ${GITHUB_SHA:0:7}"
 
-      - name: Ожидание выкладки на Timeweb
-        env:
-          URL: ${{ vars.DEPLOY_CHECK_URL }}
+      - name: Дождаться именно этой сборки Timeweb
+        if: steps.queue.outputs.deploy == 'yes'
         run: |
-          if [ -z "$URL" ]; then echo "DEPLOY_CHECK_URL не задан — пропуск"; exit 0; fi
-          for i in $(seq 1 40); do
-            v=$(curl -fsS -m 20 "$URL/version.txt" 2>/dev/null || true)
-            if [ "$v" = "$GITHUB_SHA" ]; then echo "Выложено: $URL → ${v:0:7}"; exit 0; fi
-            echo "ждём ($i/40): сейчас на сайте '${v:0:7}'"; sleep 15
+          for i in {1..40}; do
+            if [ "$(curl -fsS -m 12 "https://probarium.ru/release-id.txt?t=$RANDOM" || true)" = "$GITHUB_RUN_ID" ]; then exit 0; fi
+            sleep 15
           done
-          echo "::error::За 10 минут $URL не отдал version.txt с коммитом ${GITHUB_SHA:0:7}. Смотрите лог деплоя в панели Timeweb."
           exit 1
+      - name: Проверить сайт и отображение статьи
+        if: steps.queue.outputs.deploy == 'yes'
+        env:
+          LATEST: ${{ steps.queue.outputs.latest }}
+        run: |
+          curl -fsS --retry 3 https://probarium.ru/ > /dev/null
+          if [ -n "$LATEST" ]; then
+            npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
+            NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/live.cjs
+          fi
+      - name: Отправить новую статью и блог в IndexNow
+        if: steps.queue.outputs.fresh == 'yes'
+        env:
+          LATEST: ${{ steps.queue.outputs.latest }}
+        run: |
+          node scripts/indexnow.js --files "$LATEST" https://probarium.ru/blog/ | tee "$RUNNER_TEMP/index.log"
+          grep -F "$LATEST" "$RUNNER_TEMP/index.log"
+          grep -E 'ответ (200|202).*адресов: 2' "$RUNNER_TEMP/index.log"
+      - name: Предупредить владельца сайта
+        if: always() && (failure() || steps.queue.outputs.left == '5' || steps.queue.outputs.left == '0')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEFT: ${{ steps.queue.outputs.left }}
+          FAILED: ${{ job.status }}
+        run: |
+          notice() {
+            title="Probarium • $1"
+            if ! gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fx "$title"; then
+              gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Проверьте очередь и отчёт https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            fi
+          }
+          if [ "$LEFT" = 5 ] || [ "$LEFT" = 0 ]; then notice "В очереди осталось $LEFT статей (с 17.12.2026)"; fi
+          if [ "$FAILED" = failure ]; then notice "Ошибка публикации $GITHUB_RUN_ID"; fi
