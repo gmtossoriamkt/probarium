@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C232E">
+<title>Смена CRO: как передать проект КИ новому подрядчику</title>
+<meta name="description" content="Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.">
+<link rel="canonical" href="https://probarium.ru/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Смена CRO: как передать проект КИ новому подрядчику">
+<meta property="og:description" content="Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://probarium.ru/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/">
+<meta property="og:image" content="https://probarium.ru/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="660">
+<meta property="og:image:alt" content="Передача проекта клинического испытания от прежней CRO новому подрядчику">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://probarium.ru/assets/og-cover.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Probarium">
+<meta property="article:published_time" content="2026-12-14T10:00:00+03:00">
+<meta property="article:modified_time" content="2026-12-14T10:00:00+03:00">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --blue-deep:#0F2A4D;
+  --blue-sky:#378ADD;
+  --blue-pale:#E6F1FB;
+  --gold:#B3701A;
+  --gold-pale:#FFFFFF;
+  --graphite:#2C2C2A;
+  --gray-text:#5F5E5A;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --border:#DCE2E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--graphite);background:var(--bg);line-height:1.6;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--blue-deep);font-weight:700;line-height:1.25;}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.skip-link{position:absolute;top:-40px;left:8px;background:var(--blue-deep);color:#fff;padding:8px 14px;border-radius:6px;z-index:100;}
+.skip-link:focus{top:8px;}
+
+header.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--blue-deep);font-family:'Space Grotesk',Arial,sans-serif;}
+.logo svg{flex-shrink:0;}
+nav.main-nav ul{list-style:none;display:flex;gap:28px;}
+nav.main-nav a{font-size:14px;font-weight:500;color:var(--graphite);}
+nav.main-nav a:hover, nav.main-nav a:focus-visible{color:var(--blue-deep);}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;}
+.btn-primary{background:var(--gold);color:var(--gold-pale);}
+.btn-primary:hover, .btn-primary:focus-visible{background:#9E620F;}
+.btn-outline{background:transparent;color:var(--blue-deep);border-color:var(--blue-deep);}
+.btn-outline:hover, .btn-outline:focus-visible{background:var(--blue-pale);}
+.header-cta{font-size:13px;padding:10px 18px;}
+
+.breadcrumbs{padding:16px 0 0;font-size:13px;color:var(--gray-text);}
+.breadcrumbs a{color:var(--blue-sky);}
+.breadcrumbs span[aria-current]{color:var(--graphite);}
+
+.page-intro{padding:28px 0 20px;}
+.page-intro h1{font-size:32px;max-width:760px;margin-bottom:16px;}
+.page-intro p.lead{font-size:16px;color:var(--gray-text);max-width:680px;margin-bottom:24px;}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+section{padding:48px 0;}
+.section-head{max-width:680px;margin:0 0 28px;}
+.section-head h2{font-size:24px;margin-bottom:8px;}
+.section-head p{color:var(--gray-text);font-size:14px;}
+
+details.faq-item{background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;margin-bottom:10px;}
+details.faq-item summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary::after{content:'+';float:right;font-weight:400;color:var(--blue-sky);}
+details.faq-item[open] summary::after{content:'\2212';}
+details.faq-item p{margin-top:10px;font-size:14px;color:var(--gray-text);}
+
+.final-cta{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px;
+  display:flex;gap:40px;flex-wrap:wrap;}
+.final-cta .copy{flex:1;min-width:260px;}
+.final-cta .copy h2{font-size:24px;margin-bottom:10px;}
+.final-cta .copy p{color:var(--gray-text);font-size:14px;max-width:400px;}
+.final-cta form{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;}
+.final-cta input, .final-cta select, .final-cta textarea{
+  padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--gray-text);}
+.consent input{width:16px;height:16px;margin-top:2px;flex-shrink:0;padding:0;}
+@media (max-width:374px){
+  .final-cta{padding:24px;}
+  .final-cta .copy,.final-cta form{min-width:0;flex-basis:100%;}
+}
+
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.related-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:14px;font-weight:600;color:var(--blue-deep);}
+.related-card:hover{border-color:var(--blue-sky);}
+
+footer{background:var(--white);border-top:1px solid var(--border);padding:40px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px;}
+.footer-col h3{font-size:13px;color:var(--graphite);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:13px;color:var(--gray-text);}
+.footer-col a:hover{color:var(--blue-deep);}
+.footer-col li.footer-social{display:flex;gap:12px;margin-top:14px;}
+.footer-col .footer-social a{display:inline-flex;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease;}
+.footer-col .footer-social a:hover,.footer-col .footer-social a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--gold);}
+@media (prefers-reduced-motion:reduce){.footer-col .footer-social a{transition:none;}.footer-col .footer-social a:hover{transform:none;}}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray-text);}
+
+@media (max-width:820px){
+  nav.main-nav{display:none;}
+  .page-intro h1{font-size:26px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0;}
+.burger span{display:block;width:100%;height:2.5px;background:var(--blue-deep);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:2px;background:var(--white);border-top:1px solid var(--border);padding:8px 24px 20px;}
+.mobile-nav a{padding:13px 0;font-size:15px;font-weight:500;color:var(--graphite);border-bottom:1px solid var(--border);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav.open{display:flex;}
+body.nav-open{overflow:hidden;}
+.logo svg{flex-shrink:0;}
+@media (max-width:1100px){
+  nav.main-nav{display:none;}
+  .header-cta{display:none;}
+  .burger{display:flex;}
+}
+
+.article-body{max-width:760px;}
+.article-body h2{font-size:22px;margin:32px 0 14px;}
+.article-body h3{font-size:17px;margin:22px 0 8px;color:var(--blue-deep);}
+.article-body p{font-size:15px;color:var(--graphite);margin-bottom:14px;}
+.article-body p.lead-note{font-size:13px;color:var(--gray-text);font-style:italic;margin-bottom:24px;}
+.article-body ul, .article-body ol{margin:0 0 16px 20px;font-size:15px;color:var(--graphite);}
+.article-body li{margin-bottom:8px;}
+.article-body strong{color:var(--blue-deep);}
+.article-body a.inline-link{color:var(--blue-sky);text-decoration:underline;}
+.article-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray-text);margin-bottom:8px;}
+.article-meta span{background:var(--blue-pale);color:#0C447C;padding:3px 10px;border-radius:12px;font-weight:600;}
+.warn-box{background:#FFF4E5;border:1px solid #F0C888;border-left:4px solid var(--gold);border-radius:8px;
+  padding:16px 20px;margin:8px 0 20px;}
+.warn-box strong{display:block;color:#9E620F;margin-bottom:6px;font-size:14px;}
+.warn-box p{font-size:14px;color:var(--graphite);margin-bottom:0;}
+.chain-box{background:var(--blue-pale);border:1px solid #C7DEF3;border-radius:8px;padding:16px 20px;margin:8px 0 20px;font-size:14px;}
+.article-body table{width:100%;border-collapse:collapse;font-size:14px;margin:0;}
+.article-body th, .article-body td{border:1px solid var(--border);padding:10px 12px;text-align:left;}
+.article-body th{background:var(--blue-pale);color:var(--blue-deep);font-weight:600;}
+.article-body table + p{margin-top:-6px;}
+.table-wrap{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch;}
+.table-wrap table{min-width:520px;}
+.article-body blockquote{border-left:4px solid var(--blue-sky);background:var(--blue-pale);border-radius:0 8px 8px 0;padding:12px 18px;margin:8px 0 18px;font-size:15px;color:var(--graphite);font-style:italic;}
+</style>
+<link rel="stylesheet" href="/assets/css/header-fx.css?v=7f39336e">
+<link rel="stylesheet" href="/assets/css/article.css?v=75d90ccb">
+<link rel="stylesheet" href="/assets/modern.css?v=ea63b626">
+<script defer src="/assets/modern.js?v=27ba95a5"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<!--pb:header-->
+<header class="site-header">
+  <div class="container header-row pb-hdr">
+    <a href="/" class="logo" aria-label="Probarium, на главную">
+      <svg width="44" height="44" viewBox="0 0 60 60" role="img" aria-hidden="true">
+        <path d="M15,18 C15,26 27,26 27,34 C27,42 15,42 15,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M27,18 C27,26 15,26 15,34 C15,42 27,42 27,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="21" cy="26" r="3.4" fill="#B3701A"/><circle cx="21" cy="34" r="3.4" fill="#B3701A"/><circle cx="21" cy="42" r="3.4" fill="#B3701A"/>
+      </svg>
+      Probarium
+    </a>
+    <div class="pb-hdr-contacts">
+      <a class="pb-hdr-tel" href="tel:+79853169104" data-ym-goal="phone_click" aria-label="Позвонить: +7 985 316-91-04"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="pb-hdr-text">+7 985 316-91-04</span></a>
+      <a class="pb-hdr-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span class="pb-hdr-text">info@probarium.ru</span></a>
+      <a class="pb-hdr-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX"></a>
+    </div>
+    <a href="/kontakty/" class="btn btn-primary header-cta">Оставить заявку</a>
+    <button type="button" class="pb-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pbMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="pb-menu-backdrop" hidden></div>
+<div class="pb-menu" id="pbMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <div class="pb-menu-top">
+    <button type="button" class="pb-menu-close" aria-label="Закрыть меню"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="pb-menu-body">
+    <nav class="pb-menu-nav" aria-label="Основная навигация">
+      <ul>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccServices">Услуги <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccServices" hidden>
+            <li><a class="pb-sub-link" href="/klinicheskie-ispytaniya-medizdeliy/">Клинические испытания МИ<small>Анализ данных, с участием человека, ИВД</small></a></li>
+            <li><a class="pb-sub-link" href="/doklinicheskie-issledovaniya/">Доклиника и токсикология<small>Биосовместимость, GLP</small></a></li>
+            <li><a class="pb-sub-link" href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания<small>Включая электробезопасность, ЭМС, ПО</small></a></li>
+            <li><a class="pb-sub-link" href="/registraciya-medizdeliy/">Регистрация МИ<small>РФ и ЕАЭС</small></a></li>
+            <li><a class="pb-sub-link" href="/razrabotka-dokumentatsii/">Разработка документации<small>Протоколы, отчёты, досье</small></a></li>
+            <li><a class="pb-sub-link" href="/uslugi/">Все услуги</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/dorozhnaya-karta/">Как мы работаем</a></li>
+        <li><a class="pb-menu-link" href="/kejsy/">Кейсы</a></li>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccKnowledge">База знаний <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccKnowledge" hidden>
+            <li><a class="pb-sub-link" href="/npa/">НПА и стандарты</a></li>
+            <li><a class="pb-sub-link" href="/biblioteka/">Библиотека</a></li>
+            <li><a class="pb-sub-link" href="/blog/">Блог</a></li>
+            <li><a class="pb-sub-link" href="/glossariy/">Глоссарий</a></li>
+            <li><a class="pb-sub-link" href="/faq/">Вопросы и ответы</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/o-kompanii/">О компании</a></li>
+        <li><a class="pb-menu-link" href="/kontakty/">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="pb-menu-foot">
+      <div class="pb-menu-contacts">
+        <a class="pb-menu-tel" href="tel:+79853169104" data-ym-goal="phone_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 985 316-91-04</span></a>
+        <a class="pb-menu-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span>info@probarium.ru</span></a>
+      </div>
+      <div class="pb-menu-msg">
+        <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="pb-msg"><svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" class="pb-msg"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX" loading="lazy"></a>
+      </div>
+      <a href="/kontakty/" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
+    </div>
+  </div>
+</div>
+<!--/pb:header-->
+<main id="main">
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> / <a href="/blog/">Блог</a> / <span aria-current="page">Смена CRO для КИ</span></nav>
+  <div class="container page-intro">
+    <div class="article-meta"><span>Клинические испытания медизделий</span><span>8 мин чтения</span><span>14 декабря 2026</span></div>
+    <p style="font-size:13px;color:var(--gray-text);margin-bottom:16px;">Автор: <strong style="color:var(--blue-deep);">Артемий-Татуш Танделов</strong>, генеральный директор Probarium</p>
+    <h1>Как передать клиническое испытание новому подрядчику</h1>
+    <p class="lead">Прежняя CRO перестала вести проект, а клиническое испытание уже началось? Передача новому подрядчику возможна только после фиксации статуса, проверки документов и распределения обязанностей. Разбираем, что запросить, как сохранить прослеживаемость данных и когда смена подрядчика может потребовать отдельной проверки регуляторного маршрута.</p>
+  </div>
+  <section><div class="container article-body">
+<!--enh:toc-->
+      <details class="toc" open><summary>Содержание</summary><ol>
+          <li><a href="#korotko">Коротко</a></li>
+          <li><a href="#s-chego-nachat">С чего начать передачу проекта</a></li>
+          <li><a href="#komplekt-peredachi">Что должно войти в комплект передачи</a></li>
+          <li><a href="#matrica-otvetstvennosti">Как закрепить роли участников</a></li>
+          <li><a href="#mozhno-li-prodolzhit">Можно ли продолжить без перезапуска</a></li>
+          <li><a href="#esli-menyaetsya-klinika">Если вместе с CRO меняется клиника</a></li>
+          <li><a href="#plan-perehoda">План перехода по этапам</a></li>
+          <li><a href="#krasnye-flagi">Красные флаги при приёме проекта</a></li>
+          <li><a href="#normativnaya-baza">Нормативная база</a></li>
+          <li><a href="#chastye-voprosy">Частые вопросы</a></li>
+        </ol></details>
+<!--/enh:toc-->
+
+      <h2 id="korotko">Коротко</h2>
+      <p>Если прежняя CRO перестала вести клиническое испытание, проект обычно начинают не с немедленной замены подрядчика, а с фиксации текущего статуса и защиты непрерывности исследования. Новый исполнитель должен получить проверяемый комплект документов, данных и открытых задач, а заказчик — понять, кто за что отвечает и что уже выполнено.</p>
+      <p>Смена CRO сама по себе не означает, что автоматически меняются заявитель, медицинская организация или главный исследователь. Формальные роли и разрешительные условия проверяют отдельно для конкретного российского или ЕАЭС маршрута. Если нужна базовая оценка подрядчика на будущее, пригодится материал <a class="inline-link" href="/blog/kak-vybrat-cro-dlya-ki-medizdeliy/">как выбрать CRO для КИ медизделия</a>.</p>
+
+      <h2 id="s-chego-nachat">С чего начать передачу проекта</h2>
+      <p>Назначьте со стороны заказчика одного координатора и попросите прежнюю команду письменно зафиксировать статус на определённую дату. Цель — получить единую картину: что проведено, какие данные собраны, какие решения приняты, что ожидает ответа и какие сроки зависят от клиники или регуляторной процедуры.</p>
+      <ol>
+        <li><strong>Проверьте безопасность и текущие визиты.</strong> Сверьте ближайшие контакты с участниками, наблюдение, открытые сообщения о нежелательных явлениях и ответственных медицинских специалистов. Не допускайте перерыва в клиническом наблюдении из-за коммерческой передачи.</li>
+        <li><strong>Сохраните доступы и исходные материалы.</strong> Уточните владельца систем, резервные копии, права доступа и журнал операций. Передавайте данные безопасно и только уполномоченным лицам с документированным основанием.</li>
+        <li><strong>Зафиксируйте договорный статус.</strong> Проверьте срок уведомления о расторжении, права на результаты и исходные файлы, обязательства по конфиденциальности, передачу субподрядчиков и порядок закрытия незавершённых задач.</li>
+        <li><strong>Составьте акт и реестр передачи.</strong> Для каждого файла отметьте название, версию, дату, статус согласования, автора или владельца, место хранения и связь с задачей проекта. Недостающие позиции внесите в отдельный список.</li>
+        <li><strong>Проведите независимый аудит пробелов.</strong> Новая CRO должна оценить комплектность, согласованность версий, статус данных, отклонения, запросы и риски до принятия календарных обязательств.</li>
+      </ol>
+      <p>Не исправляйте историю задним числом и не заменяйте исходные записи новой версией без сохранения следа изменений. Для корректировок используйте установленный в проекте процесс: причина, дата, автор, согласование и влияние на данные или безопасность.</p>
+
+      <h2 id="komplekt-peredachi">Что должно войти в комплект передачи</h2>
+      <p>Состав зависит от стадии проекта и договора, поэтому передавайте не просто папку, а индексируемый комплект. Сверьте как минимум следующие группы:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Группа</th><th>Что проверить</th><th>Что зафиксировать</th></tr>
+        <tr><td>План и разрешительные материалы</td><td>Заявления, разрешения или уведомления, версии протокола, решения и согласования по маршруту</td><td>Текущий статус, применённая редакция, открытые вопросы и владелец следующего действия</td></tr>
+        <tr><td>Клинический центр</td><td>Договоры, контакты, статус готовности, визиты, переписка и принятые решения</td><td>Какие обязанности остаются у организации и исследователя; нужно ли отдельное согласование изменений</td></tr>
+        <tr><td>Данные и контроль качества</td><td>Реестры, выгрузки, запросы, мониторинговые отчёты, отклонения и корректирующие действия</td><td>Источник каждого набора данных, последняя проверенная версия, незакрытые запросы и ограничения</td></tr>
+        <tr><td>Безопасность и участники</td><td>Журналы сообщений, сроки рассмотрения, статус наблюдения и необходимые контакты</td><td>Назначенные ответственные и непрерывность действий по каждому открытому вопросу</td></tr>
+        <tr><td>Документооборот</td><td>Подписанные документы, версии, журналы обучения и переписка с решениями</td><td>Индекс, расположение оригиналов, права доступа, формат передачи и контроль целостности</td></tr>
+        <tr><td>Коммерческая часть</td><td>Объём выполненных работ, акты, расчёты с площадками и обязательства перед субподрядчиками</td><td>Что принято и оплачено, какие расходы или работы ещё предстоят</td></tr>
+      </table></div>
+      <p>Сравните переданный комплект с требованиями проекта и договорной матрицей. Для ориентира по взаимодействию с площадками можно также прочитать, <a class="inline-link" href="/blog/kak-vybrat-kliniku-dlya-ki-perechen-roszdravnadzora/">как проверять клинику для КИ</a>.</p>
+
+      <h2 id="matrica-otvetstvennosti">Как закрепить роли участников</h2>
+      <p>Новая CRO может принять согласованный объём координационных и документальных работ. Это не следует трактовать как автоматическую передачу полномочий других участников. До возобновления действий составьте простую матрицу: задача, ответственный, согласующий, срок и подтверждающий документ.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Участник</th><th>Что уточнить при переходе</th></tr>
+        <tr><td>Заявитель или заказчик</td><td>Кто утверждает решения, владеет результатами, согласует бюджет и подтверждает официальные обращения</td></tr>
+        <tr><td>Прежняя CRO</td><td>Что передаётся, какие задачи не завершены и кто отвечает за корректность передачи по договору</td></tr>
+        <tr><td>Новая CRO</td><td>Какие функции она принимает, с какой даты, какие пробелы выявлены и какие допущения нужны для плана</td></tr>
+        <tr><td>Медицинская организация и исследователь</td><td>Кто отвечает за клинические процедуры, решения по участникам, записи площадки и согласование организационных изменений</td></tr>
+      </table></div>
+      <p>Оформите переход письменным соглашением, актом или иным предусмотренным договором документом. Укажите дату передачи, состав комплекта, исключения, сроки устранения пробелов и ответственных за открытые вопросы. Если новая CRO привлекает субподрядчиков, зафиксируйте их функции и доступ к конфиденциальным сведениям.</p>
+
+      <h2 id="mozhno-li-prodolzhit">Можно ли продолжить без перезапуска</h2>
+      <p>Иногда продолжить работу можно после аудита и согласованного плана корректирующих действий. Сам факт смены подрядчика не отвечает на вопрос, можно ли использовать уже собранные данные или продолжать визиты. Оцените их происхождение и прослеживаемость, соблюдение утверждённого протокола, состояние документации, статус площадки и возможность закрыть выявленные пробелы.</p>
+      <p>Новая команда должна оформить заключение о готовности: что подтверждено, что требует проверки, какие действия критичны до следующего визита и какие изменения нужно предварительно согласовать. Не обещайте сохранение сроков до такого аудита. В зависимости от выявленного изменения может потребоваться дополнительное решение по документам, участникам или формальным сведениям проекта.</p>
+      <p>Сравните полный состав работ и этапы с материалом <a class="inline-link" href="/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/">о клинических испытаниях медизделия под ключ</a>. Это поможет не принять неполный перенос файлов за полноценное принятие проекта.</p>
+
+      <h2 id="esli-menyaetsya-klinika">Если вместе с CRO меняется клиника</h2>
+      <p>Изменение подрядчика и изменение медицинской организации — разные события. Если меняется площадка, отдельно проверьте требования выбранного маршрута, статус разрешения и утверждённых материалов, условия привлечения нового центра и необходимость дополнительных согласований. Для российских испытаний смотрите действующие Правила регистрации и приказ Минздрава № 421н; для процедур по праву ЕАЭС — правила, утверждённые Решением Совета ЕЭК № 29.</p>
+      <p>Не переносите автоматически документы или сроки одного маршрута на другой. Зафиксируйте, какое именно изменение планируется, кто уполномочен его инициировать и какие подтверждения нужны до возобновления клинических действий. При сомнении получите письменное заключение профильного специалиста или разъяснение компетентного органа.</p>
+
+      <h2 id="plan-perehoda">План перехода по этапам</h2>
+      <ol>
+        <li><strong>Стабилизировать проект:</strong> подтвердить статус визитов, наблюдения, открытых вопросов безопасности и ближайших сроков.</li>
+        <li><strong>Собрать доказательства статуса:</strong> запросить реестр материалов и письменно обозначить отсутствующие файлы и доступы.</li>
+        <li><strong>Провести аудит:</strong> проверить комплектность, данные, версии документов, отклонения, договоры и формальные роли.</li>
+        <li><strong>Согласовать передачу:</strong> подписать документы о составе передаваемых материалов и распределении открытых задач.</li>
+        <li><strong>Утвердить план восстановления:</strong> определить критический путь, ответственных, решения до следующего этапа и условия пересмотра сроков.</li>
+        <li><strong>Возобновить работу:</strong> действовать по согласованному плану и отслеживать закрытие пробелов с фиксацией решений.</li>
+      </ol>
+
+      <h2 id="krasnye-flagi">Красные флаги при приёме проекта</h2>
+      <ul>
+        <li>Передают только готовый отчёт, но не исходные версии, журналы и подтверждения принятых решений.</li>
+        <li>Нельзя установить, кем, когда и на основании чего изменялись документы или данные.</li>
+        <li>Неясно, кто сейчас отвечает за ближайший визит, наблюдение или незакрытое сообщение по безопасности.</li>
+        <li>Новая команда обещает точные сроки до проверки комплекта и статуса площадки.</li>
+        <li>В переписке смешаны роли заявителя, CRO, клинического центра и исследователя.</li>
+        <li>Предлагают продолжить действия, хотя необходимое согласование изменения ещё не подтверждено.</li>
+      </ul>
+      <p>При обнаружении таких признаков сначала составьте перечень рисков и ограничьте изменения данных и доступа. Для оценки бюджета восстановления запросите отдельную смету по аудиту, передаче, закрытию пробелов и дальнейшему сопровождению.</p>
+
+      <h2 id="normativnaya-baza">Нормативная база</h2>
+      <ul>
+        <li><a class="inline-link" href="https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431" target="_blank" rel="noopener">Приказ Минздрава России от 13.05.2026 № 421н</a> — порядок оценки соответствия медицинских изделий, включая клинические испытания в предусмотренных случаях.</li>
+        <li><a class="inline-link" href="https://roszdravnadzor.gov.ru/i/upload/images/2025/2/27/1740670889.74686-1-817046.pdf" target="_blank" rel="noopener">Постановление Правительства РФ от 30.11.2024 № 1684</a> — правила государственной регистрации медицинских изделий.</li>
+        <li><a class="inline-link" href="https://docs.eaeunion.org/documents/306/2245/" target="_blank" rel="noopener">Решение Совета ЕЭК от 12.02.2016 № 29</a> — правила клинических и клинико-лабораторных испытаний медицинских изделий в рамках права ЕАЭС.</li>
+      </ul>
+      <p>Перед применением проверьте актуальную редакцию актов и их применимость к конкретному изделию, маршруту и статусу испытания. Эта статья — практическая памятка, а не индивидуальное юридическое заключение.</p>
+
+      <h2 id="chastye-voprosy">Частые вопросы</h2>
+      <details class="faq-item"><summary>Можно ли просто передать клиническое испытание новой CRO?</summary><p>Нет. Передача работ подрядчику требует документированного согласования и проверки ролей. Смена CRO сама по себе не означает автоматическую смену заявителя, клинического центра или иных участников.</p></details>
+      <details class="faq-item"><summary>Нужно ли начинать испытание заново после смены подрядчика?</summary><p>Не обязательно, но решение зависит от полноты и прослеживаемости материалов, статуса площадки, соблюдения протокола и применимого маршрута. Сначала проведите документированный аудит; необходимость дальнейших действий подтвердите с ответственными участниками.</p></details>
+      <details class="faq-item"><summary>Какие документы запросить у прежней CRO в первую очередь?</summary><p>Реестр документов с версиями и статусами, договоры и матрицу обязанностей, протокол и согласованные изменения, переписку и решения, отчёты по мониторингу, отклонения, запросы по данным, сведения по безопасности и план незавершённых задач.</p></details>
+      <details class="faq-item"><summary>Кто отвечает за пациентов во время передачи проекта?</summary><p>Клинические решения и действия в отношении участников исследования должны оставаться у назначенных медицинских специалистов и организации в пределах их ролей. До смены команды согласуйте непрерывность наблюдения, контакты и порядок эскалации проблем.</p></details>
+      <details class="faq-item"><summary>Нужно ли уведомлять Росздравнадзор или этический комитет о смене CRO?</summary><p>Это нельзя определить только по факту смены подрядчика. Проверьте актуальные требования выбранного российского или ЕАЭС маршрута, условия разрешения, утверждённые документы и то, меняются ли формальные сведения об участниках или площадках.</p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="related-h2" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container"><div class="section-head"><h2 id="related-h2">Смежные разделы</h2></div><div class="related-grid">
+      <a class="related-card" href="/klinicheskie-ispytaniya-medizdeliy/">Организация клинических испытаний</a>
+      <a class="related-card" href="/blog/kak-vybrat-cro-dlya-ki-medizdeliy/">Как выбрать CRO</a>
+      <a class="related-card" href="/blog/stoimost-klinicheskih-ispytanij-medizdeliya/">Стоимость клинических испытаний</a>
+      <a class="related-card" href="/kontakty/">Контакты</a>
+    
+        <a class="related-card" href="/blog/kontrol-raboty-cro-ki-medizdeliya/">Как контролировать работу CRO</a></div></div>
+  </section>
+
+<!--enh:next-->
+  <section class="next-steps" aria-labelledby="next-h2">
+    <div class="container">
+      <h2 id="next-h2">Что делать дальше</h2>
+      <div class="next-grid">
+        <div class="next-card"><h3>Клинические испытания медицинских изделий</h3><p>Формы испытаний, этапы и условия работы — на странице услуги.</p><a href="/klinicheskie-ispytaniya-medizdeliy/" class="btn btn-outline" data-goal="service_from_article">Перейти к услуге</a></div>
+        <div class="next-card"><h3>Обсудить проект</h3><p>Расскажите об изделии — менеджер свяжется и предложит маршрут испытаний.</p><a href="#cta-form" class="btn btn-primary" data-goal="article_cta_click" data-prefill="Вопрос из статьи: смена CRO для клинического испытания" data-need="Не знаю, нужна консультация">Оставить заявку</a></div>
+        <div class="next-card"><h3>Рассчитать стоимость</h3><p>Ориентировочный расчёт по направлению испытаний — в калькуляторе.</p><a href="/kalkulyator/" class="btn btn-outline" data-goal="calc_from_article">Открыть калькулятор</a></div>
+      </div>
+    </div>
+  </section>
+<!--/enh:next-->
+
+  <section id="final-cta">
+    <div class="container">
+      <div class="final-cta">
+        <div class="copy">
+          <h2>Нужно спланировать клинические испытания?</h2>
+          <p>Probarium помогает оценить исходные данные, состав работ, роли участников и этапы проекта. Обсудим задачу и подготовим предложение с обозначенными допущениями.</p>
+          <p style="margin-top:14px;"><a href="/klinicheskie-ispytaniya-medizdeliy/" class="btn btn-outline" data-goal="article_cta_click">Обсудить проект →</a></p>
+        </div>
+        <form id="cta-form" aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с сайта Probarium (blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku)">
+          <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="source_url" value="https://probarium.ru/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/">
+          <input type="hidden" name="source_article" value="Смена CRO для клинического испытания">
+          <!--lf:fields-->
+          <label class="visually-hidden" for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          <label class="visually-hidden" for="company">Компания</label>
+          <input id="company" name="company" type="text" placeholder="Компания или ИП" autocomplete="organization">
+          <label class="visually-hidden" for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Телефон" autocomplete="tel" aria-describedby="lf-contact-hint">
+          <label class="visually-hidden" for="email">Рабочая почта</label>
+          <input id="email" name="email" type="email" placeholder="Рабочая почта" autocomplete="email" aria-describedby="lf-contact-hint">
+          <p class="lf-hint" id="lf-contact-hint">Достаточно одного из двух: телефон или email</p>
+          <label class="visually-hidden" for="need">Что нужно</label>
+          <select id="need" name="need">
+            <option>Клинические испытания</option>
+            <option>Доклиника и токсикология</option>
+            <option>Технические испытания</option>
+            <option>Не знаю, нужна консультация</option>
+          </select>
+          <p class="lf-hint">Чем точнее данные, тем конкретнее будет первый разговор. Не знаете ответа: выберите «Не знаю», разберёмся вместе.</p>
+          <label class="visually-hidden" for="product_type">Что за изделие</label>
+          <select id="product_type" name="product_type">
+            <option value="">Что за изделие (необязательно)</option>
+            <option>Медицинское изделие (оборудование, расходные материалы)</option>
+            <option>Программное обеспечение, в том числе с ИИ</option>
+            <option>Диагностика in vitro (ИВД)</option>
+            <option>Имплантируемое изделие</option>
+            <option>Другое</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="risk_class">Класс потенциального риска</label>
+          <select id="risk_class" name="risk_class">
+            <option value="">Класс потенциального риска (необязательно)</option>
+            <option>1</option>
+            <option>2а</option>
+            <option>2б</option>
+            <option>3</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="visually-hidden" for="stage">На каком вы этапе</label>
+          <select id="stage" name="stage">
+            <option value="">На каком вы этапе (необязательно)</option>
+            <option>Идея или концепт</option>
+            <option>Есть образец или прототип</option>
+            <option>Идут технические испытания</option>
+            <option>Готовим досье на регистрацию</option>
+            <option>Получили замечания экспертизы</option>
+            <option>Другое</option>
+          </select>
+          <label class="visually-hidden" for="message">Что нужно сделать или с чем столкнулись</label>
+          <textarea id="message" name="message" rows="3" placeholder="Например: нужна ли клиническая оценка, нужны ли испытания с участием человека, что отвечать на замечания экспертизы."></textarea>
+          <!--/lf:fields-->
+          <label class="consent">
+            <input type="checkbox" name="consent_pd" value="yes" required>
+            <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent_offer" value="yes" required>
+            <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
+          </label>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <!--lf:steps--><ol class="lf-steps"><li>Менеджер свяжется с вами в течение 2 рабочих дней.</li><li>Разберём изделие и предложим подходящую форму испытаний.</li><li>После уточнения исходных данных пришлём расчёт сроков и стоимости.</li></ol><!--/lf:steps-->
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Услуги</h3>
+        <ul>
+          <li><a href="/klinicheskie-ispytaniya-medizdeliy/">КИ медизделий</a></li>
+          <li><a href="/doklinicheskie-issledovaniya/">Доклиника и токсикология</a></li>
+          <li><a href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Компания</h3>
+        <ul>
+          <li><a href="/o-kompanii/">О компании</a></li>
+          <li><a href="/komanda/">Команда</a></li>
+          <li><a href="/licenzii-sertifikaty/">Партнёры и аккредитованные центры</a></li>
+          <li><a href="/kejsy/">Кейсы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="/npa/">НПА</a></li>
+          <li><a href="/reestry/">Реестры</a></li>
+          <li><a href="/glossariy/">Глоссарий</a></li>
+          <li><a href="/blog/">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <ul>
+          <li><a href="tel:+79853169104">+7 985 316-91-04</a></li>
+          <li><a href="mailto:info@probarium.ru">info@probarium.ru</a></li>
+          <li class="footer-social">
+            <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="40" height="40" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+            <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="40" height="40" alt="MAX" style="border-radius:9px;"></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Probarium, клиническое подразделение ГМТ · ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834</span>
+      <span>
+        <a href="/privacy/">Конфиденциальность</a> ·
+        <a href="/cookie/">Cookie</a> ·
+        <a href="/cookie/" data-cookie-settings>Настройки cookie</a> ·
+        <a href="/terms/">Соглашение</a> ·
+        <a href="/disclaimer/">Отказ от ответственности</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Как передать клиническое испытание новому подрядчику",
+  "description": "Как сменить CRO для КИ медизделия: передача документов и данных, роли участников, безопасность и условия продолжения проекта.",
+  "inLanguage": "ru",
+  "image": [
+    "https://probarium.ru/assets/og-cover.jpg"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Артемий-Татуш Танделов",
+    "jobTitle": "Генеральный директор Probarium",
+    "url": "https://probarium.ru/komanda/",
+    "sameAs": [
+      "https://t.me/tandelovtat"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Probarium",
+    "url": "https://probarium.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://probarium.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://probarium.ru/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/"
+  },
+  "datePublished": "2026-12-14T10:00:00+03:00",
+  "dateModified": "2026-12-14T10:00:00+03:00"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://probarium.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://probarium.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Смена CRO для клинического испытания",
+      "item": "https://probarium.ru/blog/peredat-klinicheskoe-ispytanie-drugomu-podryadchiku/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Можно ли просто передать клиническое испытание новой CRO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Передача работ подрядчику требует документированного согласования и проверки ролей. Смена CRO сама по себе не означает автоматическую смену заявителя, клинического центра или иных участников."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли начинать испытание заново после смены подрядчика?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Не обязательно, но решение зависит от полноты и прослеживаемости материалов, статуса площадки, соблюдения протокола и применимого маршрута. Сначала проведите документированный аудит; необходимость дальнейших действий подтвердите с ответственными участниками."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие документы запросить у прежней CRO в первую очередь?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Реестр документов с версиями и статусами, договоры и матрицу обязанностей, протокол и согласованные изменения, переписку и решения, отчёты по мониторингу, отклонения, запросы по данным, сведения по безопасности и план незавершённых задач."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Кто отвечает за пациентов во время передачи проекта?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Клинические решения и действия в отношении участников исследования должны оставаться у назначенных медицинских специалистов и организации в пределах их ролей. До смены команды согласуйте непрерывность наблюдения, контакты и порядок эскалации проблем."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли уведомлять Росздравнадзор или этический комитет о смене CRO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Это нельзя определить только по факту смены подрядчика. Проверьте актуальные требования выбранного российского или ЕАЭС маршрута, условия разрешения, утверждённые документы и то, меняются ли формальные сведения об участниках или площадках."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="/assets/js/header-fx.js?v=2d519155" defer></script>
+<script src="/assets/js/article-cta.js?v=026d0dd2" defer></script>
+<script src="/assets/js/leads.js?v=9b4b0fea" defer></script>
+<script src="/assets/js/cookie-banner.js?v=2aa6cad1" defer></script>
+</body>
+</html>
+
