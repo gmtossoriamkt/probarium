@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Услуги контрактной исследовательской организации | Probarium</title>
-<meta name="description" content="Полный каталог услуг: клинические испытания медицинских изделий и ИВД, доклиника и токсикология, технические испытания, сопровождение регистрации.">
+<title>Услуги для регистрации медизделий | Probarium</title>
+<meta name="description" content="Выберите услугу для регистрации медизделия: подбор формы испытаний, расчёт стоимости, подготовка протокола и отчёта или проверка досье.">
 <link rel="canonical" href="https://probarium.ru/uslugi/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Услуги контрактной исследовательской организации | Probarium">
-<meta property="og:description" content="Полный каталог услуг: клинические испытания медицинских изделий и ИВД, доклиника и токсикология, технические испытания, сопровождение регистрации.">
+<meta property="og:title" content="Услуги для регистрации медизделий | Probarium">
+<meta property="og:description" content="Выберите услугу для регистрации медизделия: подбор формы испытаний, расчёт стоимости, подготовка протокола и отчёта или проверка досье.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://probarium.ru/uslugi/">
 <meta property="og:image" content="https://probarium.ru/assets/og/probarium-og-1200x630.jpg">
@@ -84,6 +84,10 @@
   .sub-card p{font-size:13px;color:var(--gray-text);margin-bottom:10px;}
   .sub-card a{font-size:13px;font-weight:600;color:var(--blue-sky);}
 
+  #navigator-h2{scroll-margin-top:96px;}
+  .service-picker h3{font-size:16px;margin-bottom:8px;}
+  .service-picker a,.service-picker-contact{color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;}
+  .service-picker a:focus-visible,.service-picker-contact:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
   .navigator-band{background:var(--blue-deep);color:#fff;border-radius:16px;padding:32px;
     display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
   .navigator-band h2{color:#fff;font-size:20px;margin-bottom:6px;}
@@ -226,6 +230,39 @@ body.nav-open{overflow:hidden;}
     <div class="intro-actions"><a class="btn btn-primary" href="/kontakty/?service=selection#final-cta" data-ym-goal="service_inquiry_click">Обсудить выбор услуги</a></div>
   </div>
 
+  <section aria-labelledby="navigator-h2">
+    <div class="container">
+      <div class="hub-block">
+        <div class="section-head">
+          <h2 id="navigator-h2">Как выбрать услугу для проекта</h2>
+          <p>Начните со своей задачи. Если пока не ясно, какая услуга нужна, можно <a class="service-picker-contact" href="/kontakty/?service=selection#final-cta" data-ym-goal="service_inquiry_click">обсудить выбор услуги</a>.</p>
+        </div>
+        <div class="sub-grid service-picker">
+          <div class="sub-card">
+            <h3>Определиться с формой испытаний</h3>
+            <p>Ответьте на вопросы об изделии, чтобы получить предварительный ориентир для обсуждения.</p>
+            <a href="/podbor-ispytaniy/">Подобрать форму испытаний →</a>
+          </div>
+          <div class="sub-card">
+            <h3>Оценить бюджет и сроки</h3>
+            <p>Получите предварительный расчёт, если уже знаете направление работ.</p>
+            <a href="/kalkulyator/">Рассчитать стоимость испытаний →</a>
+          </div>
+          <div class="sub-card">
+            <h3>Подготовить протокол или отчёт</h3>
+            <p>Посмотрите, какие документы можно подготовить отдельно и что понадобится от вашей команды.</p>
+            <a href="/razrabotka-dokumentatsii/">Разработка документации →</a>
+          </div>
+          <div class="sub-card">
+            <h3>Собрать или проверить досье</h3>
+            <p>Уточните состав регистрационного досье и что сверить перед подачей.</p>
+            <a href="/registraciya-medizdeliy/">Проверка и сопровождение регистрации →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="ki-mi-h2">
     <div class="container">
       <div class="hub-block">
@@ -310,17 +347,7 @@ body.nav-open{overflow:hidden;}
     </div>
   </section>
 
-  <section aria-labelledby="navigator-h2">
-    <div class="container">
-      <div class="navigator-band">
-        <div>
-          <h2 id="navigator-h2">Как выбрать услугу</h2>
-          <p>Определитель формы испытаний за 2 минуты подберёт нужный маршрут по наличию аналога, классу риска и типу продукта.</p>
-        </div>
-        <a href="/podbor-ispytaniy/" class="btn btn-primary">Пройти определитель</a>
-      </div>
-    </div>
-  </section>
+
 
   <section aria-labelledby="why-h2">
     <div class="container">
