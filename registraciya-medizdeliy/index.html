@@ -152,6 +152,7 @@ details.faq-item p{margin-top:10px;font-size:14px;color:var(--gray-text);}
 .final-cta .copy{flex:1;min-width:260px;}
 .final-cta .copy h2{font-size:24px;margin-bottom:10px;}
 .final-cta .copy p{color:var(--gray-text);font-size:14px;max-width:400px;}
+.final-cta .copy p + p{margin-top:10px;}
 .final-cta form{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;}
 .final-cta input, .final-cta select, .final-cta textarea{
   padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
@@ -435,8 +436,10 @@ body.nav-open{overflow:hidden;}
     <div class="container">
       <div class="final-cta">
         <div class="copy">
-          <h2>Обсудить проект</h2>
-          <p>Оставьте заявку — проектный менеджер поможет проверить комплектность досье и подобрать маршрут регистрации.</p>
+          <h2>Обсудить регистрационное досье</h2>
+          <p><strong>Что написать.</strong> В двух фразах опишите изделие и задачу. Например: «Есть прототип портативного прибора, готовим досье и хотим понять, каких материалов не хватает».</p>
+          <p><strong>Что можно не указывать.</strong> Если класс риска или этап пока неизвестны, оставьте эти поля пустыми. Для первого разговора достаточно краткого описания, без документов или данных пациентов.</p>
+          <p><strong>Что дальше.</strong> Менеджер уточнит, что уже готово и с чем нужна помощь. После этого можно будет обсудить объём работ и расчёт стоимости.</p>
         </div>
         <form aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST"><input type="hidden" name="_subject" value="Заявка с сайта Probarium (registraciya-medizdeliy)">
 <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
