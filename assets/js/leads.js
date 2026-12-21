@@ -74,8 +74,24 @@
   /* Очередь неотправленных заявок */
   function queueGet(){ try{ return JSON.parse(localStorage.getItem(QKEY) || '[]'); }catch(e){ return []; } }
   function queueSet(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); }catch(e){} }
+  // Повтор той же формы не должен оставлять ранее сохранённую копию.
+  function queueWithout(fields){
+    var q = queueGet(), keys = Object.keys(fields).sort();
+    var remaining = q.filter(function(item){
+      return !item.f || Object.keys(item.f).length !== keys.length || keys.some(function(k){
+        return !Object.prototype.hasOwnProperty.call(item.f, k) ||
+          JSON.stringify(item.f[k]) !== JSON.stringify(fields[k]);
+      });
+    });
+    return {remaining: remaining, changed: remaining.length !== q.length};
+  }
   function queuePush(fields){
-    var q = queueGet(); q.push({t: Date.now(), f: fields}); queueSet(q.slice(-5));
+    var q = queueWithout(fields).remaining;
+    q.push({t: Date.now(), f: fields}); queueSet(q.slice(-5));
+  }
+  function clearQueuedCopy(fields){
+    var q = queueWithout(fields);
+    if(q.changed) queueSet(q.remaining);
   }
   function queueFlush(){
     var q = queueGet().filter(function(x){ return Date.now() - x.t < 7 * 864e5; });
@@ -176,6 +192,7 @@
       var fields = formFields(form);
       post(fields).then(function(r){
         if(r.ok){
+          clearQueuedCopy(fields);
           goal(article ? 'article_form_submit' : 'form_submit', {page: location.pathname});
           leadGoal();
           var ok = document.createElement('div');
@@ -205,7 +222,7 @@
       return post(fields).then(function(r){
         if(!r.ok && retriable(r)) queuePush(fields);
         goal(r.ok ? 'form_submit' : 'form_error', {page: location.pathname});
-        if(r.ok) leadGoal();
+        if(r.ok){ clearQueuedCopy(fields); leadGoal(); }
         return {ok: r.ok, message: r.message, known: !!MESSAGES[r.error], contacts: 'Напишите на ' + MAIL + ' или позвоните ' + PHONE_TEXT + '.'};
       });
     }
