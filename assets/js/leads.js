@@ -19,6 +19,8 @@
   var MAIL = 'info@probarium.ru';
   var PHONE_HREF = 'tel:+79853169104', PHONE_TEXT = '+7 985 316-91-04';
   var GENERIC = 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз или напишите на ' + MAIL + '.';
+  var RETRY_SAVED = 'Не получили подтверждение отправки. Копия сохранена в этом браузере. Можно повторить отправку сейчас. Если не повторите, сайт попытается отправить её при следующем посещении.';
+  var RETRY_NOT_SAVED = 'Не получили подтверждение отправки. Копию для автоматического повтора сохранить не удалось. Проверьте соединение и попробуйте ещё раз или напишите на ' + MAIL + '.';
   var NO_CONTACT = 'Укажите телефон или email, чтобы мы могли с вами связаться.';
   var NO_CONSENT = 'Отметьте согласия, без них мы не можем принять заявку.';
   var MESSAGES = {
@@ -73,7 +75,7 @@
 
   /* Очередь неотправленных заявок */
   function queueGet(){ try{ return JSON.parse(localStorage.getItem(QKEY) || '[]'); }catch(e){ return []; } }
-  function queueSet(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); }catch(e){} }
+  function queueSet(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); return true; }catch(e){ return false; } }
   // Повтор той же формы не должен оставлять ранее сохранённую копию.
   function queueWithout(fields){
     var q = queueGet(), keys = Object.keys(fields).sort();
@@ -87,7 +89,7 @@
   }
   function queuePush(fields){
     var q = queueWithout(fields).remaining;
-    q.push({t: Date.now(), f: fields}); queueSet(q.slice(-5));
+    q.push({t: Date.now(), f: fields}); return queueSet(q.slice(-5));
   }
   function clearQueuedCopy(fields){
     var q = queueWithout(fields);
@@ -206,9 +208,10 @@
           try{ ok.focus(); }catch(e){}
           return;
         }
-        if(retriable(r)) queuePush(fields);   // не теряем заявку при сбое сети или сервера
+        var message = r.message;
+        if(retriable(r)) message = queuePush(fields) ? RETRY_SAVED : RETRY_NOT_SAVED;
         goal('form_error', {page: location.pathname, code: r.error});
-        showError(form, r.message);
+        showError(form, message);
         form.dataset.sending = '0';
         if(btn){ btn.disabled = false; btn.textContent = label; }
       });
