@@ -734,16 +734,16 @@ body.nav-open{overflow:hidden;}
   "@context": "https://schema.org",
   "@type": "Service",
   "serviceType": "Клинические испытания медицинских изделий",
-  "provider": {"@type": "MedicalOrganization", "name": "Probarium"},
+  "provider": {"@type": "MedicalOrganization", "@id": "https://probarium.ru/#organization", "name": "Probarium"},
   "areaServed": ["RU", "EAEU"],
   "url": "https://probarium.ru/klinicheskie-ispytaniya-medizdeliy/",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Формы клинических испытаний медицинских изделий",
     "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Анализ клинических данных"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Испытания с участием человека"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Клинико-лабораторные испытания ИВД"}}
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Анализ клинических данных", "url": "https://probarium.ru/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh/"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Испытания с участием человека", "url": "https://probarium.ru/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka/"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Клинико-лабораторные испытания ИВД", "url": "https://probarium.ru/klinicheskie-ispytaniya-medizdeliy/in-vitro/"}}
     ]
   }
 }
