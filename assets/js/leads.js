@@ -45,12 +45,18 @@
 
   function on(v){ return v === true || v === 'on' || v === 'yes' || v === 'true' || v === '1'; }
 
+  // Источник — только адрес страницы: параметры запроса и якоря не нужны для разбора заявки.
+  function pageAddress(value){
+    var plain = typeof value === 'string' ? value.split(/[?#]/, 1)[0] : '';
+    return plain || location.origin + location.pathname;
+  }
+
   /* Приводим поля к контракту функции: согласия — 'on' только если отмечены, адрес страницы — page */
   function normalize(fields){
     var o = {};
     Object.keys(fields).forEach(function(k){ if(fields[k] !== undefined && fields[k] !== null) o[k] = fields[k]; });
     ['consent_pd', 'consent_offer'].forEach(function(k){ if(on(o[k])) o[k] = 'on'; else delete o[k]; });
-    o.page = o.page || location.href.split('#')[0];
+    o.page = pageAddress(o.page);
     delete o.source_url; delete o.source_page;
     return o;
   }
@@ -74,7 +80,15 @@
   function retriable(r){ return r.network === true || r.status >= 500; }
 
   /* Очередь неотправленных заявок */
-  function queueGet(){ try{ return JSON.parse(localStorage.getItem(QKEY) || '[]'); }catch(e){ return []; } }
+  function queueGet(){
+    try{
+      var q = JSON.parse(localStorage.getItem(QKEY) || '[]');
+      q.forEach(function(item){
+        if(item && item.f && typeof item.f.page === 'string') item.f.page = pageAddress(item.f.page);
+      });
+      return q;
+    }catch(e){ return []; }
+  }
   function queueSet(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); return true; }catch(e){ return false; } }
   // Повтор той же формы не должен оставлять ранее сохранённую копию.
   function queueWithout(fields){
@@ -221,7 +235,7 @@
   window.ProbariumLeads = {
     /* Программная отправка: возвращает Promise<{ok:boolean, message:string}> */
     submit: function(fields){
-      fields = normalize(Object.assign({page: location.href.split('#')[0]}, fields));
+      fields = normalize(fields || {});
       return post(fields).then(function(r){
         if(!r.ok && retriable(r)) queuePush(fields);
         goal(r.ok ? 'form_submit' : 'form_error', {page: location.pathname});

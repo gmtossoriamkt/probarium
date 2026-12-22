@@ -181,7 +181,7 @@ function bindGlobalEvents() {
           _subject: "Вопрос из Библиотеки НПА и ГОСТов",
           name: String(data.get("name") || "").trim(),
           message: String(data.get("question") || "").trim(),
-          page: location.href.split("#")[0],
+          page: location.origin + location.pathname,
           source: String(data.get("source") || ""),
           _gotcha: String(data.get("_gotcha") || "")
         };
