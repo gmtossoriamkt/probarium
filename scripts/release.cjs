@@ -25,12 +25,13 @@ const ref = {
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const list = read('scripts/articles.txt').trim().split(/\n\n+/).map(block=>{
  const [head,desc,lead,...lines]=block.split('\n')
- const [num,slug,title,h1,refs,links]=head.split('|')
+ const [num,slug,title,h1,refs,links,published,modified]=head.split('|')
  assert(/^[a-z0-9-]+$/.test(slug) && lines.length>=7 && desc.length>=90 && desc.length<=200,head)
- return {num,slug,title,h1,refs,links,desc,lead,lines,url:site+'/blog/'+slug+'/'}
+ assert(!published && !modified || /^\d{4}-\d{2}-\d{2}$/.test(published) && /^\d{4}-\d{2}-\d{2}$/.test(modified) && published<modified,head)
+ return {num,slug,title,h1,refs,links,desc,lead,lines,published,modified,url:site+'/blog/'+slug+'/'}
 })
 for(const key of ['slug','num','title','h1','desc']) assert.equal(new Set(list.map(a=>a[key])).size,list.length,key)
-function render(a,date){
+function render(a,date,updated){
  const {slug,title,h1,desc,lead,lines,links,refs}=a
  const faq=[],body=[],toc=[]
  let cta
@@ -38,6 +39,14 @@ function render(a,date){
    const [key,...parts]=line.split('|')
    if(key==='?'){assert.equal(parts.length,2);faq.push({'@type':'Question',name:parts[0],acceptedAnswer:{'@type':'Answer',text:parts[1]}});continue}
    if(key==='!'){cta=parts[0];continue}
+   if(key==='@'){
+     const [href,label,copy]=parts
+     assert(parts.length===3 && /^\/[a-z0-9/-]+\/#[-a-z0-9]+$/.test(href) && label && copy,slug)
+     const [target,anchor]=href.split('#')
+     assert(read(target.slice(1)+'index.html').includes('id="'+anchor+'"'),href)
+     body.push('<p>'+escape(copy)+' <a class="inline-link" href="'+escape(href)+'">'+escape(label)+'</a>.</p>')
+     continue
+   }
    const id='part-'+(toc.length+1)
    toc.push('<li><a href="#'+id+'">'+escape(key)+'</a></li>')
    body.push('<h2 id="'+id+'">'+escape(key)+'</h2>')
@@ -52,13 +61,16 @@ function render(a,date){
    const name=read('blog/'+link+'/index.html').match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g,'')
    return '<a class="related-card" href="/blog/'+link+'/">'+name+'</a>'
  }).join('\n')
- const ru=new Date(date).toLocaleDateString('ru-RU',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).replace(/\sг\.$/,'')
+ const ru=d=>new Date(d).toLocaleDateString('ru-RU',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).replace(/\sг\.$/,'')
  const stamp=date+'T09:00:00+03:00'
+ const modifiedStamp=updated+'T12:30:00+03:00'
  const html=template.replaceAll(sample,slug).replaceAll('2026-12-16T10:00:00+03:00',stamp)
  .replaceAll('Контроль работы CRO',escape(title)).replaceAll(template.match(/<title>(.*?)<\/title>/)[1],escape(title))
  .replaceAll(template.match(/name="description" content="([^"]+)/)[1],escape(desc))
  .replace(/property="og:image:alt" content="[^"]+"/,'property="og:image:alt" content="Probarium"')
- .replace('16 декабря 2026',ru).replace('8 мин чтения',Math.max(2,Math.ceil(content.split(/\s+/).length/190))+' мин чтения')
+ .replace('16 декабря 2026',ru(date)+(updated===date?'':'</span><span>Обновлено: '+ru(updated)))
+ .replace(/(<meta property="article:modified_time" content=")[^"]+/,(_,p)=>p+(updated===date?stamp:modifiedStamp))
+ .replace('8 мин чтения',Math.max(2,Math.ceil(content.split(/\s+/).length/190))+' мин чтения')
  .replace(/Автор: <strong.*?<\/strong>, генеральный директор Probarium/,'Редакция Probarium')
  .replace(/<h1>.*?<\/h1>/,'<h1>'+escape(h1)+'</h1>').replace(/<p class="lead">.*?<\/p>/,'<p class="lead">'+escape(lead)+'</p>')
  .replace(/<!--enh:toc-->[^]*?(?=<section aria-labelledby="related-h2")/,content+'\n</div></section>\n')
@@ -66,7 +78,7 @@ function render(a,date){
  .replace(/<h2>Нужен план контроля CRO[^]*?<\/p>/,'<h2>Обсудить проект с Probarium</h2><p>'+escape(cta)+'</p>')
  .replace(/<script type="application\/ld\+json">([^]*?)<\/script>/g,(_,raw)=>{
  const j=JSON.parse(raw)
- if(j['@type']==='BlogPosting') Object.assign(j,{headline:h1,description:desc,author:{'@type':'Organization',name:'Probarium',url:site+'/'}})
+ if(j['@type']==='BlogPosting') Object.assign(j,{headline:h1,description:desc,dateModified:updated===date?stamp:modifiedStamp,author:{'@type':'Organization',name:'Probarium',url:site+'/'}})
  if(j['@type']==='FAQPage') j.mainEntity=faq
  if(j['@type']==='BreadcrumbList') j.itemListElement.at(-1).name=h1
  return '<script type="application/ld+json">\n'+JSON.stringify(j,null,2)+'\n</script>'
@@ -84,7 +96,9 @@ for(const a of list){
  if(!previous.includes('<loc>'+a.url+'</loc>')) continue
  const match=previous.match(new RegExp('<loc>'+a.url.replaceAll('.','\\.')+'</loc>\\s*<lastmod>([0-9-]+)</lastmod>'))
  assert(match && a===list[released.length] && match[1]<=today,'Unexpected queue order or date '+a.slug)
- released.push([a,match[1]])
+ const published=a.published || match[1]
+ assert(published<=match[1] && (!a.modified || (match[1]===published || match[1]===a.modified) && a.modified<=today),'Unexpected revision date '+a.slug)
+ released.push([a,published])
 }
 let fresh=false
 const next=list[released.length]
@@ -112,8 +126,14 @@ for(const [a,date] of released){
  const dir='blog/'+a.slug
  assert(!fs.existsSync(dir),a.slug)
  fs.mkdirSync(dir)
- fs.writeFileSync(dir+'/index.html',render(a,date))
+ const updated=(!preview && a.modified) || date
+ fs.writeFileSync(dir+'/index.html',render(a,date,updated))
  execFileSync(process.execPath,['scripts/add-blog-card.js','--slug',a.slug,'--title',a.h1,'--desc',a.desc,'--date',date,...(preview?['--preview-queue']:[])],{stdio:'inherit'})
+ if(updated!==date){
+   const sm=read('sitemap.xml'), first='<loc>'+a.url+'</loc><lastmod>'
+   assert(sm.includes(first+date+'</lastmod>'),a.slug)
+   fs.writeFileSync('sitemap.xml',sm.replace(first+date+'</lastmod>',first+updated+'</lastmod>'))
+ }
 }
 if(latest){
  const sm=read('sitemap.xml').replace(/(<loc>https:\/\/probarium\.ru\/blog\/<\/loc>\s*<lastmod>)[^<]+/,(_,m)=>m+released.at(-1)[1])
