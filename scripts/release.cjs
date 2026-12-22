@@ -89,8 +89,8 @@ for(const a of list){
 let fresh=false
 const next=list[released.length]
 const occupied=read('blog/index.html').includes('datetime="'+today+'"') || released.some(([,d])=>d===today)
-// Разовый выпуск №77 по поручению редакции; остальные публикации остаются по расписанию.
-const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-21' && next?.slug==='ekspertiza-rezultaty-ki-otvet'
+// Разовый выпуск №78 по поручению редакции; остальные публикации остаются по расписанию.
+const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki'
 if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && now.slice(11,16)>='09:00' && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
  released.push([next,today]);fresh=true
 }
