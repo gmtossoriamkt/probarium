@@ -21,7 +21,7 @@ function mock({enabled=false, library=false, blocked=false, code=200, queued=fal
     },
     fetch:async (_,req)=>{
       markers.sent.push(JSON.parse(req.body))
-      return {ok:code===200,status:code,json:async()=>({ok:code===200,error:code===400?'captcha_failed':undefined})}
+      return {ok:code===200,status:code,json:async()=>({ok:code===200,error:code===403?'captcha_invalid':undefined})}
     },
     setTimeout,clearTimeout
   }
@@ -67,7 +67,7 @@ async function run(){
   }
   assert(on.data.has('probarium_lead_queue_v1'))
   assert(!on.markers.storage.some(v=>v.includes('test-token')))
-  for(const status of [400,503]){
+  for(const status of [403,503]){
     const m=mock({enabled:true,code:status})
     const pending=m.obj.ProbariumLeads.submit(fields); await settle()
     m.markers.widgets[0].opt.callback('test-token')
@@ -92,6 +92,6 @@ async function run(){
   lib.markers.widgets[0].opt.callback('library-token')
   assert.equal((await ready)['smart-token'],'library-token')
   assert(!('smart-token' in fields))
-  console.log('PASS inactive/active, twice fresh token, 400/503, failed load, widget error, library adapter, no real requests or token storage')
+  console.log('PASS inactive/active, twice fresh token, 403/503, failed load, widget error, library adapter, no real requests or token storage')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
