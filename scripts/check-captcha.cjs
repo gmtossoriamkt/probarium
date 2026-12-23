@@ -39,7 +39,10 @@ function mock({enabled=false, library=false, blocked=false, code=200, queued=fal
   }
   if(enabled&&!blocked)obj.smartCaptcha=api
   obj.window=obj
-  runInNewContext(enabled?source.replace("CAPTCHA_SITEKEY = ''","CAPTCHA_SITEKEY = 'TEST-PUBLIC-KEY'"):source,obj)
+  const testKey = enabled ? 'TEST-PUBLIC-KEY' : ''
+  const configured = /var CAPTCHA_SITEKEY = '[^']*';/
+  assert(configured.test(source))
+  runInNewContext(source.replace(configured, "var CAPTCHA_SITEKEY = '" + testKey + "';"),obj)
   return {obj,markers,get loaded(){return loadScript}, data}
 }
 async function run(){
