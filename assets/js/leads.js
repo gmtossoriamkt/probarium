@@ -14,7 +14,7 @@
  */
 (function(){
   // Configure with the public site key only, after the server-side verifier is deployed.
-  var CAPTCHA_SITEKEY = '';
+  var CAPTCHA_SITEKEY = 'ysc1_rAzqR4cTnaGJ8DQRrbMtXnDZbRwWkQJbGZAVrBh0ba59ad9b';
   var captchaLoad, captchaBusy = false;
   function loadCaptcha(){
     if(window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
