@@ -171,6 +171,7 @@ function bindGlobalEvents() {
     askForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const submitBtn = askForm.querySelector(".lib-ask-submit");
+      if (submitBtn.disabled) return;
       const successEl = document.getElementById("libAskSuccess");
       const errorEl = document.getElementById("libAskError");
       successEl.hidden = true;
@@ -201,7 +202,7 @@ function bindGlobalEvents() {
         let body = {};
         try { body = await res.json(); } catch (e) {}
         if (res.ok && body.ok === true) {
-          try { if (typeof window.ym === "function") window.ym(113257593, "reachGoal", "lead_submit"); } catch (e) {}
+          if (window.ProbariumLeadGoals) window.ProbariumLeadGoals.confirmed();
           successEl.hidden = false;
           askForm.reset();
         } else {

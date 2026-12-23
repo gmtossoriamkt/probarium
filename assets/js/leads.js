@@ -74,7 +74,6 @@
   var CAPTCHA_ERROR = 'Не удалось завершить проверку. Введённые данные остались в форме. Проверьте соединение и попробуйте отправить ещё раз.';
   var CAPTCHA_SEND_ERROR = 'Подтверждение отправки не получено. Введённые данные остались в форме. Попробуйте отправить ещё раз и пройдите проверку заново.';
   window.ProbariumCaptcha = {prepare: captchaPayload, configured: !!CAPTCHA_SITEKEY, error: CAPTCHA_ERROR};
-  if(document.currentScript && document.currentScript.hasAttribute('data-captcha-only')) return;
   var ENDPOINT = 'https://functions.yandexcloud.net/d4e389n57q1ils09t0f3';
   var COUNTER = 113257593;
   var QKEY = 'probarium_lead_queue_v1';
@@ -107,6 +106,8 @@
     } catch(e){}
   }
   function leadGoal(){ goal('lead_submit'); }
+  window.ProbariumLeadGoals = {confirmed: leadGoal};
+  if(document.currentScript && document.currentScript.hasAttribute('data-captcha-only')) return;
   var article = (location.pathname.match(/\/blog\/([^\/]+)\//) || [])[1] || '';
 
   function on(v){ return v === true || v === 'on' || v === 'yes' || v === 'true' || v === '1'; }
