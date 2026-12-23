@@ -7,6 +7,14 @@ const site = 'https://probarium.ru'
 const sample = 'kontrol-raboty-cro-ki-medizdeliya'
 const template = read('blog/'+sample+'/index.html')
 const ref = {
+ R:['ПП РФ от 30.11.2024 № 1684 — Росздравнадзор','https://roszdravnadzor.gov.ru/documents/86353'],
+ N:['Приказ Минздрава России от 13.05.2026 № 421н — Росздравнадзор','https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431'],
+ g:['Решение Совета ЕЭК от 26.01.2024 № 7','https://docs.eaeunion.org/documents/435/8137/'],
+ f:['Решение Совета ЕЭК от 12.02.2016 № 46','https://docs.eaeunion.org/documents/306/2370/'],
+ k:['Решение Совета ЕЭК от 12.02.2016 № 27','https://docs.eaeunion.org/documents/306/2243/'],
+ h:['Рекомендация Коллегии ЕЭК от 23.12.2024 № 27','https://docs.eaeunion.org/documents/431/9790/'],
+ I:['ГОСТ Р ИСО 14155-2022 — Росстандарт','https://protect.gost.ru/gost/details/b8cd9a61-5f63-443b-a69e-3ac82313d10b'],
+ J:['ISO 14155:2026 — международный стандарт','https://www.iso.org/standard/14155'],
  z:['ISO 10993-1:2025, карточка стандарта','https://www.iso.org/standard/10993-1'],
  r:['Росздравнадзор, клинические испытания и документы','https://roszdravnadzor.gov.ru/medproducts/clinical'],
  n:['Росздравнадзор, порядок оценки соответствия','https://roszdravnadzor.gov.ru/medproducts/clinical/documents/91431'],
@@ -31,6 +39,12 @@ const list = read('scripts/articles.txt').trim().split(/\n\n+/).map(block=>{
  return {num,slug,title,h1,refs,links,desc,lead,lines,published,modified,url:site+'/blog/'+slug+'/'}
 })
 for(const key of ['slug','num','title','h1','desc']) assert.equal(new Set(list.map(a=>a[key])).size,list.length,key)
+function table(spec){
+ const rows=spec.split(';').map(row=>row.split('~'))
+ assert(rows.length>=2 && rows.every(row=>row.length===rows[0].length && row.every(Boolean)),spec)
+ const cells=(row,tag)=>'<tr>'+row.map(value=>'<'+tag+(tag==='th'?' scope="col"':'')+'>'+escape(value)+'</'+tag+'>').join('')+'</tr>'
+ return '<div class="table-wrap"><table><thead>'+cells(rows[0],'th')+'</thead><tbody>'+rows.slice(1).map(row=>cells(row,'td')).join('')+'</tbody></table></div>'
+}
 function render(a,date,updated){
  const {slug,title,h1,desc,lead,lines,links,refs}=a
  const faq=[],body=[],toc=[]
@@ -50,7 +64,7 @@ function render(a,date,updated){
    const id='part-'+(toc.length+1)
    toc.push('<li><a href="#'+id+'">'+escape(key)+'</a></li>')
    body.push('<h2 id="'+id+'">'+escape(key)+'</h2>')
-   for(const p of parts) body.push(p.startsWith('*')?'<ul>'+p.slice(1).split('~').map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':p.startsWith('#')?'<h3>'+escape(p.slice(1))+'</h3>':'<p>'+escape(p)+'</p>')
+   for(const p of parts) body.push(p.startsWith('=')?table(p.slice(1)):p.startsWith('*')?'<ul>'+p.slice(1).split('~').map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':p.startsWith('#')?'<h3>'+escape(p.slice(1))+'</h3>':'<p>'+escape(p)+'</p>')
  }
  assert(cta && faq.length>=2 && toc.length>=4 && body.join('').includes('<h3>'),slug)
  const content=['<details class="toc" open><summary>Содержание</summary><ol>'+toc.join('')+'</ol></details>',...body,
@@ -103,8 +117,8 @@ for(const a of list){
 let fresh=false
 const next=list[released.length]
 const occupied=read('blog/index.html').includes('datetime="'+today+'"') || released.some(([,d])=>d===today)
-// Разовый выпуск №78 по поручению редакции; остальные публикации остаются по расписанию.
-const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki'
+// Разовые выпуски по поручению редакции; остальные публикации остаются по расписанию.
+const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy'))
 if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && now.slice(11,16)>='09:00' && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
  released.push([next,today]);fresh=true
 }
