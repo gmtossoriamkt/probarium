@@ -93,6 +93,7 @@
     bad_phone: 'Проверьте номер телефона',
     captcha_required: CAPTCHA_ERROR,
     captcha_failed: CAPTCHA_ERROR,
+    captcha_invalid: CAPTCHA_ERROR,
     captcha_unavailable: CAPTCHA_ERROR,
     rate_limited: 'Слишком много попыток, попробуйте позже или напишите на ' + MAIL
   };
