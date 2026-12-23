@@ -159,6 +159,9 @@ function bindGlobalEvents() {
     no_contact: "Укажите email или телефон",
     bad_email: "Проверьте адрес email",
     bad_phone: "Проверьте номер телефона",
+    captcha_required: "Не удалось завершить проверку. Введённые данные остались в форме. Попробуйте отправить ещё раз.",
+    captcha_failed: "Не удалось завершить проверку. Введённые данные остались в форме. Попробуйте отправить ещё раз.",
+    captcha_unavailable: "Не удалось завершить проверку. Введённые данные остались в форме. Попробуйте отправить ещё раз.",
     rate_limited: "Слишком много попыток, попробуйте позже или напишите на info@probarium.ru",
     default: "Не удалось отправить заявку. Напишите нам на info@probarium.ru"
   };
@@ -188,10 +191,11 @@ function bindGlobalEvents() {
         if (contact.indexOf("@") !== -1) payload.email = contact; else payload.phone = contact;
         if (data.get("consent_pd")) payload.consent_pd = "on";
         if (data.get("consent_offer")) payload.consent_offer = "on";
+        const prepared = window.ProbariumCaptcha ? await window.ProbariumCaptcha.prepare(payload) : payload;
         const res = await fetch("https://functions.yandexcloud.net/d4e389n57q1ils09t0f3", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(prepared)
         });
         let body = {};
         try { body = await res.json(); } catch (e) {}
@@ -204,7 +208,8 @@ function bindGlobalEvents() {
           errorEl.hidden = false;
         }
       } catch (err) {
-        errorEl.textContent = LIB_ERRORS.default;
+        errorEl.textContent = window.ProbariumCaptcha && window.ProbariumCaptcha.configured
+          ? LIB_ERRORS.captcha_unavailable : LIB_ERRORS.default;
         errorEl.hidden = false;
       } finally {
         submitBtn.disabled = false;

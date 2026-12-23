@@ -13,6 +13,68 @@
  *  window.ProbariumLeads.submit(fields) — программная отправка (используется классификатором МИ).
  */
 (function(){
+  // Configure with the public site key only, after the server-side verifier is deployed.
+  var CAPTCHA_SITEKEY = '';
+  var captchaLoad, captchaBusy = false;
+  function loadCaptcha(){
+    if(window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
+    if(captchaLoad) return captchaLoad;
+    captchaLoad = new Promise(function(resolve, reject){
+      var script = document.createElement('script');
+      var callback = '__probariumSmartCaptchaLoaded', timer;
+      function cleanup(){ clearTimeout(timer); delete window[callback]; }
+      function fail(){ cleanup(); script.remove(); reject(new Error('captcha_load')); }
+      window[callback] = function(){
+        if(!window.smartCaptcha){ fail(); return; }
+        cleanup(); resolve(window.smartCaptcha);
+      };
+      timer = setTimeout(fail, 15000);
+      script.onerror = fail;
+      script.src = 'https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=' + callback;
+      script.async = true;
+      document.head.appendChild(script);
+    }).catch(function(err){ captchaLoad = null; throw err; });
+    return captchaLoad;
+  }
+  function captchaPayload(fields){
+    if(!CAPTCHA_SITEKEY) return Promise.resolve(fields);
+    if(captchaBusy) return Promise.reject(new Error('captcha_busy'));
+    captchaBusy = true;
+    return loadCaptcha().then(function(api){
+      return new Promise(function(resolve, reject){
+        var node = document.createElement('div'), id, finished = false, grace;
+        var timer = setTimeout(fail, 120000);
+        function finish(token){
+          if(finished) return;
+          finished = true;
+          clearTimeout(timer); clearTimeout(grace);
+          if(id !== undefined){ try{ api.destroy(id); }catch(e){} }
+          node.remove();
+          if(typeof token === 'string' && token){
+            var payload = Object.assign({}, fields); payload['smart-token'] = token; resolve(payload);
+          } else reject(new Error('captcha_verification'));
+        }
+        function fail(){ finish(); }
+        document.body.appendChild(node);
+        try {
+          id = api.render(node, {sitekey: CAPTCHA_SITEKEY, invisible: true, callback: finish, hl: 'ru'});
+          api.subscribe(id, 'network-error', fail);
+          api.subscribe(id, 'javascript-error', fail);
+          api.subscribe(id, 'token-expired', fail);
+          api.subscribe(id, 'challenge-hidden', function(){
+            if(!finished) grace = setTimeout(fail, 750);
+          });
+          api.execute(id);
+        } catch(e) { fail(); }
+      });
+    }).then(function(payload){ captchaBusy = false; return payload; }, function(err){
+      captchaBusy = false; throw err;
+    });
+  }
+  var CAPTCHA_ERROR = 'Не удалось завершить проверку. Введённые данные остались в форме. Проверьте соединение и попробуйте отправить ещё раз.';
+  var CAPTCHA_SEND_ERROR = 'Подтверждение отправки не получено. Введённые данные остались в форме. Попробуйте отправить ещё раз и пройдите проверку заново.';
+  window.ProbariumCaptcha = {prepare: captchaPayload, configured: !!CAPTCHA_SITEKEY, error: CAPTCHA_ERROR};
+  if(document.currentScript && document.currentScript.hasAttribute('data-captcha-only')) return;
   var ENDPOINT = 'https://functions.yandexcloud.net/d4e389n57q1ils09t0f3';
   var COUNTER = 113257593;
   var QKEY = 'probarium_lead_queue_v1';
@@ -29,6 +91,9 @@
     no_contact: NO_CONTACT,
     bad_email: 'Проверьте адрес email',
     bad_phone: 'Проверьте номер телефона',
+    captcha_required: CAPTCHA_ERROR,
+    captcha_failed: CAPTCHA_ERROR,
+    captcha_unavailable: CAPTCHA_ERROR,
     rate_limited: 'Слишком много попыток, попробуйте позже или напишите на ' + MAIL
   };
 
@@ -63,6 +128,11 @@
 
   /* Один запрос. Ответ функции всегда JSON; network=true — запрос не дошёл (сеть, блокировщик) */
   function post(fields){
+    return captchaPayload(fields).then(send, function(){
+      return {ok: false, status: 0, error: 'captcha_unavailable', message: CAPTCHA_ERROR};
+    });
+  }
+  function send(fields){
     return fetch(ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
@@ -110,6 +180,8 @@
     if(q.changed) queueSet(q.remaining);
   }
   function queueFlush(){
+    // Invisible CAPTCHA may only be initiated by the visitor, never on page load.
+    if(CAPTCHA_SITEKEY) return;
     var q = queueGet().filter(function(x){ return Date.now() - x.t < 7 * 864e5; });
     if(!q.length){ queueSet([]); return; }
     var next = q.shift();
@@ -223,7 +295,7 @@
           return;
         }
         var message = r.message;
-        if(retriable(r)) message = queuePush(fields) ? RETRY_SAVED : RETRY_NOT_SAVED;
+        if(retriable(r)) message = CAPTCHA_SITEKEY ? CAPTCHA_SEND_ERROR : (queuePush(fields) ? RETRY_SAVED : RETRY_NOT_SAVED);
         goal('form_error', {page: location.pathname, code: r.error});
         showError(form, message);
         form.dataset.sending = '0';
@@ -237,10 +309,10 @@
     submit: function(fields){
       fields = normalize(fields || {});
       return post(fields).then(function(r){
-        if(!r.ok && retriable(r)) queuePush(fields);
+        if(!r.ok && retriable(r) && !CAPTCHA_SITEKEY) queuePush(fields);
         goal(r.ok ? 'form_submit' : 'form_error', {page: location.pathname});
         if(r.ok){ clearQueuedCopy(fields); leadGoal(); }
-        return {ok: r.ok, message: r.message, known: !!MESSAGES[r.error], contacts: 'Напишите на ' + MAIL + ' или позвоните ' + PHONE_TEXT + '.'};
+        return {ok: r.ok, message: CAPTCHA_SITEKEY && retriable(r) ? CAPTCHA_SEND_ERROR : r.message, known: !!MESSAGES[r.error] || !!CAPTCHA_SITEKEY && retriable(r), contacts: 'Напишите на ' + MAIL + ' или позвоните ' + PHONE_TEXT + '.'};
       });
     }
   };
