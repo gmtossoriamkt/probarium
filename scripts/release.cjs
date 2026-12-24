@@ -7,6 +7,10 @@ const site = 'https://probarium.ru'
 const sample = 'kontrol-raboty-cro-ki-medizdeliya'
 const template = read('blog/'+sample+'/index.html')
 const ref = {
+ L:['Новый публичный сервис ЕЛК: разрешения по заявлениям после 01.03.2025','https://elk.roszdravnadzor.gov.ru/widget/solutions-registry'],
+ E:['Росздравнадзор: реестр разрешений и уведомлений по ЕАЭС','https://roszdravnadzor.gov.ru/services/mi_eek'],
+ Y:['Росздравнадзор: порядок клинических и клинико-лабораторных исследований по ЕАЭС','https://roszdravnadzor.gov.ru/medproducts/registrationEAEU/clinical'],
+ S:['Росздравнадзор: где искать зарегистрированные медицинские изделия','https://roszdravnadzor.gov.ru/medproducts/registration/faq/c1034/54'],
  R:['ПП РФ от 30.11.2024 № 1684 — Росздравнадзор','https://roszdravnadzor.gov.ru/documents/86353'],
  N:['Приказ Минздрава России от 13.05.2026 № 421н — Росздравнадзор','https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431'],
  g:['Решение Совета ЕЭК от 26.01.2024 № 7','https://docs.eaeunion.org/documents/435/8137/'],
@@ -118,7 +122,7 @@ let fresh=false
 const next=list[released.length]
 const occupied=read('blog/index.html').includes('datetime="'+today+'"') || released.some(([,d])=>d===today)
 // Разовые выпуски по поручению редакции; остальные публикации остаются по расписанию.
-const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy'))
+const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy') || (today==='2026-12-24' && next?.slug==='reestr-razresheniy-ki-medizdeliy'))
 if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && now.slice(11,16)>='09:00' && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
  released.push([next,today]);fresh=true
 }
