@@ -52,6 +52,12 @@ function table(spec){
 function render(a,date,updated){
  const {slug,title,h1,desc,lead,lines,links,refs}=a
  const faq=[],body=[],toc=[]
+ const linkedRefs=new Set()
+ const paragraph=text=>escape(text).replace(/\[\[([A-Za-z])\]\]/g,(_,k)=>{
+   assert(refs.includes(k) && ref[k] && !linkedRefs.has(k),'Invalid/repeated inline source '+slug+': '+k)
+   linkedRefs.add(k)
+   return '<a class="inline-link" href="'+escape(ref[k][1])+'">'+escape(ref[k][0])+'</a>'
+ })
  let cta
  for(const line of lines){
    const [key,...parts]=line.split('|')
@@ -68,12 +74,12 @@ function render(a,date,updated){
    const id='part-'+(toc.length+1)
    toc.push('<li><a href="#'+id+'">'+escape(key)+'</a></li>')
    body.push('<h2 id="'+id+'">'+escape(key)+'</h2>')
-   for(const p of parts) body.push(p.startsWith('=')?table(p.slice(1)):p.startsWith('*')?'<ul>'+p.slice(1).split('~').map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':p.startsWith('#')?'<h3>'+escape(p.slice(1))+'</h3>':'<p>'+escape(p)+'</p>')
+   for(const p of parts) body.push(p.startsWith('=')?table(p.slice(1)):p.startsWith('*')?'<ul>'+p.slice(1).split('~').map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':p.startsWith('#')?'<h3>'+escape(p.slice(1))+'</h3>':'<p>'+paragraph(p)+'</p>')
  }
  assert(cta && faq.length>=2 && toc.length>=4 && body.join('').includes('<h3>'),slug)
  const content=['<details class="toc" open><summary>Содержание</summary><ol>'+toc.join('')+'</ol></details>',...body,
  '<h2 id="faq">Частые вопросы</h2>',...faq.map(q=>'<details class="faq-item"><summary>'+escape(q.name)+'</summary><p>'+escape(q.acceptedAnswer.text)+'</p></details>'),
- '<h2 id="sources">Источники</h2><ul>',...[...refs].map(k=>'<li><a href="'+ref[k][1]+'">'+ref[k][0]+'</a></li>'),'</ul>',
+ '<h2 id="sources">Источники</h2>'+(linkedRefs.size?'<p>Прямые ссылки на реестры приведены в разделе о поиске в начале статьи.</p>':'')+'<ul>',...[...refs].filter(k=>!linkedRefs.has(k)).map(k=>'<li><a href="'+ref[k][1]+'">'+ref[k][0]+'</a></li>'),'</ul>',
  /[cimdtsb]/.test(refs)?'<p>Международные рекомендации приведены для разбора методики. Применимые требования зависят от выбранной процедуры регистрации в РФ или ЕАЭС.</p>':''].join('\n')
  const related=links.split(' ').map(link=>{
    const name=read('blog/'+link+'/index.html').match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g,'')
@@ -151,6 +157,21 @@ for(const [a,date] of released){
    const sm=read('sitemap.xml'), first='<loc>'+a.url+'</loc><lastmod>'
    assert(sm.includes(first+date+'</lastmod>'),a.slug)
    fs.writeFileSync('sitemap.xml',sm.replace(first+date+'</lastmod>',first+updated+'</lastmod>'))
+ }
+}
+// Обратные ссылки только на уже опубликованную статью; в main её ещё нет,
+ // поэтому ссылки добавляются при сборке, а даты исходных страниц сохраняются.
+if(released.some(([a])=>a.slug==='reestr-razresheniy-ki-medizdeliy')){
+ const link=(text)=>'<a class="inline-link" href="/blog/reestr-razresheniy-ki-medizdeliy/">'+text+'</a>'
+ for(const [slug,before,after] of [
+  ['kak-poluchit-razreshenie-na-ki','После получения разрешения испытания проводятся в медицинской организации-базе строго по утверждённой программе.</p>','После получения разрешения испытания проводятся в медицинской организации-базе строго по утверждённой программе.</p><p>Для сверки реквизитов используйте '+link('реестр разрешений на КИ медизделий')+'.</p>'],
+  ['perechen-medorganizaciy-ki-kak-proverit-kliniku','центр вместо Перечня ссылается только на Реестр выданных разрешений;','центр вместо Перечня ссылается только на '+link('Реестр выданных разрешений')+';'],
+  ['dokumenty-dlya-razresheniya-ki','после получения разрешения и рассмотрения заявления медорганизацией.</p>','после получения разрешения и рассмотрения заявления медорганизацией.</p><p>После выдачи документа см. '+link('как проверить разрешение в реестре')+'.</p>']
+ ]){
+  const path='blog/'+slug+'/index.html'
+  const html=fs.readFileSync(path,'utf8')
+  assert(html.split(before).length===2 && !html.includes('/blog/reestr-razresheniy-ki-medizdeliy/'),'Unexpected backlink source '+slug)
+  fs.writeFileSync(path,html.replace(before,after))
  }
 }
 if(latest){
