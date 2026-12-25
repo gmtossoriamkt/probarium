@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Как оценить применимость зарубежных клинических данных</title>
+  <desc id="desc">Три шага: проверить источник данных, сопоставить целевую группу и условия применения, затем сформулировать вывод о переносимости.</desc>
+  <rect width="1200" height="660" rx="28" fill="#F5F7FA"/>
+  <text x="64" y="70" fill="#B3701A" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">КЛИНИЧЕСКИЕ ДАННЫЕ • ПРАКТИЧЕСКАЯ СХЕМА</text>
+  <text x="64" y="119" fill="#0F2A4D" font-family="Space Grotesk,Inter,Arial,sans-serif" font-size="34" font-weight="700">Как обосновать переносимость данных</text>
+  <text x="64" y="153" fill="#5F5E5A" font-family="Inter,Arial,sans-serif" font-size="18">Оценивайте значимые различия для конкретного изделия, а не только страну исследования.</text>
+
+  <rect x="64" y="196" width="326" height="344" rx="20" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="2"/>
+  <circle cx="106" cy="241" r="24" fill="#E6F1FB"/>
+  <text x="106" y="249" text-anchor="middle" fill="#0F2A4D" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">1</text>
+  <text x="96" y="300" fill="#0F2A4D" font-family="Space Grotesk,Inter,Arial,sans-serif" font-size="23" font-weight="700">Проверьте источник</text>
+  <text x="96" y="340" fill="#2C2C2A" font-family="Inter,Arial,sans-serif" font-size="17">
+    <tspan x="96" dy="0">Само изделие или</tspan>
+    <tspan x="96" dy="26">доказанная эквивалентность.</tspan>
+  </text>
+  <path d="M96 405h254" stroke="#DCE2E8" stroke-width="2"/>
+  <text x="96" y="447" fill="#5F5E5A" font-family="Inter,Arial,sans-serif" font-size="15">
+    <tspan x="96" dy="0">Уточните, что данные относятся</tspan>
+    <tspan x="96" dy="23">к заявленной модели и назначению.</tspan>
+  </text>
+
+  <path d="M402 368h28" fill="none" stroke="#B3701A" stroke-width="4" stroke-linecap="round"/>
+  <path d="m422 358 12 10-12 10" fill="none" stroke="#B3701A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="437" y="196" width="326" height="344" rx="20" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="2"/>
+  <circle cx="479" cy="241" r="24" fill="#E6F1FB"/>
+  <text x="479" y="249" text-anchor="middle" fill="#0F2A4D" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">2</text>
+  <text x="469" y="300" fill="#0F2A4D" font-family="Space Grotesk,Inter,Arial,sans-serif" font-size="23" font-weight="700">Сопоставьте условия</text>
+  <text x="469" y="340" fill="#2C2C2A" font-family="Inter,Arial,sans-serif" font-size="17">
+    <tspan x="469" dy="0">Целевая группа, клиническая</tspan>
+    <tspan x="469" dy="26">практика и методы измерения.</tspan>
+  </text>
+  <path d="M469 405h254" stroke="#DCE2E8" stroke-width="2"/>
+  <text x="469" y="447" fill="#5F5E5A" font-family="Inter,Arial,sans-serif" font-size="15">
+    <tspan x="469" dy="0">Опишите различия и оцените,</tspan>
+    <tspan x="469" dy="23">могут ли они изменить результат.</tspan>
+  </text>
+
+  <path d="M775 368h28" fill="none" stroke="#B3701A" stroke-width="4" stroke-linecap="round"/>
+  <path d="m795 358 12 10-12 10" fill="none" stroke="#B3701A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="810" y="196" width="326" height="344" rx="20" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="2"/>
+  <circle cx="852" cy="241" r="24" fill="#E6F1FB"/>
+  <text x="852" y="249" text-anchor="middle" fill="#0F2A4D" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">3</text>
+  <text x="842" y="300" fill="#0F2A4D" font-family="Space Grotesk,Inter,Arial,sans-serif" font-size="23" font-weight="700">Сформулируйте вывод</text>
+  <text x="842" y="340" fill="#2C2C2A" font-family="Inter,Arial,sans-serif" font-size="17">
+    <tspan x="842" dy="0">Покажите связь данных</tspan>
+    <tspan x="842" dy="26">с каждым заявлением.</tspan>
+  </text>
+  <path d="M842 405h254" stroke="#DCE2E8" stroke-width="2"/>
+  <text x="842" y="447" fill="#5F5E5A" font-family="Inter,Arial,sans-serif" font-size="15">
+    <tspan x="842" dy="0">Переносимо • с ограничениями</tspan>
+    <tspan x="842" dy="23">• или данных пока недостаточно.</tspan>
+  </text>
+
+  <rect x="64" y="568" width="1072" height="56" rx="14" fill="#E6F1FB"/>
+  <circle cx="94" cy="596" r="8" fill="#B3701A"/>
+  <text x="116" y="603" fill="#0F2A4D" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600">Если важное различие не закрыто доказательствами — определите, какие дополнительные данные нужны.</text>
+</svg>
