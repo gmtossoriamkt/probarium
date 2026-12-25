@@ -86,6 +86,8 @@
 
   #navigator-h2{scroll-margin-top:96px;}
   .service-picker h3{font-size:16px;margin-bottom:8px;}
+  .service-picker .selection-links{list-style:none;display:grid;gap:8px;margin:0;padding:0;}
+  .service-picker .selection-links a{display:flex;align-items:center;min-height:44px;padding:4px 0;}
   .service-picker a,.service-picker-contact{color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;}
   .service-picker a:focus-visible,.service-picker-contact:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
   .navigator-band{background:var(--blue-deep);color:#fff;border-radius:16px;padding:32px;
@@ -239,9 +241,12 @@ body.nav-open{overflow:hidden;}
         </div>
         <div class="sub-grid service-picker">
           <div class="sub-card">
-            <h3>Определиться с формой испытаний</h3>
-            <p>Ответьте на вопросы об изделии, чтобы получить предварительный ориентир для обсуждения.</p>
-            <a href="/podbor-ispytaniy/">Подобрать форму испытаний →</a>
+            <h3>Подобрать испытания по задаче</h3>
+            <p>Выберите направление и ответьте на вопросы об изделии. Результат — предварительный ориентир для обсуждения с командой Probarium.</p>
+            <ul class="selection-links">
+              <li><a href="/podbor-ispytaniy/">Определить форму клинических испытаний →</a></li>
+              <li><a href="/podbor-tehispytaniy/">Подобрать технические и токсикологические испытания →</a></li>
+            </ul>
           </div>
           <div class="sub-card">
             <h3>Оценить бюджет и сроки</h3>
