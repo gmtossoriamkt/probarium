@@ -54,6 +54,7 @@ copy(ROOT, '');
 
 // Keep the homepage in sync with the actual released blog cards.
 require('./sync-home-latest.js')(OUT);
+require('./lead-form-dist.js')(OUT);
 
 // Сброс кэша браузера для своих CSS/JS: у файлов /assets/ нет Cache-Control, браузер держит старые копии
 // днями (после смены шапки у посетителей оставался старый modern.css). В dist к ссылкам на /assets/*.css|js
