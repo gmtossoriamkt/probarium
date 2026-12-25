@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Определитель технических и токсикологических испытаний</title>
-<meta name="description" content="Онлайн-инструмент: по типу медизделия определяет комплект технических испытаний (техника / +ЭМС / +ПО) или токсикологических по типу контакта с телом.">
+<meta name="description" content="Предварительный подбор технических и токсикологических испытаний медизделий: ЭМС, ПО, ИВД и биосовместимость. Уточнить комплект с проектным менеджером.">
 <link rel="canonical" href="https://probarium.ru/podbor-tehispytaniy/">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Определитель технических и токсикологических испытаний | Probarium">
-<meta property="og:description" content="Онлайн-инструмент: по типу медизделия определяет комплект технических испытаний (техника / +ЭМС / +ПО) или токсикологических по типу контакта с телом.">
+<meta property="og:description" content="Предварительный подбор технических и токсикологических испытаний медизделий: ЭМС, ПО, ИВД и биосовместимость. Уточнить комплект с проектным менеджером.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://probarium.ru/podbor-tehispytaniy/">
 <meta property="og:image" content="https://probarium.ru/assets/og/probarium-og-1200x630.jpg">
@@ -201,20 +201,21 @@ body.nav-open{overflow:hidden;}
 
   <div class="container page-intro">
     <h1>Определитель технических и токсикологических испытаний</h1>
-    <p class="lead">Сначала — вид испытаний по типу изделия, затем — точный комплект. Результат ориентировочный, точный маршрут подтверждает проектный менеджер.</p>
+    <p class="lead">Получите предварительный ориентир по техническим испытаниям или оценке биосовместимости. Точный комплект зависит от назначения, документации, применимой процедуры и оценки рисков.</p>
     <p class="intro-guide">Перед подбором можно изучить <a href="/tehnicheskie-ispytaniya-medizdeliy/#process-h2">порядок технических испытаний</a> и <a href="/tehnicheskie-ispytaniya-medizdeliy/#docs-h2">список исходных документов</a>.</p>
+    <p class="intro-guide"><strong>Особые случаи.</strong> Для национальной регистрации в РФ п. 4 Порядка, утверждённого <a href="https://www.roszdravnadzor.gov.ru/medproducts/documents/91431">приказом Минздрава № 421н</a>, предусматривает исключения из технических испытаний для перечисленных в нём реагентов, наборов реагентов и иных материалов ИВД. Это не общее исключение для всех ИВД. Для самостоятельного ПО и изделий с нетиповой конфигурацией также нужна индивидуальная проверка применимости. Выберите соответствующий вариант ниже. Для регистрации по правилам ЕАЭС маршрут уточняется отдельно.</p>
   </div>
 
   <section aria-labelledby="how-h2">
     <div class="container">
       <div class="section-head">
         <h2 id="how-h2">Что определяем</h2>
-        <p>Выберите направление — инструмент задаст 1-2 вопроса и подскажет нужный комплект испытаний.</p>
+        <p>Выберите направление — ответьте на 1–2 вопроса, чтобы подготовиться к обсуждению возможного комплекта. Результат не заменяет программу испытаний.</p>
       </div>
 
       <div class="type-toggle">
-        <button class="type-btn active" id="typeTechBtn" onclick="selectType('tech')">Технические испытания</button>
-        <button class="type-btn" id="typeToxBtn" onclick="selectType('tox')">Токсикология</button>
+        <button class="type-btn active" id="typeTechBtn" type="button" aria-pressed="true" onclick="selectType('tech')">Технические испытания</button>
+        <button class="type-btn" id="typeToxBtn" type="button" aria-pressed="false" onclick="selectType('tox')">Токсикология</button>
       </div>
 
       <!-- ТЕХНИЧЕСКИЕ ИСПЫТАНИЯ -->
@@ -222,9 +223,10 @@ body.nav-open{overflow:hidden;}
         <div class="wizard-progress"><span id="techPg1" class="done"></span><span id="techPg2"></span></div>
 
         <div class="wizard-step active" data-step="1">
-          <h3>1. Изделие активное — использует источник электропитания?</h3>
-          <button class="option-btn" onclick="techAnswer('active','no')">Нет, изделие пассивное (без источника питания)</button>
-          <button class="option-btn" onclick="techAnswer('active','yes')">Да, изделие активное</button>
+          <h3>1. Какое изделие вы оцениваете?</h3>
+          <button class="option-btn" onclick="techAnswer('active','no')">Пассивное изделие (без источника питания)</button>
+          <button class="option-btn" onclick="techAnswer('active','yes')">Активное изделие (с источником питания)</button>
+          <button class="option-btn" onclick="techAnswer('active','special')">ИВД, самостоятельное ПО или тип пока не определён</button>
         </div>
 
         <div class="wizard-step" data-step="2">
@@ -239,7 +241,7 @@ body.nav-open{overflow:hidden;}
             <h3 id="techResultTitle"></h3>
             <p id="techResultText"></p>
             <div class="result-actions">
-              <a href="/kontakty/" class="btn btn-primary" id="techResultCta">Обсудить с проектным менеджером</a>
+              <a href="/kontakty/?service=selection#final-cta" class="btn btn-primary" id="techResultCta">Обсудить с проектным менеджером</a>
               <button class="btn btn-outline" onclick="techRestart()">Пройти заново</button>
             </div>
           </div>
@@ -251,13 +253,14 @@ body.nav-open{overflow:hidden;}
         <div class="wizard-progress"><span id="toxPg1" class="done"></span><span id="toxPg2"></span></div>
 
         <div class="wizard-step active" data-step="1">
-          <h3>1. Изделие контактирует с телом человека (кожа, слизистые, кровь, ткани)?</h3>
-          <button class="option-btn" onclick="toxAnswer('contact','no')">Нет, контакта с телом нет</button>
-          <button class="option-btn" onclick="toxAnswer('contact','yes')">Да, есть контакт с телом</button>
+          <h3>1. Предполагается прямой или опосредованный контакт изделия с телом человека?</h3>
+          <button class="option-btn" onclick="toxAnswer('contact','no')">Нет прямого и опосредованного контакта</button>
+          <button class="option-btn" onclick="toxAnswer('contact','yes')">Да, контакт есть или возможен</button>
+          <button class="option-btn" onclick="toxAnswer('contact','unknown')">Тип контакта пока не определён</button>
         </div>
 
         <div class="wizard-step" data-step="2">
-          <h3>2. Какой тип и длительность контакта?</h3>
+          <h3>2. Какого типа контакт? Длительность контакта уточняется отдельно.</h3>
           <button class="option-btn" onclick="toxAnswer('material','surface')">Поверхностный контакт (кожа, слизистые)</button>
           <button class="option-btn" onclick="toxAnswer('material','internal')">Контакт с внутренней средой организма (кровь, ткани), не имплантируемое</button>
           <button class="option-btn" onclick="toxAnswer('material','implant')">Имплантируемое изделие</button>
@@ -269,7 +272,7 @@ body.nav-open{overflow:hidden;}
             <h3 id="toxResultTitle"></h3>
             <p id="toxResultText"></p>
             <div class="result-actions">
-              <a href="/kontakty/" class="btn btn-primary" id="toxResultCta">Обсудить с проектным менеджером</a>
+              <a href="/kontakty/?service=toxicology#final-cta" class="btn btn-primary" id="toxResultCta">Обсудить с проектным менеджером</a>
               <button class="btn btn-outline" onclick="toxRestart()">Пройти заново</button>
             </div>
           </div>
@@ -283,23 +286,25 @@ body.nav-open{overflow:hidden;}
     <div class="container">
       <div class="section-head">
         <h2 id="fallback-h2">Логика определителя (текстовая версия)</h2>
-        <p>Если интерактивный инструмент недоступен, ниже — та же логика в табличном виде.</p>
+        <p>Если интерактивный инструмент недоступен, ниже — ориентиры в табличном виде. Для биологической безопасности перечень показателей определяют по оценке рисков и применимым стандартам; см. <a href="https://www.iso.org/standard/10993-1">принципы ISO 10993-1</a>.</p>
       </div>
-      <table class="fallback-table" style="margin-bottom:24px;">
-        <thead><tr><th>Активное</th><th>Есть ПО</th><th>Комплект технических испытаний</th></tr></thead>
-        <tbody>
-          <tr><td>Нет</td><td>—</td><td>Технические испытания (базовые характеристики)</td></tr>
-          <tr><td>Да</td><td>Нет</td><td>Технические испытания + ЭМС (электромагнитная совместимость)</td></tr>
-          <tr><td>Да</td><td>Да</td><td>Технические испытания + ЭМС + валидация ПО (программное обеспечение)</td></tr>
-        </tbody>
-      </table>
       <div class="table-wrap"><table class="fallback-table">
-        <thead><tr><th>Контакт с телом</th><th>Тип контакта</th><th>Комплект токсикологических испытаний</th></tr></thead>
+        <thead><tr><th scope="col">Тип изделия</th><th scope="col">Есть ПО</th><th scope="col">Ориентир по техническим испытаниям</th></tr></thead>
         <tbody>
-          <tr><td>Нет</td><td>—</td><td>Токсикологические испытания, скорее всего, не требуются</td></tr>
-          <tr><td>Да</td><td>Поверхностный</td><td>Базовый набор биосовместимости (цитотоксичность, сенсибилизация, раздражение)</td></tr>
-          <tr><td>Да</td><td>Внутренняя среда организма</td><td>Расширенный набор с оценкой системной токсичности</td></tr>
-          <tr><td>Да</td><td>Имплантация</td><td>Полный набор биосовместимости, включая местную реакцию после имплантации</td></tr>
+          <tr><td>Пассивное</td><td>—</td><td>Базовые характеристики: уточнить комплект по назначению</td></tr>
+          <tr><td>Активное</td><td>Нет</td><td>Базовые характеристики и применимость ЭМС</td></tr>
+          <tr><td>Активное</td><td>Да</td><td>Базовые характеристики, ЭМС и ПО: проверить применимость</td></tr>
+          <tr><td>ИВД, самостоятельное ПО или не определено</td><td>—</td><td>Индивидуальная проверка применимости</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table class="fallback-table">
+        <thead><tr><th scope="col">Контакт с телом</th><th scope="col">Тип контакта</th><th scope="col">Ориентир по оценке биобезопасности</th></tr></thead>
+        <tbody>
+          <tr><td>Нет прямого и опосредованного контакта</td><td>—</td><td>Уточнить необходимость оценки биосовместимости</td></tr>
+          <tr><td>Да</td><td>Поверхностный</td><td>Определить применимые показатели с учётом материалов и длительности</td></tr>
+          <tr><td>Да</td><td>Внутренняя среда организма</td><td>Оценить системные и другие эффекты по применимости</td></tr>
+          <tr><td>Да</td><td>Имплантация</td><td>Оценить местную реакцию и другие показатели по применимости</td></tr>
+          <tr><td>Не определено</td><td>—</td><td>Уточнить тип и длительность контакта</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -310,7 +315,7 @@ body.nav-open{overflow:hidden;}
       <div class="section-head"><h2 id="faq-h2">Частые вопросы</h2></div>
       <div style="max-width:720px;">
         <details class="faq-item"><summary>Результат определителя окончательный?</summary><p>Нет, это предварительная оценка. Точный комплект испытаний подтверждает проектный менеджер после изучения технической документации на изделие.</p></details>
-        <details class="faq-item"><summary>Нужно ли проходить оба определителя, если изделие активное и контактирует с телом?</summary><p>Да — направления независимы: технический определитель покажет комплект по ЭМС/ПО, токсикологический — по биосовместимости материалов.</p></details>
+        <details class="faq-item"><summary>Нужно ли проходить оба определителя, если изделие активное и контактирует с телом?</summary><p>Можно пройти оба определителя для предварительного обсуждения. Применимость решений по ЭМС, ПО и биосовместимости уточняется отдельно по назначению, конструкции, контакту и документации.</p></details>
       </div>
     </div>
   </section>
@@ -379,7 +384,7 @@ body.nav-open{overflow:hidden;}
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Результат определителя окончательный?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, это предварительная оценка. Точный комплект испытаний подтверждает проектный менеджер после изучения технической документации на изделие."}},
-    {"@type": "Question", "name": "Нужно ли проходить оба определителя, если изделие активное и контактирует с телом?", "acceptedAnswer": {"@type": "Answer", "text": "Да — направления независимы: технический определитель покажет комплект по ЭМС/ПО, токсикологический — по биосовместимости материалов."}}
+    {"@type": "Question", "name": "Нужно ли проходить оба определителя, если изделие активное и контактирует с телом?", "acceptedAnswer": {"@type": "Answer", "text": "Можно пройти оба определителя для предварительного обсуждения. Применимость решений по ЭМС, ПО и биосовместимости уточняется отдельно по назначению, конструкции, контакту и документации."}}
   ]
 }
 </script>
@@ -398,6 +403,8 @@ body.nav-open{overflow:hidden;}
 function selectType(type){
   document.getElementById('typeTechBtn').classList.toggle('active', type==='tech');
   document.getElementById('typeToxBtn').classList.toggle('active', type==='tox');
+  document.getElementById('typeTechBtn').setAttribute('aria-pressed', String(type==='tech'));
+  document.getElementById('typeToxBtn').setAttribute('aria-pressed', String(type==='tox'));
   document.getElementById('wizardTech').classList.toggle('active', type==='tech');
   document.getElementById('wizardTox').classList.toggle('active', type==='tox');
 }
@@ -413,7 +420,8 @@ function techShowStep(n){
 function techAnswer(key, value){
   techState[key] = value;
   if(key === 'active'){
-    if(value === 'no'){ techShowResult(); return; }
+    techState = {active:value};
+    if(value === 'no' || value === 'special'){ techShowResult(); return; }
     techShowStep(2);
     return;
   }
@@ -423,15 +431,18 @@ function techBack(){ techShowStep(1); }
 function techRestart(){ techState = {}; techShowStep(1); }
 function techShowResult(){
   var title, text;
-  if(techState.active === 'no'){
-    title = 'Технические испытания (базовые характеристики)';
-    text = 'Пассивному изделию без источника питания и без встроенного ПО, как правило, достаточно испытаний на подтверждение заявленных технических характеристик.';
+  if(techState.active === 'special'){
+    title = 'Нужна индивидуальная проверка применимости';
+    text = 'Для отдельных реагентов и материалов ИВД действуют исключения по п. 4 Порядка № 421н для национальной регистрации. Для самостоятельного ПО и других особых случаев уточним назначение, документацию и применимую процедуру. Общая схема активных и пассивных изделий здесь недостаточна.';
+  } else if(techState.active === 'no'){
+    title = 'Базовые характеристики: уточнить комплект';
+    text = 'Для пассивного изделия сначала оценивают применимость испытаний заявленных технических характеристик. Другие проверки могут быть необходимы с учётом назначения, материалов и применимых требований.';
   } else if(techState.software === 'no'){
-    title = 'Технические испытания + ЭМС';
-    text = 'Активному изделию без встроенного ПО дополнительно нужны испытания электромагнитной совместимости по ГОСТ Р МЭК 60601-1-2.';
+    title = 'Базовые характеристики и применимость ЭМС';
+    text = 'Для активного изделия проверяют, какие требования к характеристикам и электромагнитной совместимости применимы. Серия МЭК 60601 относится к медицинскому электрическому оборудованию; точный набор зависит от вида изделия.';
   } else {
-    title = 'Технические испытания + ЭМС + валидация ПО';
-    text = 'Активному изделию с программным обеспечением нужны технические испытания, ЭМС и верификация/валидация ПО по ГОСТ IEC 62304.';
+    title = 'Базовые характеристики, ЭМС и ПО: проверить применимость';
+    text = 'Для активного изделия с ПО следует уточнить технические характеристики, применимость требований ЭМС и объём проверки программного обеспечения. Точный комплект определяют по назначению и документации.';
   }
   document.getElementById('techResultTitle').textContent = title;
   document.getElementById('techResultText').textContent = text;
@@ -449,7 +460,8 @@ function toxShowStep(n){
 function toxAnswer(key, value){
   toxState[key] = value;
   if(key === 'contact'){
-    if(value === 'no'){ toxShowResult(); return; }
+    toxState = {contact:value};
+    if(value === 'no' || value === 'unknown'){ toxShowResult(); return; }
     toxShowStep(2);
     return;
   }
@@ -459,18 +471,21 @@ function toxBack(){ toxShowStep(1); }
 function toxRestart(){ toxState = {}; toxShowStep(1); }
 function toxShowResult(){
   var title, text;
-  if(toxState.contact === 'no'){
-    title = 'Токсикологические испытания, скорее всего, не требуются';
-    text = 'Изделие не контактирует с телом человека — оценка биосовместимости по серии ГОСТ ISO 10993 обычно не нужна. Точное решение стоит подтвердить на консультации.';
+  if(toxState.contact === 'unknown'){
+    title = 'Нужно уточнить тип и длительность контакта';
+    text = 'Начните с назначения изделия, контактирующих материалов и сведений о прямом или опосредованном контакте. На консультации определим, какие данные необходимы для оценки биологической безопасности.';
+  } else if(toxState.contact === 'no'){
+    title = 'Уточнить необходимость оценки биосовместимости';
+    text = 'При отсутствии прямого и опосредованного контакта проверяют, нужна ли оценка биологической безопасности для конкретного назначения изделия. Результат определителя не является автоматическим освобождением от исследований.';
   } else if(toxState.material === 'surface'){
-    title = 'Базовый набор биосовместимости';
-    text = 'Для поверхностного контакта, как правило, достаточно оценки цитотоксичности, сенсибилизации и раздражения.';
+    title = 'Оценка биосовместимости при поверхностном контакте';
+    text = 'Могут рассматриваться цитотоксичность, сенсибилизация и раздражение. Нужные показатели и методы определяют по характеру и длительности контакта, материалам, имеющимся данным и оценке рисков.';
   } else if(toxState.material === 'internal'){
-    title = 'Расширенный набор биосовместимости';
-    text = 'Контакт с внутренней средой организма обычно требует дополнительно оценки системной токсичности.';
+    title = 'Оценка контакта с внутренней средой организма';
+    text = 'Показатели подбирают с учётом типа и продолжительности контакта, материалов и рисков. По применимости оценивают системные эффекты и другие необходимые показатели.';
   } else {
-    title = 'Полный набор биосовместимости';
-    text = 'Для имплантируемых изделий, как правило, нужен полный набор показателей, включая местную реакцию тканей после имплантации.';
+    title = 'Оценка биологической безопасности имплантируемого изделия';
+    text = 'По применимости рассматривают местную реакцию тканей и другие показатели. Объём оценки и исследований зависит от материалов, назначения, продолжительности контакта и имеющихся данных.';
   }
   document.getElementById('toxResultTitle').textContent = title;
   document.getElementById('toxResultText').textContent = text;
