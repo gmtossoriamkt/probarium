@@ -141,7 +141,7 @@ body.nav-open{overflow:hidden;}
       <a class="pb-hdr-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span class="pb-hdr-text">info@probarium.ru</span></a>
       <a class="pb-hdr-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX"></a>
     </div>
-    <a href="/kontakty/" class="btn btn-primary header-cta">Оставить заявку</a>
+    <a href="/kontakty/?service=selection#final-cta" class="btn btn-primary header-cta">Оставить заявку</a>
     <button type="button" class="pb-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pbMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -189,7 +189,7 @@ body.nav-open{overflow:hidden;}
         <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="pb-msg"><svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
         <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" class="pb-msg"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX" loading="lazy"></a>
       </div>
-      <a href="/kontakty/" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
+      <a href="/kontakty/?service=selection#final-cta" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
     </div>
   </div>
 </div>
@@ -222,6 +222,7 @@ body.nav-open{overflow:hidden;}
           <h3>1. Ваше изделие — диагностика in vitro (ИВД)?</h3>
           <button class="option-btn" onclick="answer('ivd','yes')">Да, это тест-система, набор реагентов или диагностический прибор in vitro</button>
           <button class="option-btn" onclick="answer('ivd','no')">Нет, это другое медицинское изделие</button>
+          <button class="option-btn" onclick="answer('ivd','unsure')">Не уверен(а), относится ли изделие к ИВД</button>
         </div>
 
         <div class="wizard-step" data-step="2">
@@ -238,6 +239,7 @@ body.nav-open{overflow:hidden;}
           <button class="option-btn" onclick="answer('risk','2a')">Класс 2а — средний риск</button>
           <button class="option-btn" onclick="answer('risk','2b')">Класс 2б — повышенный риск</button>
           <button class="option-btn" onclick="answer('risk','3')">Класс 3 — высокий риск</button>
+          <button class="option-btn" onclick="answer('risk','unsure')">Класс риска пока не определён</button>
           <button class="wizard-back" onclick="goBack()">← Назад</button>
         </div>
 
@@ -247,7 +249,7 @@ body.nav-open{overflow:hidden;}
             <p id="result-text"></p>
             <p id="result-note" style="font-size:13px;margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--white);border-radius:0 8px 8px 0;color:var(--graphite);">Итоговое решение зависит от назначения изделия, его технических и функциональных особенностей и принимается по результатам экспертизы; расчёт ориентировочный.</p>
             <div class="result-actions">
-              <a href="/kontakty/" class="btn btn-primary" id="result-cta">Обсудить с проектным менеджером</a>
+              <a href="/kontakty/?service=selection#final-cta" class="btn btn-primary" id="result-cta">Обсудить с проектным менеджером</a>
               <button class="btn btn-outline" onclick="restart()">Пройти заново</button>
             </div>
           </div>
@@ -267,11 +269,13 @@ body.nav-open{overflow:hidden;}
         <thead><tr><th>Тип изделия</th><th>Аналог с достаточными данными</th><th>Класс риска (дополнительный фактор)</th><th>Ориентир по форме</th></tr></thead>
         <tbody>
           <tr><td>ИВД (изделия для диагностики in vitro)</td><td>—</td><td>любой</td><td>Клинико-лабораторные испытания ИВД</td></tr>
+          <tr><td>Тип не определён</td><td>—</td><td>—</td><td>Уточнение типа изделия и маршрута</td></tr>
           <tr><td>Другое МИ</td><td>Есть</td><td>1 или 2а</td><td>Как правило, клиническая оценка по имеющимся данным (анализ клинических данных)</td></tr>
           <tr><td>Другое МИ</td><td>Есть</td><td>2б или 3</td><td>Анализ клинических данных возможен, но требования к данным строже; при недостаточности данных возможны испытания с участием человека</td></tr>
           <tr><td>Другое МИ</td><td>Нет или данных недостаточно</td><td>1 или 2а</td><td>Как правило, испытание с участием человека; объём обычно меньше</td></tr>
           <tr><td>Другое МИ</td><td>Нет или данных недостаточно</td><td>2б или 3</td><td>Как правило, испытание с участием человека; объём и строгость требований выше</td></tr>
           <tr><td>Другое МИ</td><td>Не уверен(а)</td><td>любой</td><td>Сначала подбор аналога и оценка достаточности клинических данных</td></tr>
+          <tr><td>Другое МИ</td><td>Есть / нет</td><td>Не определён</td><td>Уточнение класса риска перед подбором формы</td></tr>
         </tbody>
       </table></div>
       <p style="font-size:13px;color:var(--gray-text);margin-top:14px;max-width:680px;">Таблица — упрощённый ориентир: форму прежде всего определяет наличие аналога с достаточными клиническими данными, а класс риска уточняет объём и строгость. <strong>Итоговое решение зависит от назначения изделия, его технических и функциональных особенностей и принимается по результатам экспертизы; расчёт ориентировочный.</strong> Большое значение имеют назначение изделия, его технические и функциональные особенности: сложное изделие 1 класса с новым материалом может потребовать испытаний с участием человека вероятнее, чем типовое изделие 3 класса с давно устоявшейся конструкцией.</p>
@@ -303,6 +307,7 @@ body.nav-open{overflow:hidden;}
         <a class="related-card" href="/klinicheskie-ispytaniya-medizdeliy/in-vitro/">Клинико-лабораторные испытания ИВД</a>
         <a class="related-card" href="/kalkulyator/">Рассчитать стоимость</a>
         <a class="related-card" href="/faq/">Частые вопросы</a>
+        <a class="related-card" href="/klassifikator-mi/">Предварительно подобрать код вида МИ</a>
       </div>
     </div>
   </section>
@@ -412,7 +417,8 @@ function showStep(n){
 function answer(key, value){
   state[key] = value;
   if(key === 'ivd'){
-    if(value === 'yes'){ showResult(); return; }
+    state = {ivd:value};
+    if(value === 'yes' || value === 'unsure'){ showResult(); return; }
     showStep(2);
     return;
   }
@@ -436,27 +442,35 @@ function showResult(){
   if(state.ivd === 'yes'){
     title = 'Клинико-лабораторные испытания ИВД';
     text = 'Для диагностики in vitro подтверждают аналитическую и диагностическую чувствительность, специфичность и сходимость на выборке биоматериала.';
-    cta = '/klinicheskie-ispytaniya-medizdeliy/in-vitro';
+    cta = '/kontakty/?service=ivd#final-cta';
+  } else if(state.ivd === 'unsure'){
+    title = 'Сначала — уточнение типа медицинского изделия';
+    text = 'Опишите предполагаемое назначение и принцип работы. Не нужно выбирать ИВД или другой тип наугад: сначала уточним исходные сведения для определения маршрута клинической оценки.';
+    cta = '/kontakty/?service=selection#final-cta';
   } else if(state.analog === 'unsure'){
     title = 'Сначала — подбор аналога и оценка достаточности данных';
     text = 'Если вы не уверены, есть ли у изделия аналог, сначала подберём аналог и оценим достаточность клинических данных — это наша услуга. После этого станет понятна форма испытаний.';
-    cta = '/kontakty/';
+    cta = '/kontakty/?service=selection#final-cta';
+  } else if(state.risk === 'unsure'){
+    title = 'Сначала — уточнение класса риска';
+    text = 'Если класс риска пока не определён, не выбирайте его наугад. Сообщите назначение изделия, сведения об аналоге и имеющиеся клинические данные. Уточним исходные сведения и применимую процедуру перед подбором формы испытаний.';
+    cta = '/kontakty/?service=selection#final-cta';
   } else if(state.analog === 'yes' && (state.risk === '1' || state.risk === '2a')){
     title = 'Как правило — анализ клинических данных';
     text = 'При наличии аналога с достаточными клиническими данными, как правило, достаточно клинической оценки по имеющимся данным (анализ клинических данных). Класс риска влияет на объём и строгость требований к данным.';
-    cta = '/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh';
+    cta = '/kontakty/?service=clinical-data#final-cta';
   } else if(state.analog === 'yes'){
     title = 'Анализ клинических данных возможен — требования к данным строже';
     text = 'При наличии аналога с достаточными клиническими данными клиническая оценка по имеющимся данным, как правило, возможна, но для классов 2б и 3 требования к объёму и качеству данных строже; если данных недостаточно, возможны испытания с участием человека.';
-    cta = '/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh';
+    cta = '/kontakty/?service=clinical-data#final-cta';
   } else if(state.risk === '1' || state.risk === '2a'){
     title = 'Как правило — испытание с участием человека';
     text = 'Без аналога с достаточными клиническими данными, как правило, требуется клиническое испытание с участием человека. Для классов 1 и 2а объём испытания обычно меньше; точную форму определяет изучение изделия.';
-    cta = '/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka';
+    cta = '/kontakty/?service=human-studies#final-cta';
   } else {
     title = 'Как правило — испытание с участием человека';
     text = 'Без аналога с достаточными клиническими данными, как правило, требуется клиническое испытание с участием человека; для классов 2б и 3 объём и строгость требований, как правило, выше.';
-    cta = '/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka';
+    cta = '/kontakty/?service=human-studies#final-cta';
   }
   document.getElementById('result-title').textContent = title;
   document.getElementById('result-text').textContent = text;
