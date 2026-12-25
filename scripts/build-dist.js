@@ -52,6 +52,9 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copy(ROOT, '');
 
+// Keep the homepage in sync with the actual released blog cards.
+require('./sync-home-latest.js')(OUT);
+
 // Сброс кэша браузера для своих CSS/JS: у файлов /assets/ нет Cache-Control, браузер держит старые копии
 // днями (после смены шапки у посетителей оставался старый modern.css). В dist к ссылкам на /assets/*.css|js
 // в HTML дописывается ?v=<8 символов md5 содержимого>; адрес меняется, только когда меняется файл.
