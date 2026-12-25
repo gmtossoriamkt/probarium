@@ -7,6 +7,8 @@ const site = 'https://probarium.ru'
 const sample = 'kontrol-raboty-cro-ki-medizdeliya'
 const template = read('blog/'+sample+'/index.html')
 const ref = {
+ A:['Росздравнадзор: требования к медицинским организациям, проводящим КИ медицинских изделий','https://roszdravnadzor.gov.ru/medproducts/clinical/requirements'],
+ V:['Росздравнадзор: передача результатов клинических испытаний в АИС','https://roszdravnadzor.gov.ru/spec/news/44716'],
  L:['Новый публичный сервис ЕЛК: разрешения по заявлениям после 01.03.2025','https://elk.roszdravnadzor.gov.ru/widget/solutions-registry'],
  E:['Росздравнадзор: реестр разрешений и уведомлений по ЕАЭС','https://roszdravnadzor.gov.ru/services/mi_eek'],
  Y:['Росздравнадзор: порядок клинических и клинико-лабораторных исследований по ЕАЭС','https://roszdravnadzor.gov.ru/medproducts/registrationEAEU/clinical'],
@@ -128,7 +130,7 @@ let fresh=false
 const next=list[released.length]
 const occupied=read('blog/index.html').includes('datetime="'+today+'"') || released.some(([,d])=>d===today)
 // Разовые выпуски по поручению редакции; остальные публикации остаются по расписанию.
-const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy') || (today==='2026-12-24' && next?.slug==='reestr-razresheniy-ki-medizdeliy'))
+const editorialRelease=process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy') || (today==='2026-12-24' && next?.slug==='reestr-razresheniy-ki-medizdeliy') || (today==='2026-12-25' && next?.slug==='sop-kliniki-dlya-ki'))
 if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && now.slice(11,16)>='09:00' && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
  released.push([next,today]);fresh=true
 }
