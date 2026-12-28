@@ -128,6 +128,37 @@ const server=http.createServer((req,res)=>{
     await page.setViewportSize({width,height:850});
     for(const endpoint of projectRoutes){
       assert.equal((await page.goto(origin+endpoint,{waitUntil:'load'})).status(),200);
+      if(endpoint==='/klinicheskie-bazy/'||endpoint==='/eticheskiy-komitet/'){
+        const isBasis=endpoint==='/klinicheskie-bazy/';
+        const faq=page.locator('main .faq-item');
+        assert.equal(await faq.count(),4);
+        const visible=await faq.evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+        const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+        assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),visible);
+        await faq.last().locator('summary').click();
+        assert(await faq.last().locator('p').isVisible());
+        assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2245/"]').count(),1);
+        assert.equal(await page.locator('main a[href="https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431"]').count(),isBasis?1:2);
+        if(isBasis){
+          assert.equal(await page.locator('main #eligibility-h2').count(),1);
+          assert.equal(await page.locator('main a[href="https://www.roszdravnadzor.gov.ru/opendata/7710537160-organizations"]').count(),1);
+          assert.equal(await page.locator('main a[href="https://roszdravnadzor.gov.ru/services/test_clinical"]').count(),1);
+          assert(!(await page.locator('main').textContent()).includes('фазы КИ ЛС'));
+          await page.locator('main .intro-actions a[href="#prepare-h2"]').click();
+          assert.equal(new URL(page.url()).hash,'#prepare-h2');
+          await page.locator('section[aria-labelledby="prepare-h2"] a[href="#final-cta"]').click();
+          assert.equal(new URL(page.url()).hash,'#final-cta');
+        }else{
+          assert((await page.locator('section[aria-labelledby="role-h2"]').textContent()).includes('Совет по этике Минздрава'));
+          assert((await page.locator('section[aria-labelledby="timing-h2"]').textContent()).includes('30 рабочих дней'));
+          await page.locator('main .intro-actions a[href="#role-h2"]').click();
+          assert.equal(new URL(page.url()).hash,'#role-h2');
+        }
+        await page.locator('main .intro-actions a[href="#final-cta"]').click();
+        assert.equal(new URL(page.url()).hash,'#final-cta');
+        assert(await page.locator('main #final-cta form').isVisible());
+        console.log('Clinical route and FAQ verified',width,endpoint);
+      }
       const link=page.locator('main .lk-band a');
       assert.equal(await link.getAttribute('href'),'#final-cta');
       assert(!((await page.locator('#lk-h2').textContent()).includes('личном кабинете')));
