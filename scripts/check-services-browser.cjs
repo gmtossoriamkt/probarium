@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
   const ems=tech+'ems/';
   const software=tech+'validaciya-po/';
   const calc='/kalkulyator/';
-  const pages=[hub,tox,'/npa/',tech,ems,software,calc,'/reestry/'];
+  const pages=[hub,tox,'/npa/',tech,ems,software,calc,'/reestry/','/faq/'];
   for(const width of [320,375,1440]){
    await page.setViewportSize({width,height:850});
    for(const endpoint of pages){
@@ -96,9 +96,41 @@ const server=http.createServer((req,res)=>{
       assert.equal(new URL(page.url()).hash,'#final-cta');
       assert(await page.locator('#final-cta form').isVisible());
     }
+    if(endpoint==='/faq/'){
+      const faq=page.locator('main .faq-item');
+      assert.equal(await faq.count(),12);
+      const visible=await faq.evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+      const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+      assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),visible);
+      assert.equal(await page.locator('main .faq-topics a').count(),5);
+      assert.equal(await page.locator('main .faq-item p a').count(),12);
+      await page.locator('main .faq-topics a[href="#faqgroup4-h2"]').click();
+      assert.equal(new URL(page.url()).hash,'#faqgroup4-h2');
+      for(const href of [calc,hub+'toksikologiya-medizdeliy/','/podbor-ispytaniy/','/podbor-tehispytaniy/','/klinicheskie-bazy/#eligibility-h2','/eticheskiy-komitet/#role-h2']){
+        await page.goto(origin+'/faq/',{waitUntil:'load'});
+        const details=page.locator('details.faq-item').filter({has:page.locator('a[href="'+href+'"]')});
+        await details.locator('summary').click();
+        await details.locator('p a[href="'+href+'"]').click();
+        await page.waitForLoadState('load');
+        assert.equal(page.url(),new URL(href,origin).href);
+        assert(await page.locator('main h1').isVisible());
+        console.log('FAQ next step reachable',width,href);
+      }
+      await page.goto(origin+'/faq/',{waitUntil:'load'});
+      await page.locator('main .intro-actions a[href="#final-cta"]').click();
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('main #final-cta form').isVisible());
+    }
     if(endpoint==='/npa/'){
       assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2287/"]').count(),1);
       assert((await page.locator('main a[href*="n-28-ob-utverzhdenii-pravil-provedeniya-tehnicheskih"]').locator('..').textContent()).includes('технических испытаний'));
+      const archive=page.locator('main a[href*="n-29-o-pravilah-provedeniya-klinicheskih"]');
+      assert((await archive.textContent()).includes('архивная редакция 24.12.2021'));
+      const current=archive.locator('..').locator('a[href="https://docs.eaeunion.org/documents/435/8137/"]');
+      assert.equal(await current.count(),1);
+      assert.equal(await current.getAttribute('rel'),'noopener');
+      console.log('NPA archived/current edition clearly distinguished',width);
+
     }
     console.log('Service UX OK',width,endpoint);
    }
