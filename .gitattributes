@@ -1,2 +1,7 @@
 *.sh text eol=lf
 .githooks/* text eol=lf
+
+# Preserve the exact licensed font bytes and manifest across checkouts.
+assets/fonts/**/*.woff2 binary
+assets/fonts/**/OFL.txt -text
+assets/fonts/SHA256SUMS.txt text eol=lf
