@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Полезные реестры: Росздравнадзор, ЕАЭС, Минздрав | Probarium</title>
-<meta name="description" content="Каталог государственных и международных реестров МИ, ЛС, клинических баз, лабораторий и разрешений с прямыми ссылками и пояснениями, зачем каждый нужен.">
+<title>Реестры медицинских изделий, клинических баз и лабораторий | Probarium</title>
+<meta name="description" content="Официальные реестры Росздравнадзора, ЕАЭС и Росаккредитации: проверка регистрации медицинского изделия, разрешений на КИ, клиник и испытательных лабораторий.">
 <link rel="canonical" href="https://probarium.ru/reestry/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Полезные реестры: Росздравнадзор, ЕАЭС, Минздрав | Probarium">
-<meta property="og:description" content="Каталог государственных и международных реестров МИ, ЛС, клинических баз, лабораторий и разрешений с прямыми ссылками и пояснениями, зачем каждый нужен.">
+<meta property="og:title" content="Реестры медицинских изделий, клинических баз и лабораторий | Probarium">
+<meta property="og:description" content="Официальные реестры Росздравнадзора, ЕАЭС и Росаккредитации: проверка регистрации медицинского изделия, разрешений на КИ, клиник и испытательных лабораторий.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://probarium.ru/reestry/">
 <meta property="og:image" content="https://probarium.ru/assets/og/probarium-og-1200x630.jpg">
@@ -114,6 +114,10 @@ section{padding:48px 0;}
   border-bottom:1px solid var(--border);font-size:14px;flex-wrap:wrap;}
 .npa-list li:last-child{border-bottom:none;}
 .npa-list .npa-note{color:var(--gray-text);font-size:13px;}
+.registry-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;}
+.registry-list .npa-name{color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere;}
+.registry-list .npa-name:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
+@media(max-width:640px){.registry-list li{grid-template-columns:minmax(0,1fr);gap:7px;padding:16px;}}
 .npa-star{color:var(--gold);font-weight:700;}
 
 .triggers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
@@ -289,8 +293,8 @@ body.nav-open{overflow:hidden;}
   </nav>
 
   <div class="container page-intro">
-    <h1>Полезные реестры для производителей и заявителей</h1>
-    <p class="lead">Каталог государственных и международных реестров медицинских изделий, клинических баз, лабораторий и разрешений — с пояснением, зачем нужен каждый реестр.</p>
+    <h1>Реестры медицинских изделий, клинических баз и лабораторий</h1>
+    <p class="lead">Подборка официальных ресурсов для заявителей и производителей: где проверить регистрационную запись, разрешение на клинические испытания, медицинскую организацию или лабораторию. Ссылки ведут на сайты ведомств, а не на копии реестров Probarium.</p>
     <div class="intro-actions">
       <a href="#final-cta" class="btn btn-primary">Запросить коммерческое предложение</a>
       
@@ -300,10 +304,34 @@ body.nav-open{overflow:hidden;}
   <section aria-labelledby="registries-h2">
     <div class="container">
       <div class="section-head">
-        <h2 id="registries-h2">Реестры МИ, ЛС, баз и разрешений</h2>
-        <p>Прямые ссылки на первоисточники добавляются по мере верификации.</p>
+        <h2 id="registries-h2">Реестры Росздравнадзора, ЕАЭС и лабораторий</h2>
+        <p>Ссылки сверены с официальными страницами 28 декабря 2026 года. Данные и доступность сервисов могут меняться; проверяйте сведения непосредственно перед подачей документов или заключением договора.</p>
       </div>
-      <ul class="npa-list"><li><span class="npa-name">Госреестр медизделий Росздравнадзора</span><span class="npa-note">Проверка регистрации МИ и производителя</span></li><li><span class="npa-name">Единый реестр медизделий ЕАЭС</span><span class="npa-note">Регистрации МИ по праву Союза</span></li><li><span class="npa-name">Перечень медорганизаций для КИ медизделий</span><span class="npa-note">Аккредитованные базы для испытаний МИ</span></li><li><span class="npa-name">Единый реестр уполномоченных организаций и лабораторий ЕАЭС</span><span class="npa-note">Испытательные лаборатории ЕАЭС</span></li><li><span class="npa-name">Нацреестр аккредитованных лабораторий Росаккредитации</span><span class="npa-note">Аккредитованные испытательные лаборатории</span></li><li><span class="npa-name">Реестр исследователей и клинических центров ЕАЭС</span><span class="npa-note">Исследователи и центры</span></li><li><span class="npa-name">Единый реестр заключений комитетов по этике ЕАЭС</span><span class="npa-note">Этические заключения</span></li><li><span class="npa-name">База отозванных/приостановленных РУ на МИ</span><span class="npa-note">Контроль статуса регистраций</span></li><li><span class="npa-name">Реестр неблагоприятных событий МИ Росздравнадзора</span><span class="npa-note">Побочные действия и инциденты</span></li><li><span class="npa-name">Международный реестр КИ ВОЗ ICTRP</span><span class="npa-note">Международные исследования</span></li><li><span class="npa-name">Единый реестр лицензий на производство медтехники</span><span class="npa-note">Лицензии производителей</span></li></ul>
+      <ul class="npa-list registry-list">
+        <li><a class="npa-name" href="https://www.roszdravnadzor.gov.ru/reestr_medizdeliy" target="_blank" rel="noopener">Государственный реестр медицинских изделий РФ <span aria-hidden="true">↗</span></a><span class="npa-note">Регистрационная запись, изготовитель, модель и статус. На странице Росздравнадзора есть переход в официальный поисковый сервис.</span></li>
+        <li><a class="npa-name" href="https://www.roszdravnadzor.gov.ru/services/eecmiru" target="_blank" rel="noopener">Регистрация медизделий по правилам ЕАЭС <span aria-hidden="true">↗</span></a><span class="npa-note">Страница Росздравнадзора с российской частью сведений и ссылкой на единый реестр Союза. Проверяйте страны, на которые распространяется регистрация.</span></li>
+        <li><a class="npa-name" href="https://elk.roszdravnadzor.gov.ru/widget/solutions-registry" target="_blank" rel="noopener">Разрешения на клинические испытания в РФ — новый сервис <span aria-hidden="true">↗</span></a><span class="npa-note">По информации РЗН здесь следует искать сведения о разрешениях по заявкам, поданным после 1 марта 2025 года.</span></li>
+        <li><a class="npa-name" href="https://roszdravnadzor.gov.ru/services/clinic/" target="_blank" rel="noopener">Разрешения на клинические испытания в РФ — прежний реестр <span aria-hidden="true">↗</span></a><span class="npa-note">Для более ранних заявок и официального разъяснения о переходе между сервисами.</span></li>
+        <li><a class="npa-name" href="https://roszdravnadzor.gov.ru/services/mi_eek" target="_blank" rel="noopener">Разрешения и уведомления о клинических испытаниях по правилам ЕАЭС <span aria-hidden="true">↗</span></a><span class="npa-note">Ресурс РЗН для проверки разрешений и уведомлений по процедуре Союза; не заменяет регистрационную запись изделия.</span></li>
+        <li><a class="npa-name" href="https://www.roszdravnadzor.gov.ru/opendata/7710537160-organizations" target="_blank" rel="noopener">Медорганизации для клинических испытаний в РФ <span aria-hidden="true">↗</span></a><span class="npa-note">Официальный перечень организаций, имеющих право проводить клинические испытания медизделий, в формате открытых данных.</span></li>
+        <li><a class="npa-name" href="https://roszdravnadzor.gov.ru/services/test_clinical" target="_blank" rel="noopener">Российские клинические базы для регистрации в ЕАЭС <span aria-hidden="true">↗</span></a><span class="npa-note">На странице РЗН — российские организации и переход к общему перечню уполномоченных учреждений Союза.</span></li>
+        <li><a class="npa-name" href="https://pub.fsa.gov.ru/ral" target="_blank" rel="noopener">Реестр аккредитованных лиц Росаккредитации <span aria-hidden="true">↗</span></a><span class="npa-note">Сверяйте организацию, статус записи, область аккредитации и место проведения работ по нужным методам.</span></li>
+        <li><a class="npa-name" href="https://roszdravnadzor.gov.ru/services/test_tech" target="_blank" rel="noopener">Технические испытания медизделий в ЕАЭС <span aria-hidden="true">↗</span></a><span class="npa-note">РЗН публикует сведения о российских лабораториях и ссылку на полный союзный перечень.</span></li>
+        <li><a class="npa-name" href="https://roszdravnadzor.gov.ru/services/test_bio" target="_blank" rel="noopener">Испытания биологического действия медизделий в ЕАЭС <span aria-hidden="true">↗</span></a><span class="npa-note">Официальная страница для поиска компетентных российских лабораторий и перехода к реестру Союза.</span></li>
+        <li><a class="npa-name" href="https://www.who.int/tools/clinical-trials-registry-platform/" target="_blank" rel="noopener">Международная платформа WHO ICTRP <span aria-hidden="true">↗</span></a><span class="npa-note">Поиск зарегистрированных клинических исследований через международные реестры; см. пояснение ниже.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="registry-check-h2">
+    <div class="container">
+      <div class="section-head"><h2 id="registry-check-h2">Что проверить перед договором или подачей досье</h2><p>Сохраните дату проверки и сведения, которые можно сопоставить с документами проекта.</p></div>
+      <div class="forms-grid">
+        <div class="form-card"><h3>Регистрация изделия</h3><p>Сопоставьте номер записи, модель, исполнение, изготовителя и текущий статус с документацией. Уточните, подходит ли регистрация выбранному маршруту.</p><a class="more" href="/registraciya-medizdeliy/#audit-result-h2">Проверка регистрационного досье →</a></div>
+        <div class="form-card"><h3>Клинические испытания</h3><p>Проверьте право организации проводить нужный вид исследования. Сверьте название, адрес и профиль базы, а для конкретного исследования — реквизиты разрешения или уведомления, если они требуются.</p><a class="more" href="/klinicheskie-bazy/">Подбор клинических баз →</a></div>
+        <div class="form-card"><h3>Лабораторные испытания</h3><p>Аккредитация сама по себе не подтверждает компетентность по каждому методу. Сверьте область, адрес и статус лаборатории, а для регистрации в ЕАЭС — применимые требования уполномочивания.</p><a class="more" href="/tehnicheskie-ispytaniya-medizdeliy/#protocol-h2">Подготовка и проверка протоколов →</a></div>
+      </div>
+      <p style="font-size:14px;color:var(--gray-text);margin-top:18px;">Если запись не найдена, сначала уточните вариант наименования, реквизиты, выбор российского или союзного реестра и актуальность данных у ведомства. Результат поиска сам по себе не гарантирует принятие документов экспертизой.</p>
     </div>
   </section>
 
@@ -313,7 +341,7 @@ body.nav-open{overflow:hidden;}
         <h2 id="intl-h2">Международные реестры</h2>
         
       </div>
-      <p style="font-size:14px;color:var(--gray-text);max-width:680px;">Международный реестр клинических исследований ВОЗ (ICTRP) объединяет данные национальных реестров исследований по всему миру и полезен при поиске референсных исследований и оценке конкурентной среды.</p>
+      <p style="font-size:14px;color:var(--gray-text);max-width:680px;">Поисковая платформа ВОЗ ICTRP помогает находить записи о клинических исследованиях из разных реестров. Запись об исследовании не равнозначна разрешению регулятора или регистрации медицинского изделия. <a href="https://trialsearch.who.int/" target="_blank" rel="noopener" style="color:var(--blue-deep);text-decoration:underline;">Открыть поиск ICTRP ↗</a>.</p>
     </div>
   </section>
 
@@ -478,57 +506,68 @@ body.nav-open{overflow:hidden;}
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Госреестр медизделий Росздравнадзора"
+      "name": "Государственный реестр медицинских изделий РФ",
+      "url": "https://www.roszdravnadzor.gov.ru/reestr_medizdeliy"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Единый реестр медизделий ЕАЭС"
+      "name": "Регистрация медизделий по правилам ЕАЭС",
+      "url": "https://www.roszdravnadzor.gov.ru/services/eecmiru"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Перечень медорганизаций для КИ медизделий"
+      "name": "Разрешения на клинические испытания в РФ — новый сервис",
+      "url": "https://elk.roszdravnadzor.gov.ru/widget/solutions-registry"
     },
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "Единый реестр уполномоченных организаций и лабораторий ЕАЭС"
+      "name": "Разрешения на клинические испытания в РФ — прежний реестр",
+      "url": "https://roszdravnadzor.gov.ru/services/clinic/"
     },
     {
       "@type": "ListItem",
       "position": 5,
-      "name": "Нацреестр аккредитованных лабораторий Росаккредитации"
+      "name": "Разрешения и уведомления о клинических испытаниях по правилам ЕАЭС",
+      "url": "https://roszdravnadzor.gov.ru/services/mi_eek"
     },
     {
       "@type": "ListItem",
       "position": 6,
-      "name": "Реестр исследователей и клинических центров ЕАЭС"
+      "name": "Медорганизации для клинических испытаний в РФ",
+      "url": "https://www.roszdravnadzor.gov.ru/opendata/7710537160-organizations"
     },
     {
       "@type": "ListItem",
       "position": 7,
-      "name": "Единый реестр заключений комитетов по этике ЕАЭС"
+      "name": "Российские клинические базы для регистрации в ЕАЭС",
+      "url": "https://roszdravnadzor.gov.ru/services/test_clinical"
     },
     {
       "@type": "ListItem",
       "position": 8,
-      "name": "База отозванных/приостановленных РУ на МИ"
+      "name": "Реестр аккредитованных лиц Росаккредитации",
+      "url": "https://pub.fsa.gov.ru/ral"
     },
     {
       "@type": "ListItem",
       "position": 9,
-      "name": "Реестр неблагоприятных событий МИ Росздравнадзора"
+      "name": "Технические испытания медизделий в ЕАЭС",
+      "url": "https://roszdravnadzor.gov.ru/services/test_tech"
     },
     {
       "@type": "ListItem",
       "position": 10,
-      "name": "Международный реестр КИ ВОЗ ICTRP"
+      "name": "Испытания биологического действия медизделий в ЕАЭС",
+      "url": "https://roszdravnadzor.gov.ru/services/test_bio"
     },
     {
       "@type": "ListItem",
       "position": 11,
-      "name": "Единый реестр лицензий на производство медтехники и ЛС"
+      "name": "Международная платформа WHO ICTRP",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/"
     }
   ]
 }
