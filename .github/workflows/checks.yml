@@ -35,3 +35,6 @@ jobs:
 
       - name: Проверка коммерческих страниц и переходов к заявке
         run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-services-browser.cjs
+
+      - name: Проверка поиска по блогу
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-blog-search-browser.cjs
