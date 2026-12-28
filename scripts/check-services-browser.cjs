@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
   const ems=tech+'ems/';
   const software=tech+'validaciya-po/';
   const calc='/kalkulyator/';
-  const pages=[hub,tox,'/npa/',tech,ems,software,calc];
+  const pages=[hub,tox,'/npa/',tech,ems,software,calc,'/reestry/'];
   for(const width of [320,375,1440]){
    await page.setViewportSize({width,height:850});
    for(const endpoint of pages){
@@ -83,6 +83,18 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('#direction').inputValue(),'analiz');
       assert.notEqual(await page.locator('#price-out').textContent(),previous);
       console.log('Calculator direction editable',width,dir);
+    }
+    if(endpoint==='/reestry/'){
+      const entries=await page.locator('.registry-list li a').evaluateAll(links=>links.map(a=>({name:a.textContent.replace('↗','').trim(),url:a.href,target:a.target,rel:a.rel})));
+      assert.equal(entries.length,11);
+      assert(entries.every(e=>e.url.startsWith('https://') && e.target==='_blank' && e.rel.includes('noopener')));
+      const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='ItemList'));
+      assert.deepEqual(schema.itemListElement.map(e=>({name:e.name,url:e.url})),entries.map(({name,url})=>({name,url})));
+      assert.equal(await page.locator('#registry-check-h2').count(),1);
+      assert.equal(await page.locator('main .form-card a.more').count(),3);
+      await page.locator('main .intro-actions a[href="#final-cta"]').click();
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('#final-cta form').isVisible());
     }
     if(endpoint==='/npa/'){
       assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2287/"]').count(),1);
