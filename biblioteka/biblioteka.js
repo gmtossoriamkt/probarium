@@ -17,17 +17,47 @@ let state = {
   documents: [],
   categories: [],
   activeCategory: "all",
-  query: ""
+  query: "",
+  ready: false
 };
 
 async function init() {
-  const res = await fetch(DATA_URL);
-  const data = await res.json();
-  state.documents = data.documents;
-  state.categories = data.categories;
-  renderChips();
-  renderList();
+  // Consultation handling must not depend on a successful library data fetch.
   bindGlobalEvents();
+  try {
+    const res = await fetch(DATA_URL);
+    if (!res.ok) throw new Error("Library data unavailable");
+    const data = await res.json();
+    if (!Array.isArray(data.documents) || !Array.isArray(data.categories)) throw new Error("Invalid library data");
+    state.documents = data.documents;
+    state.categories = data.categories;
+    state.ready = true;
+    renderChips();
+    renderList();
+  } catch (_) {
+    document.getElementById("libCount").textContent = "";
+    document.getElementById("libLoadError").hidden = false;
+  }
+}
+
+// Match common ways of writing document numbers and familiar standards names.
+// Search locally: no additional requests, tracking or query parameters.
+function searchTerms(value) {
+  const normalized = String(value || "").replace(/№/g, " ").normalize("NFKC").toLowerCase().replace(/ё/g, "е")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^|\s)n(?=\s*\d)/g, "$1")
+    .replace(/(\d)\s+(н|n)(?=\s|$)/gu, "$1н")
+    .replace(/(\d)n(?=\s|$)/g, "$1н")
+    .replace(/(^|\s)iso(?=\s|$)/g, "$1исо")
+    .replace(/(^|\s)iec(?=\s|$)/g, "$1мэк")
+    .trim();
+  return normalized ? normalized.split(/\s+/) : [];
+}
+function matchesSearch(doc, terms) {
+  const words = searchTerms([doc.title, doc.docType, doc.year].filter(Boolean).join(" "));
+  // Numeric identifiers must match whole tokens, not substrings of years or other document numbers.
+  return terms.every(term => /^\d+[\p{L}\d]*$/u.test(term)
+    ? words.includes(term) : words.some(word => word.includes(term)));
 }
 
 function renderChips() {
@@ -54,10 +84,11 @@ function renderList() {
   const empty = document.getElementById("libEmpty");
   const countEl = document.getElementById("libCount");
 
-  const q = state.query.trim().toLowerCase();
+  if (!state.ready) return;
+  const q = searchTerms(state.query);
   const filtered = state.documents.filter(d => {
     const matchesCategory = state.activeCategory === "all" || d.categorySlug === state.activeCategory;
-    const matchesQuery = !q || d.title.toLowerCase().includes(q);
+    const matchesQuery = matchesSearch(d, q);
     return matchesCategory && matchesQuery;
   });
 
@@ -129,9 +160,18 @@ function closeModal() {
 }
 
 function bindGlobalEvents() {
-  document.getElementById("libSearch").addEventListener("input", (e) => {
-    state.query = e.target.value;
+  const search = document.getElementById("libSearch");
+  const clear = document.getElementById("libSearchClear");
+  function updateSearch() {
+    state.query = search.value;
+    clear.disabled = !search.value;
     renderList();
+  }
+  search.addEventListener("input", updateSearch);
+  clear.addEventListener("click", () => {
+    search.value = "";
+    updateSearch();
+    search.focus();
   });
 
   document.getElementById("libModalClose").addEventListener("click", () => closeModal());

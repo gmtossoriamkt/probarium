@@ -41,3 +41,6 @@ jobs:
 
       - name: Проверка прямых переходов из шапки, меню и мобильной панели к заявке
         run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-request-links-browser.cjs
+
+      - name: Проверка поиска нормативных документов в библиотеке
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-library-search-browser.cjs
