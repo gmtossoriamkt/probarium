@@ -133,6 +133,17 @@ section{padding:48px 0;}
   display:inline-block;padding:3px 10px;border-radius:14px;margin-bottom:12px;}
 .case-card h3{font-size:16px;margin-bottom:8px;}
 .case-card p{font-size:13px;color:var(--gray-text);}
+.blog-search{max-width:760px;margin:0 auto 24px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--white);}
+.blog-search[hidden]{display:none!important;}
+.blog-search label{display:block;font-weight:600;color:var(--blue-deep);margin-bottom:8px;}
+.blog-search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.blog-search input{flex:1 1 220px;min-width:0;width:100%;min-height:44px;padding:11px 14px;border:1px solid var(--border);border-radius:8px;color:var(--graphite);font:inherit;background:var(--white);}
+.blog-search input:focus-visible,.blog-search button:focus-visible{outline:2px solid #006b78;outline-offset:3px;}
+.blog-search button{min-height:44px;}
+.blog-search button:disabled{opacity:.55;cursor:default;transform:none;}
+#blog-search-status{min-height:1.4em;margin:8px 0 0;color:var(--gray-text);font-size:14px;}
+@media(max-width:480px){.blog-search{padding:14px;}.blog-search-row{display:grid;grid-template-columns:minmax(0,1fr);}.blog-search-row .btn{width:100%;}}
+
 @media (max-width:640px){.case-card .tag .tag-separator{display:none;}.case-card .tag .publication-date{display:block;margin-top:3px;}}
 @media (max-width:640px){.container.page-intro{padding-left:32px;padding-right:32px;}}
 
@@ -298,7 +309,15 @@ body.nav-open{overflow:hidden;}
   <section aria-labelledby="latest-h2" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="section-head"><h2 id="latest-h2">Последние статьи</h2></div>
-      <div class="cases">
+      <div class="blog-search" role="search" aria-label="Поиск в блоге" hidden>
+        <label for="blog-search-input">Найти статью</label>
+        <div class="blog-search-row">
+          <input type="search" id="blog-search-input" maxlength="120" placeholder="Например: клиническая оценка, ИВД" aria-controls="blog-article-list" autocomplete="off">
+          <button type="button" class="btn btn-outline" id="blog-search-clear" disabled>Очистить</button>
+        </div>
+        <p id="blog-search-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="cases" id="blog-article-list">
                 <article class="case-card">
           <span class="tag">Клинические испытания медизделий<span class="tag-separator" aria-hidden="true"> · </span><time class="publication-date" datetime="2026-12-16">16 декабря 2026</time></span>
           <h3><a href="/blog/kontrol-raboty-cro-ki-medizdeliya/">Как контролировать работу CRO при клинических испытаниях медизделия</a></h3>
