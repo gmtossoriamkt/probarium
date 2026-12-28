@@ -72,6 +72,10 @@ const server=http.createServer((req,res)=>{
       await page.locator('main .intro-actions a[href="/kalkulyator/?direction='+dir+'#params-h2"]').first().click();
       assert.equal(new URL(page.url()).pathname,calc);
       assert.equal(new URL(page.url()).hash,'#params-h2');
+      // The inline calculator builds its select at the end of the new document.
+      // Wait for the actual options, not only navigation's commit.
+      await page.waitForLoadState('load');
+      await page.waitForFunction(()=>document.querySelector('#direction')?.options.length>0,null,{timeout:10000});
       assert.equal(await page.locator('#direction').inputValue(),dir);
       const previous=await page.locator('#price-out').textContent();
       assert(previous && previous.includes('₽'));
