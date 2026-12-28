@@ -12,12 +12,25 @@
       if(dock) dock.classList.toggle('show', y>520);
     }
     var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';
+    // Ведём к существующей форме текущей страницы, не теряя параметры
+    // калькулятора и контекст услуги. На страницах без формы — к форме контактов.
+    var hasRequest=!!d.querySelector('main #final-cta form[method="POST"][action]');
+    var requestHref=hasRequest?'#final-cta':'/kontakty/#final-cta';
+    var headerRequest=d.querySelector('header.site-header a.header-cta');
+    if(!hasRequest && headerRequest && headerRequest.getAttribute('href')==='/kontakty/?service=selection#final-cta'){
+      // Существующий маршрут из определителя клинических испытаний.
+      requestHref='/kontakty/?service=selection#final-cta';
+    }
+    [].forEach.call(d.querySelectorAll('header.site-header a.header-cta,#pbMenu a.pb-menu-cta'),function(a){
+      if(a.getAttribute('href')==='/kontakty/') a.setAttribute('href',requestHref);
+    });
     initMenu(path);
     // мобильная панель связи (не на юр. страницах и контактах)
     var dock=null;
     if(!/^\/(kontakty|privacy|terms|cookie|disclaimer|oferta|lk|data-room)/.test(path)){
       dock=d.createElement('div'); dock.className='pb-dock';
-      dock.innerHTML='<a class="d-main" href="/kontakty/">Оставить заявку</a><a class="d-tel" href="tel:+79853169104" data-ym-goal="phone_click">Позвонить</a>';
+      dock.innerHTML='<a class="d-main">Оставить заявку</a><a class="d-tel" href="tel:+79853169104" data-ym-goal="phone_click">Позвонить</a>';
+      dock.querySelector('.d-main').setAttribute('href',requestHref);
       d.body.appendChild(dock);
     }
     window.addEventListener('scroll',onScroll,{passive:true}); onScroll();

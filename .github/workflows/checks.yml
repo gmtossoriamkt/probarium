@@ -38,3 +38,6 @@ jobs:
 
       - name: Проверка поиска по блогу
         run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-blog-search-browser.cjs
+
+      - name: Проверка прямых переходов из шапки, меню и мобильной панели к заявке
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-request-links-browser.cjs
