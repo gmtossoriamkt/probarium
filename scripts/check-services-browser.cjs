@@ -30,7 +30,11 @@ const server=http.createServer((req,res)=>{
   });
   const hub='/doklinicheskie-issledovaniya/';
   const tox=hub+'toksikologiya-medizdeliy/';
-  const pages=[hub,tox,'/npa/','/tehnicheskie-ispytaniya-medizdeliy/ems/'];
+  const tech='/tehnicheskie-ispytaniya-medizdeliy/';
+  const ems=tech+'ems/';
+  const software=tech+'validaciya-po/';
+  const calc='/kalkulyator/';
+  const pages=[hub,tox,'/npa/',tech,ems,software,calc];
   for(const width of [320,375,1440]){
    await page.setViewportSize({width,height:850});
    for(const endpoint of pages){
@@ -48,6 +52,33 @@ const server=http.createServer((req,res)=>{
      await page.locator('main .intro-actions a[href="#final-cta"]').first().click();
      assert.equal(new URL(page.url()).hash,'#final-cta');
      assert(await page.locator('#final-cta form').isVisible());
+    }
+    if(endpoint===tech||endpoint===ems||endpoint===software){
+     const faq=page.locator('main .faq-item');
+     assert.equal(await faq.count(),endpoint===tech?5:4);
+     await faq.first().locator('summary').click();
+     assert(await faq.first().locator('p').isVisible());
+     if(endpoint===tech){
+      assert.equal(await page.locator('main #protocol-h2').count(),1);
+      await page.locator('main .intro-guide a[href="#protocol-h2"]').click();
+      assert.equal(new URL(page.url()).hash,'#protocol-h2');
+     }
+     await page.locator('main .intro-actions a[href="#final-cta"]').first().click();
+     assert.equal(new URL(page.url()).hash,'#final-cta');
+     assert(await page.locator('#final-cta form').isVisible());
+    }
+    if(endpoint===ems||endpoint===software){
+      const dir=endpoint===ems?'ems':'software';
+      await page.locator('main .intro-actions a[href="/kalkulyator/?direction='+dir+'#params-h2"]').first().click();
+      assert.equal(new URL(page.url()).pathname,calc);
+      assert.equal(new URL(page.url()).hash,'#params-h2');
+      assert.equal(await page.locator('#direction').inputValue(),dir);
+      const previous=await page.locator('#price-out').textContent();
+      assert(previous && previous.includes('₽'));
+      await page.locator('#direction').selectOption('analiz');
+      assert.equal(await page.locator('#direction').inputValue(),'analiz');
+      assert.notEqual(await page.locator('#price-out').textContent(),previous);
+      console.log('Calculator direction editable',width,dir);
     }
     if(endpoint==='/npa/'){
       assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2287/"]').count(),1);
