@@ -1,0 +1,66 @@
+// Public page UX regression checks; all external requests and non-GET requests blocked.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const {chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'../dist');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.avif':'image/avif'};
+const server=http.createServer((req,res)=>{
+  if(req.method!=='GET'){res.writeHead(405).end();return;}
+  let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+  if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404).end();return;}
+  if(fs.existsSync(file)&&fs.statSync(file).isDirectory()) file=path.join(file,'index.html');
+  if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+  fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ try{
+  const origin='http://127.0.0.1:'+server.address().port;
+  browser=await chromium.launch({channel:'chrome',headless:true});
+  const page=await browser.newPage();
+  const writes=[];
+  await page.route('**/*',route=>{
+   const req=route.request();
+   if(req.method()!=='GET') writes.push(req.method()+' '+req.url());
+   return req.method()==='GET' && new URL(req.url()).origin===origin ? route.continue() : route.abort();
+  });
+  const hub='/doklinicheskie-issledovaniya/';
+  const tox=hub+'toksikologiya-medizdeliy/';
+  const pages=[hub,tox,'/npa/','/tehnicheskie-ispytaniya-medizdeliy/ems/'];
+  for(const width of [320,375,1440]){
+   await page.setViewportSize({width,height:850});
+   for(const endpoint of pages){
+    assert.equal((await page.goto(origin+endpoint,{waitUntil:'load'})).status(),200);
+    await page.evaluate(()=>document.fonts.ready);
+    assert(await page.locator('h1').isVisible());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal overflow: '+endpoint+' at '+width);
+    if(endpoint===hub||endpoint===tox){
+     assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2287/"]').count(),1);
+     assert.equal(await page.locator('main a[href="/podbor-tehispytaniy/"]').count(),1);
+     const faq=page.locator('main .faq-item');
+     assert.equal(await faq.count(),endpoint===hub?3:5);
+     await faq.last().locator('summary').click();
+     assert(await faq.last().locator('p').isVisible());
+     await page.locator('main .intro-actions a[href="#final-cta"]').first().click();
+     assert.equal(new URL(page.url()).hash,'#final-cta');
+     assert(await page.locator('#final-cta form').isVisible());
+    }
+    if(endpoint==='/npa/'){
+      assert.equal(await page.locator('main a[href="https://docs.eaeunion.org/documents/306/2287/"]').count(),1);
+      assert((await page.locator('main a[href*="n-28-ob-utverzhdenii-pravil-provedeniya-tehnicheskih"]').locator('..').textContent()).includes('технических испытаний'));
+    }
+    console.log('Service UX OK',width,endpoint);
+   }
+   await page.goto(origin+hub,{waitUntil:'load'});
+   await page.locator('main .intro-actions a[href="/podbor-tehispytaniy/"]').click();
+   assert.equal(new URL(page.url()).pathname,'/podbor-tehispytaniy/');
+   assert(await page.locator('#typeToxBtn').isVisible());
+   console.log('Toxicology selector reachable',width);
+  }
+  assert.deepEqual(writes,[]);
+ }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
