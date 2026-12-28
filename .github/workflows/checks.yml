@@ -27,3 +27,8 @@ jobs:
           for p in scripts CLAUDE.md AUDIT_TODO.md CNAME .github .githooks .git .claude .local; do
             if [ -e "dist/$p" ]; then echo "::error::В dist попало служебное: $p"; exit 1; fi
           done
+
+      - name: Загрузка локальных шрифтов в браузере
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-fonts-browser.cjs
