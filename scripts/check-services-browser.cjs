@@ -137,19 +137,21 @@ const server=http.createServer((req,res)=>{
       assert(await page.locator('#final-cta form').isVisible());
       console.log('Project CTA reachable',width,endpoint);
     }
-    assert.equal((await page.goto(origin+'/lk/',{waitUntil:'load'})).status(),200);
-    assert.equal(await page.locator('input[type=password],main form').count(),0);
-    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
-    assert.equal(await page.locator('main .copy h2').textContent(),'Вход пока недоступен');
-    assert(await page.locator('main .copy h2').isVisible());
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    // The link simply opens the existing public contact form; do not fill or submit it.
-    await page.locator('main .copy a[href="/kontakty/#final-cta"]').click();
-    await page.waitForLoadState('load');
-    assert.equal(new URL(page.url()).pathname,'/kontakty/');
-    assert.equal(new URL(page.url()).hash,'#final-cta');
-    assert(await page.locator('#final-cta form').isVisible());
-    console.log('Unavailable client portal: no credentials, existing consultation reachable',width);
+    for(const portal of ['/lk/','/data-room/']){
+      assert.equal((await page.goto(origin+portal,{waitUntil:'load'})).status(),200);
+      assert.equal(await page.locator('input[type=password],main form').count(),0);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+      assert.equal(await page.locator('main .copy h2').textContent(),'Вход пока недоступен');
+      assert(await page.locator('main .copy h2').isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      // The link simply opens the existing public contact form; do not fill or submit it.
+      await page.locator('main .copy a[href="/kontakty/#final-cta"]').click();
+      await page.waitForLoadState('load');
+      assert.equal(new URL(page.url()).pathname,'/kontakty/');
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('#final-cta form').isVisible());
+      console.log('Unavailable client portal: no credentials, existing consultation reachable',width,portal);
+    }
   }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
