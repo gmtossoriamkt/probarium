@@ -108,6 +108,49 @@ const server=http.createServer((req,res)=>{
    assert(await page.locator('#typeToxBtn').isVisible());
    console.log('Toxicology selector reachable',width);
   }
+
+  const projectRoutes=[
+    '/tehnicheskie-ispytaniya-medizdeliy/validaciya-po/',
+    '/tehnicheskie-ispytaniya-medizdeliy/',
+    '/tehnicheskie-ispytaniya-medizdeliy/ems/',
+    '/registraciya-medizdeliy/',
+    '/razrabotka-dokumentatsii/',
+    '/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka/',
+    '/klinicheskie-ispytaniya-medizdeliy/',
+    '/klinicheskie-ispytaniya-medizdeliy/in-vitro/',
+    '/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh/',
+    '/klinicheskie-bazy/',
+    '/eticheskiy-komitet/',
+    '/doklinicheskie-issledovaniya/toksikologiya-medizdeliy/',
+    '/doklinicheskie-issledovaniya/',
+  ];
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const endpoint of projectRoutes){
+      assert.equal((await page.goto(origin+endpoint,{waitUntil:'load'})).status(),200);
+      const link=page.locator('main .lk-band a');
+      assert.equal(await link.getAttribute('href'),'#final-cta');
+      assert(!((await page.locator('#lk-h2').textContent()).includes('личном кабинете')));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal overflow: '+endpoint+' at '+width);
+      await link.click();
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('#final-cta form').isVisible());
+      console.log('Project CTA reachable',width,endpoint);
+    }
+    assert.equal((await page.goto(origin+'/lk/',{waitUntil:'load'})).status(),200);
+    assert.equal(await page.locator('input[type=password],main form').count(),0);
+    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+    assert.equal(await page.locator('main .copy h2').textContent(),'Вход пока недоступен');
+    assert(await page.locator('main .copy h2').isVisible());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    // The link simply opens the existing public contact form; do not fill or submit it.
+    await page.locator('main .copy a[href="/kontakty/#final-cta"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/kontakty/');
+    assert.equal(new URL(page.url()).hash,'#final-cta');
+    assert(await page.locator('#final-cta form').isVisible());
+    console.log('Unavailable client portal: no credentials, existing consultation reachable',width);
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
