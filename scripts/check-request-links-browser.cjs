@@ -1,0 +1,92 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const {chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'../dist');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.avif':'image/avif'};
+const server=http.createServer((req,res)=>{
+  if(req.method!=='GET'){res.writeHead(405).end();return;}
+  let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+  if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404).end();return;}
+  if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+  if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+  fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ const writes=[];
+ try{
+   const origin='http://127.0.0.1:'+server.address().port;
+   browser=await chromium.launch({channel:'chrome',headless:true});
+   const protection=async page=>page.route('**/*',route=>{
+     const req=route.request();
+     if(req.method()!=='GET')writes.push(req.method()+' '+req.url());
+     return req.method()==='GET' && new URL(req.url()).origin===origin ? route.continue() : route.abort();
+   });
+   const page=await browser.newPage({reducedMotion:'reduce'});
+   await protection(page);
+   const cases=[
+     ['/', '#final-cta'],
+     ['/tehnicheskie-ispytaniya-medizdeliy/ems/', '#final-cta'],
+     ['/blog/perechen-medorganizaciy-ki-kak-proverit-kliniku/','#final-cta'],
+     ['/kalkulyator/?direction=ems','#final-cta'],
+     ['/uslugi/','/kontakty/#final-cta'],
+     ['/podbor-ispytaniy/','/kontakty/?service=selection#final-cta']
+   ];
+   for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const [source,href] of cases){
+     await page.goto(origin+source,{waitUntil:'load'});
+     const header=page.locator('header.site-header a.header-cta');
+     const menu=page.locator('#pbMenu a.pb-menu-cta');
+     const dock=page.locator('.pb-dock .d-main');
+     assert.equal(await header.getAttribute('href'),href);
+     assert.equal(await menu.getAttribute('href'),href);
+     assert.equal(await dock.getAttribute('href'),href);
+     const isCalc=source.startsWith('/kalkulyator/');
+     if(isCalc){
+       await page.waitForFunction(()=>document.querySelector('#direction')?.options.length>0);
+       await page.locator('#direction').selectOption('software');
+     }
+     let value=isCalc?await page.locator('#direction').inputValue():null;
+     if(width<820){
+       await page.evaluate(()=>window.scrollTo(0,Math.min(1000,document.documentElement.scrollHeight-innerHeight)));
+       await page.waitForFunction(()=>document.querySelector('.pb-dock')?.classList.contains('show'));
+       await dock.click();
+     }else{
+       await header.click();
+     }
+     await page.waitForLoadState('load');
+     const expected=new URL(href,origin+source);
+     assert.equal(page.url(),expected.href);
+     assert(await page.locator('main #final-cta form[method="POST"]').isVisible());
+     if(isCalc)assert.equal(await page.locator('#direction').inputValue(),value);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),source+' horizontal overflow '+width);
+     // The side menu must close and use the same route, not a generic contact page.
+     await page.goto(origin+source,{waitUntil:'load'});
+     await page.locator('.pb-burger').click();
+     await menu.click();
+     await page.waitForLoadState('load');
+     assert.equal(page.url(),expected.href);
+     assert.equal(await page.locator('.pb-burger').getAttribute('aria-expanded'),'false');
+     assert(await page.locator('main #final-cta form[method="POST"]').isVisible());
+     console.log('Request routes OK',width,source,'->',href);
+    }
+   }
+   const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:1440,height:850}});
+   await protection(nojs);
+   for(const [source,href] of [['/tehnicheskie-ispytaniya-medizdeliy/ems/','#final-cta'],['/uslugi/','/kontakty/#final-cta']]){
+     await nojs.goto(origin+source,{waitUntil:'load'});
+     assert.equal(await nojs.locator('header.site-header a.header-cta').getAttribute('href'),href);
+     await nojs.locator('header.site-header a.header-cta').click();
+     await nojs.waitForLoadState('load');
+     assert.equal(nojs.url(),new URL(href,origin+source).href);
+     assert(await nojs.locator('main #final-cta form[method="POST"]').isVisible());
+     console.log('Static fallback OK',source);
+   }
+   assert.deepEqual(writes,[]);
+ }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
