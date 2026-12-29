@@ -108,6 +108,7 @@ body.nav-open{overflow:hidden;}
 }
 .table-wrap{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch;}
 .table-wrap table{min-width:520px;margin:0;}
+.table-wrap:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
 </style>
 <link rel="stylesheet" href="/assets/css/header-fx.css">
 <link rel="stylesheet" href="/assets/modern.css">
@@ -201,6 +202,7 @@ body.nav-open{overflow:hidden;}
       <div class="section-head">
         <h2 id="params-h2">Параметры расчёта</h2>
       </div>
+      <noscript><p style="font-size:14px;color:var(--gray-text);margin-bottom:12px;">Для интерактивного расчёта необходим JavaScript. Ниже есть <a href="#range-h2" style="color:var(--blue-sky);text-decoration:underline;">текстовые ориентиры по стоимости и срокам</a>.</p></noscript>
       <div class="calc-wrap">
         <div class="calc-form">
           <label for="direction">Направление испытаний</label>
@@ -208,7 +210,9 @@ body.nav-open{overflow:hidden;}
           <select id="direction" onchange="calculate();"></select>
 
           <label for="centers">Число клинических центров (если применимо)</label>
-          <input type="number" id="centers" min="1" max="20" value="1" oninput="calculate();">
+          <p id="centers-hint" style="font-size:13px;color:var(--gray-text);margin:0 0 8px;">Если дополнительные клинические центры не требуются, оставьте 1. Допустимое число — от 1 до 20.</p>
+          <input type="number" id="centers" min="1" max="20" step="1" value="1" aria-describedby="centers-hint centers-error" oninput="calculate();" onchange="calculate(true);">
+          <p id="centers-error" role="status" style="font-size:13px;color:var(--gray-text);margin:4px 0 0;" hidden></p>
 
           <div class="checkbox-row">
             <input type="checkbox" id="doklinika" onchange="calculate();">
@@ -218,8 +222,10 @@ body.nav-open{overflow:hidden;}
 
         <div class="calc-result">
           <h3>Ориентировочная стоимость</h3>
-          <div class="price" id="price-out">—</div>
-          <div class="timeline" id="timeline-out">—</div>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <div class="price" id="price-out">—</div>
+            <div class="timeline" id="timeline-out">—</div>
+          </div>
           <p class="note">Расчёт индикативный и не является офертой. Точную стоимость и сроки определяет проектный менеджер после изучения технической документации на продукт.</p>
           <p class="note" id="calc-note" style="margin-top:10px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--white);border-radius:0 8px 8px 0;font-weight:600;">Итоговое решение зависит от назначения изделия, его технических и функциональных особенностей и принимается по результатам экспертизы; расчёт ориентировочный.</p>
           <a href="#final-cta" class="btn btn-primary" style="width:100%;text-align:center;">Запросить точное КП</a>
@@ -232,15 +238,21 @@ body.nav-open{overflow:hidden;}
     <div class="container">
       <div class="section-head">
         <h2 id="range-h2">Диапазон стоимости по направлениям (текстовая версия)</h2>
-        <p>Если калькулятор недоступен, ниже — базовые ориентиры в текстовом виде.</p>
+        <p>Если калькулятор недоступен, ниже — базовые ориентиры по существующим направлениям. Они не учитывают дополнительные центры и доклинику и не являются офертой.</p>
       </div>
-      <div class="table-wrap"><table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="range-h2"><table style="width:100%;border-collapse:collapse;font-size:13px;">
         <thead><tr>
           <th style="border:1px solid var(--border);padding:10px 14px;text-align:left;background:var(--white);color:var(--blue-deep);">Направление</th>
           <th style="border:1px solid var(--border);padding:10px 14px;text-align:left;background:var(--white);color:var(--blue-deep);">Срок</th>
           <th style="border:1px solid var(--border);padding:10px 14px;text-align:left;background:var(--white);color:var(--blue-deep);">Ориентировочно, от</th>
         </tr></thead>
-        <tbody id="range-table-body" style="color:var(--gray-text);"></tbody>
+        <tbody id="range-table-body" style="color:var(--gray-text);">
+          <tr><td style="border:1px solid var(--border);padding:10px 14px;">Анализ клинических данных</td><td style="border:1px solid var(--border);padding:10px 14px;">подготовка данных: от 2 недель</td><td style="border:1px solid var(--border);padding:10px 14px;">300 000 ₽</td></tr>
+          <tr><td style="border:1px solid var(--border);padding:10px 14px;">Испытания с участием человека</td><td style="border:1px solid var(--border);padding:10px 14px;">от 3 месяцев</td><td style="border:1px solid var(--border);padding:10px 14px;">2 500 000 ₽</td></tr>
+          <tr><td style="border:1px solid var(--border);padding:10px 14px;">Клинико-лабораторные испытания ИВД</td><td style="border:1px solid var(--border);padding:10px 14px;">от 4 недель</td><td style="border:1px solid var(--border);padding:10px 14px;">900 000 ₽</td></tr>
+          <tr><td style="border:1px solid var(--border);padding:10px 14px;">Испытания ЭМС</td><td style="border:1px solid var(--border);padding:10px 14px;">от 3 недель</td><td style="border:1px solid var(--border);padding:10px 14px;">400 000 ₽</td></tr>
+          <tr><td style="border:1px solid var(--border);padding:10px 14px;">Валидация ПО медизделия</td><td style="border:1px solid var(--border);padding:10px 14px;">от 4 недель</td><td style="border:1px solid var(--border);padding:10px 14px;">600 000 ₽</td></tr>
+        </tbody>
       </table></div>
     </div>
   </section>
@@ -423,9 +435,24 @@ function formatPrice(n){
   return n.toLocaleString('ru-RU');
 }
 
-function calculate(){
+function normalizeCenters(commit) {
+  var field = document.getElementById('centers');
+  var error = document.getElementById('centers-error');
+  var raw = field.value.trim();
+  var parsed = Number(raw);
+  var min = Number(field.min), max = Number(field.max);
+  var safe = raw && Number.isFinite(parsed) ? Math.max(min, Math.min(max, Math.trunc(parsed))) : min;
+  var valid = raw !== '' && Number.isInteger(parsed) && parsed >= min && parsed <= max;
+  if(commit && !valid) field.value = String(safe);
+  field.setAttribute('aria-invalid', String(!valid && !commit));
+  error.hidden = valid || commit;
+  error.textContent = error.hidden ? '' : 'Введите целое число от ' + min + ' до ' + max + '. Пока расчёт показан для ' + safe + '.';
+  return safe;
+}
+
+function calculate(commit){
   var dirValue = document.getElementById('direction').value;
-  var centers = parseInt(document.getElementById('centers').value, 10) || 1;
+  var centers = normalizeCenters(commit);
   var needsPreclinical = document.getElementById('doklinika').checked;
 
   var dirObj = directions.mi.find(function(d){ return d.value === dirValue; });
@@ -441,6 +468,7 @@ function calculate(){
 
   document.getElementById('price-out').textContent = 'от ' + formatPrice(Math.round(low/10000)*10000) + ' до ' + formatPrice(Math.round(high/10000)*10000) + ' ₽';
   document.getElementById('timeline-out').textContent = (dirObj.timeLabel || 'Срок') + ': ' + dirObj.months + (needsPreclinical ? ' + доклиника от 3 месяцев' : '');
+  return centers;
 }
 
 updateDirectionOptions();
@@ -456,9 +484,8 @@ calculate();
   var previousCalculation = '';
   if(!form || !message) return;
   form.addEventListener('submit', function(){
-    calculate();
+    var centers = calculate(true);
     var direction = document.getElementById('direction');
-    var centers = document.getElementById('centers').value;
     var preclinical = document.getElementById('doklinika').checked;
     var details = message.value;
     if(previousCalculation && details.indexOf(previousCalculation) === 0){
