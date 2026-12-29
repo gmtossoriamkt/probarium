@@ -76,6 +76,47 @@ const server=http.createServer((req,res)=>{
      console.log('Request routes OK',width,source,'->',href);
     }
    }
+   // Regression: no 30px form beside the copy at regular iPhone widths.
+   // Test the exact contact card, homepage, article and standard service form,
+   // plus the calculator variant before any real submission.
+   const layoutCases=['/kontakty/','/','/blog/perechen-medorganizaciy-ki-kak-proverit-kliniku/','/tehnicheskie-ispytaniya-medizdeliy/ems/','/kalkulyator/?direction=ems'];
+   for(const width of [320,375,390,425,820,1440]){
+     await page.setViewportSize({width,height:850});
+     for(const source of layoutCases){
+       await page.goto(origin+source+'#final-cta',{waitUntil:'load'});
+       const card=page.locator('#final-cta .final-cta');
+       const form=card.locator(':scope > form');
+       await form.scrollIntoViewIfNeeded();
+       assert(await form.isVisible(),source+' visible form '+width);
+       const geometry=await card.evaluate(card=>{
+         const form=card.querySelector(':scope > form');
+         const copy=card.querySelector(':scope > .copy');
+         const rect=e=>{const {x,y,width,height,right,bottom}=e.getBoundingClientRect();return {x,y,width,height,right,bottom}};
+         const fields=[...form.querySelectorAll('input[name="name"], input[name="company"], input[name="phone"], input[name="email"], textarea[name="message"], button[type="submit"]')];
+         return {card:rect(card),form:rect(form),copy:rect(copy),fields:fields.map(e=>({name:e.name||'submit',...rect(e)})),scrollWidth:document.documentElement.scrollWidth,innerWidth};
+       });
+       assert.equal(geometry.fields.length,6,source+' required controls');
+       const {card:c,form:f,copy:t,fields}=geometry;
+       assert(c.x>=-2 && c.right<=width+2,source+' card viewport '+width);
+       assert(f.x>=c.x-2 && f.right<=c.right+2,source+' form bounds '+width);
+       assert(geometry.scrollWidth<=geometry.innerWidth+2,source+' horizontal overflow '+width);
+       if(width<=820){
+         assert(f.y>=t.bottom-2,source+' form must be below copy '+width);
+         assert(f.width>=c.width-60,source+' form width '+width+': '+f.width+' vs '+c.width);
+         assert(Math.abs(f.x-t.x)<=2,source+' column alignment '+width);
+       }else{
+         assert(f.x>=t.right-2 && Math.abs(f.y-t.y)<500,source+' desktop columns '+width);
+       }
+       for(const field of fields){
+         assert(field.width>=Math.min(150,f.width-60),source+' actual '+field.name+' width '+field.width+' at '+width);
+         assert(field.x>=f.x-2 && field.right<=f.right+2,source+' '+field.name+' bounds '+width);
+       }
+       const name=form.locator('input[name="name"]');
+       await name.fill('Проверка отображения');
+       assert.equal(await name.inputValue(),'Проверка отображения');
+       console.log('Lead card layout OK',width,source,'form',Math.round(f.width),'px');
+     }
+   }
    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:1440,height:850}});
    await protection(nojs);
    for(const [source,href] of [['/tehnicheskie-ispytaniya-medizdeliy/ems/','#final-cta'],['/uslugi/','/kontakty/#final-cta']]){
