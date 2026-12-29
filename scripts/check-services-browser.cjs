@@ -468,9 +468,9 @@ const server=http.createServer((req,res)=>{
     await focusIs('#result-title');
     assert.equal(await page.locator('#result-cta').getAttribute('href'),'/kontakty/?service=clinical-data#final-cta');
     await page.keyboard.press('Tab');await focusIs('#result-cta');
-    await page.keyboard.press('Enter');await page.waitForLoadState('load');
-    assert.equal(new URL(page.url()).searchParams.get('service'),'clinical-data');
+    await Promise.all([page.waitForURL(u=>u.pathname==='/kontakty/'&&u.searchParams.get('service')==='clinical-data'),page.keyboard.press('Enter')]);
     assert(await page.locator('#final-cta form').isVisible());
+    assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Анализ клинических данных'));
     assert.equal((await page.goto(origin+technical,{waitUntil:'load'})).status(),200);
     await keyActivate('button[onclick="techAnswer(\'active\',\'yes\')"]');
     await focusIs('#wizardTech .wizard-step[data-step="2"] h3');
@@ -488,9 +488,9 @@ const server=http.createServer((req,res)=>{
     await focusIs('#toxResultTitle');
     await page.keyboard.press('Tab');await focusIs('#toxResultCta');
     assert.equal(await page.locator('#toxResultCta').getAttribute('href'),'/kontakty/?service=toxicology#final-cta');
-    await page.keyboard.press('Enter');await page.waitForLoadState('load');
-    assert.equal(new URL(page.url()).searchParams.get('service'),'toxicology');
+    await Promise.all([page.waitForURL(u=>u.pathname==='/kontakty/'&&u.searchParams.get('service')==='toxicology'),page.keyboard.press('Enter')]);
     assert(await page.locator('#final-cta form').isVisible());
+    assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Токсикология медизделий'));
     console.log('Keyboard wizard navigation and no-JS lead route',width);
   }
   assert.deepEqual(writes,[]);
