@@ -542,6 +542,34 @@ const server=http.createServer((req,res)=>{
     assert(await nojsSamd.locator('#final-cta form').isVisible());
     console.log('SaMD crawlable content without JavaScript');
   }finally{await nojsSamd.close();}
+
+  const cer='/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh/';
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const source of ['/registraciya-medizdeliy/','/blog/otchet-o-klinicheskoy-ocenke-medizdeliya/']){
+      assert.equal((await page.goto(origin+source,{waitUntil:'load'})).status(),200);
+      const link=page.locator('main a[href="'+cer+'#cer-h2"]');
+      assert.equal(await link.count(),1,source);
+      await Promise.all([page.waitForURL(u=>u.pathname===cer&&u.hash==='#cer-h2'),link.click()]);
+      assert(await page.locator('#cer-h2').isVisible());
+      assert((await page.locator('h1').textContent()).includes('отчёт о клинической оценке'));
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://probarium.ru'+cer);
+      console.log('CER report intent entry',width,source);
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'CER overflow '+width);
+    assert.equal(await page.locator('main #output-h2').count(),1);
+    assert.equal(await page.locator('section[aria-labelledby="docs-difference-h2"] tbody tr').count(),3);
+    assert.equal(await page.locator('section[aria-labelledby="docs-difference-h2"] .table-wrap').getAttribute('tabindex'),'0');
+    const visible=await page.locator('main .faq-item').evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+    const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+    assert.equal(visible.length,5);
+    assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),visible);
+    assert((await page.locator('section[aria-labelledby="pricing-h2"]').textContent()).includes('от 300 000 ₽'));
+    await page.locator('section[aria-labelledby="docs-difference-h2"] a[href="#final-cta"]').click();
+    assert.equal(new URL(page.url()).hash,'#final-cta');
+    assert(await page.locator('#final-cta form').isVisible());
+    console.log('CER report outcomes + existing form',width);
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
