@@ -60,7 +60,8 @@ section{padding:40px 0;}
 .wizard-progress span.done{background:var(--blue-sky);}
 .wizard-step{display:none;}
 .wizard-step.active{display:block;}
-.wizard-step h3{font-size:18px;margin-bottom:16px;}
+.wizard-step h3{font-size:18px;margin-bottom:16px;scroll-margin-top:110px;}
+.wizard-step h3:focus-visible,.table-wrap:focus-visible,.option-btn:focus-visible,.wizard-back:focus-visible,.type-btn:focus-visible{outline:2px solid var(--blue-sky);outline-offset:3px;}
 .option-btn{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--border);
   border-radius:10px;padding:14px 18px;margin-bottom:10px;font-size:14px;font-weight:500;color:var(--graphite);
   cursor:pointer;font-family:inherit;}
@@ -213,20 +214,21 @@ body.nav-open{overflow:hidden;}
         <p>Три вопроса о вашем изделии — тип изделия, наличие аналога с достаточными клиническими данными и класс риска — дают ориентир по форме испытаний по логике ГОСТ Р 56429-2021 и ГОСТ Р ИСО 14155-2022. Главное — наличие аналога; класс риска уточняет вывод.</p>
       </div>
 
+      <noscript><style>#wizard{display:none!important}</style><p style="font-size:14px;margin:16px 0;color:var(--gray-text);">JavaScript отключён. Используйте <a href="#fallback-h2" style="color:var(--blue-sky);text-decoration:underline;">текстовую версию определителя</a> или <a href="/kontakty/?service=selection#final-cta" style="color:var(--blue-sky);text-decoration:underline;">обсудите изделие с проектным менеджером</a>.</p></noscript>
       <div class="wizard" id="wizard">
         <div class="wizard-progress">
           <span id="pg1" class="done"></span><span id="pg2"></span><span id="pg3"></span>
         </div>
 
         <div class="wizard-step active" data-step="1">
-          <h3>1. Ваше изделие — диагностика in vitro (ИВД)?</h3>
+          <h3 tabindex="-1">1. Ваше изделие — диагностика in vitro (ИВД)?</h3>
           <button class="option-btn" onclick="answer('ivd','yes')">Да, это тест-система, набор реагентов или диагностический прибор in vitro</button>
           <button class="option-btn" onclick="answer('ivd','no')">Нет, это другое медицинское изделие</button>
           <button class="option-btn" onclick="answer('ivd','unsure')">Не уверен(а), относится ли изделие к ИВД</button>
         </div>
 
         <div class="wizard-step" data-step="2">
-          <h3>2. Есть ли у вашего изделия аналог?</h3>
+          <h3 tabindex="-1">2. Есть ли у вашего изделия аналог?</h3>
           <button class="option-btn" onclick="answer('analog','yes')">Есть аналог, зарегистрированный в РФ или ЕАЭС, с достаточными клиническими данными</button>
           <button class="option-btn" onclick="answer('analog','no')">Аналога нет или данных недостаточно</button>
           <button class="option-btn" onclick="answer('analog','unsure')">Не уверен(а)</button>
@@ -234,7 +236,7 @@ body.nav-open{overflow:hidden;}
         </div>
 
         <div class="wizard-step" data-step="3">
-          <h3>3. Какой класс риска у изделия? <span style="font-weight:500;font-size:14px;">(дополнительный фактор: объём и строгость)</span></h3>
+          <h3 tabindex="-1">3. Какой класс риска у изделия? <span style="font-weight:500;font-size:14px;">(дополнительный фактор: объём и строгость)</span></h3>
           <button class="option-btn" onclick="answer('risk','1')">Класс 1 — низкий риск</button>
           <button class="option-btn" onclick="answer('risk','2a')">Класс 2а — средний риск</button>
           <button class="option-btn" onclick="answer('risk','2b')">Класс 2б — повышенный риск</button>
@@ -245,7 +247,7 @@ body.nav-open{overflow:hidden;}
 
         <div class="wizard-step" data-step="result">
           <div class="result-box" id="result-box">
-            <h3 id="result-title"></h3>
+            <h3 id="result-title" tabindex="-1"></h3>
             <p id="result-text"></p>
             <p id="result-note" style="font-size:13px;margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--white);border-radius:0 8px 8px 0;color:var(--graphite);">Итоговое решение зависит от назначения изделия, его технических и функциональных особенностей и принимается по результатам экспертизы; расчёт ориентировочный.</p>
             <div class="result-actions">
@@ -265,8 +267,8 @@ body.nav-open{overflow:hidden;}
         <h2 id="fallback-h2">Логика определителя (текстовая версия)</h2>
         <p>Если интерактивный инструмент недоступен, ниже — та же логика в табличном виде.</p>
       </div>
-      <div class="table-wrap"><table class="fallback-table">
-        <thead><tr><th>Тип изделия</th><th>Аналог с достаточными данными</th><th>Класс риска (дополнительный фактор)</th><th>Ориентир по форме</th></tr></thead>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="fallback-h2"><table class="fallback-table">
+        <thead><tr><th scope="col">Тип изделия</th><th scope="col">Аналог с достаточными данными</th><th scope="col">Класс риска (дополнительный фактор)</th><th scope="col">Ориентир по форме</th></tr></thead>
         <tbody>
           <tr><td>ИВД (изделия для диагностики in vitro)</td><td>—</td><td>любой</td><td>Клинико-лабораторные испытания ИВД</td></tr>
           <tr><td>Тип не определён</td><td>—</td><td>—</td><td>Уточнение типа изделия и маршрута</td></tr>
@@ -408,7 +410,7 @@ var stepMap = {1:'ivd', 2:'analog', 3:'risk'};
 function showStep(n){
   document.querySelectorAll('.wizard-step').forEach(function(el){ el.classList.remove('active'); });
   var el = document.querySelector('.wizard-step[data-step="'+n+'"]');
-  if(el) el.classList.add('active');
+  if(el){ el.classList.add('active'); el.querySelector('h3').focus(); }
   ['pg1','pg2','pg3'].forEach(function(id, idx){
     document.getElementById(id).classList.toggle('done', (idx+1) <= (typeof n === 'number' ? n : 3));
   });
