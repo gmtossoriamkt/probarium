@@ -65,7 +65,8 @@ section{padding:40px 0;}
 .wizard-progress span.done{background:var(--blue-sky);}
 .wizard-step{display:none;}
 .wizard-step.active{display:block;}
-.wizard-step h3{font-size:18px;margin-bottom:16px;}
+.wizard-step h3{font-size:18px;margin-bottom:16px;scroll-margin-top:110px;}
+.wizard-step h3:focus-visible,.table-wrap:focus-visible,.option-btn:focus-visible,.wizard-back:focus-visible,.type-btn:focus-visible{outline:2px solid var(--blue-sky);outline-offset:3px;}
 .option-btn{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--border);
   border-radius:10px;padding:14px 18px;margin-bottom:10px;font-size:14px;font-weight:500;color:var(--graphite);
   cursor:pointer;font-family:inherit;}
@@ -213,9 +214,10 @@ body.nav-open{overflow:hidden;}
         <p>Выберите направление — ответьте на 1–2 вопроса, чтобы подготовиться к обсуждению возможного комплекта. Результат не заменяет программу испытаний.</p>
       </div>
 
+      <noscript><style>.type-toggle,#wizardTech,#wizardTox{display:none!important}</style><p style="font-size:14px;margin:16px 0;color:var(--gray-text);">JavaScript отключён. Используйте <a href="#fallback-h2" style="color:var(--blue-sky);text-decoration:underline;">текстовую версию определителя</a> или <a href="/kontakty/?service=selection#final-cta" style="color:var(--blue-sky);text-decoration:underline;">обсудите изделие с проектным менеджером</a>.</p></noscript>
       <div class="type-toggle">
-        <button class="type-btn active" id="typeTechBtn" type="button" aria-pressed="true" onclick="selectType('tech')">Технические испытания</button>
-        <button class="type-btn" id="typeToxBtn" type="button" aria-pressed="false" onclick="selectType('tox')">Токсикология</button>
+        <button class="type-btn active" id="typeTechBtn" type="button" aria-pressed="true" aria-controls="wizardTech" onclick="selectType('tech')">Технические испытания</button>
+        <button class="type-btn" id="typeToxBtn" type="button" aria-pressed="false" aria-controls="wizardTox" onclick="selectType('tox')">Токсикология</button>
       </div>
 
       <!-- ТЕХНИЧЕСКИЕ ИСПЫТАНИЯ -->
@@ -223,14 +225,14 @@ body.nav-open{overflow:hidden;}
         <div class="wizard-progress"><span id="techPg1" class="done"></span><span id="techPg2"></span></div>
 
         <div class="wizard-step active" data-step="1">
-          <h3>1. Какое изделие вы оцениваете?</h3>
+          <h3 tabindex="-1">1. Какое изделие вы оцениваете?</h3>
           <button class="option-btn" onclick="techAnswer('active','no')">Пассивное изделие (без источника питания)</button>
           <button class="option-btn" onclick="techAnswer('active','yes')">Активное изделие (с источником питания)</button>
           <button class="option-btn" onclick="techAnswer('active','special')">ИВД, самостоятельное ПО или тип пока не определён</button>
         </div>
 
         <div class="wizard-step" data-step="2">
-          <h3>2. Изделие содержит программное обеспечение, управляющее его работой или являющееся частью функционала?</h3>
+          <h3 tabindex="-1">2. Изделие содержит программное обеспечение, управляющее его работой или являющееся частью функционала?</h3>
           <button class="option-btn" onclick="techAnswer('software','no')">Нет</button>
           <button class="option-btn" onclick="techAnswer('software','yes')">Да</button>
           <button class="wizard-back" onclick="techBack()">← Назад</button>
@@ -238,7 +240,7 @@ body.nav-open{overflow:hidden;}
 
         <div class="wizard-step" data-step="result">
           <div class="result-box" id="techResultBox">
-            <h3 id="techResultTitle"></h3>
+            <h3 id="techResultTitle" tabindex="-1"></h3>
             <p id="techResultText"></p>
             <div class="result-actions">
               <a href="/kontakty/?service=selection#final-cta" class="btn btn-primary" id="techResultCta">Обсудить с проектным менеджером</a>
@@ -253,14 +255,14 @@ body.nav-open{overflow:hidden;}
         <div class="wizard-progress"><span id="toxPg1" class="done"></span><span id="toxPg2"></span></div>
 
         <div class="wizard-step active" data-step="1">
-          <h3>1. Предполагается прямой или опосредованный контакт изделия с телом человека?</h3>
+          <h3 tabindex="-1">1. Предполагается прямой или опосредованный контакт изделия с телом человека?</h3>
           <button class="option-btn" onclick="toxAnswer('contact','no')">Нет прямого и опосредованного контакта</button>
           <button class="option-btn" onclick="toxAnswer('contact','yes')">Да, контакт есть или возможен</button>
           <button class="option-btn" onclick="toxAnswer('contact','unknown')">Тип контакта пока не определён</button>
         </div>
 
         <div class="wizard-step" data-step="2">
-          <h3>2. Какого типа контакт? Длительность контакта уточняется отдельно.</h3>
+          <h3 tabindex="-1">2. Какого типа контакт? Длительность контакта уточняется отдельно.</h3>
           <button class="option-btn" onclick="toxAnswer('material','surface')">Поверхностный контакт (кожа, слизистые)</button>
           <button class="option-btn" onclick="toxAnswer('material','internal')">Контакт с внутренней средой организма (кровь, ткани), не имплантируемое</button>
           <button class="option-btn" onclick="toxAnswer('material','implant')">Имплантируемое изделие</button>
@@ -269,7 +271,7 @@ body.nav-open{overflow:hidden;}
 
         <div class="wizard-step" data-step="result">
           <div class="result-box" id="toxResultBox">
-            <h3 id="toxResultTitle"></h3>
+            <h3 id="toxResultTitle" tabindex="-1"></h3>
             <p id="toxResultText"></p>
             <div class="result-actions">
               <a href="/kontakty/?service=toxicology#final-cta" class="btn btn-primary" id="toxResultCta">Обсудить с проектным менеджером</a>
@@ -288,7 +290,7 @@ body.nav-open{overflow:hidden;}
         <h2 id="fallback-h2">Логика определителя (текстовая версия)</h2>
         <p>Если интерактивный инструмент недоступен, ниже — ориентиры в табличном виде. Для биологической безопасности перечень показателей определяют по оценке рисков и применимым стандартам; см. <a href="https://www.iso.org/standard/10993-1">принципы ISO 10993-1</a>.</p>
       </div>
-      <div class="table-wrap"><table class="fallback-table">
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Ориентиры технических испытаний"><table class="fallback-table">
         <thead><tr><th scope="col">Тип изделия</th><th scope="col">Есть ПО</th><th scope="col">Ориентир по техническим испытаниям</th></tr></thead>
         <tbody>
           <tr><td>Пассивное</td><td>—</td><td>Базовые характеристики: уточнить комплект по назначению</td></tr>
@@ -297,7 +299,7 @@ body.nav-open{overflow:hidden;}
           <tr><td>ИВД, самостоятельное ПО или не определено</td><td>—</td><td>Индивидуальная проверка применимости</td></tr>
         </tbody>
       </table></div>
-      <div class="table-wrap"><table class="fallback-table">
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Ориентиры биологической безопасности"><table class="fallback-table">
         <thead><tr><th scope="col">Контакт с телом</th><th scope="col">Тип контакта</th><th scope="col">Ориентир по оценке биобезопасности</th></tr></thead>
         <tbody>
           <tr><td>Нет прямого и опосредованного контакта</td><td>—</td><td>Уточнить необходимость оценки биосовместимости</td></tr>
@@ -414,7 +416,7 @@ var techState = {};
 function techShowStep(n){
   document.querySelectorAll('#wizardTech .wizard-step').forEach(function(el){ el.classList.remove('active'); });
   var el = document.querySelector('#wizardTech .wizard-step[data-step="'+n+'"]');
-  if(el) el.classList.add('active');
+  if(el){ el.classList.add('active'); el.querySelector('h3').focus(); }
   document.getElementById('techPg2').classList.toggle('done', n === 2 || n === 'result');
 }
 function techAnswer(key, value){
@@ -454,7 +456,7 @@ var toxState = {};
 function toxShowStep(n){
   document.querySelectorAll('#wizardTox .wizard-step').forEach(function(el){ el.classList.remove('active'); });
   var el = document.querySelector('#wizardTox .wizard-step[data-step="'+n+'"]');
-  if(el) el.classList.add('active');
+  if(el){ el.classList.add('active'); el.querySelector('h3').focus(); }
   document.getElementById('toxPg2').classList.toggle('done', n === 2 || n === 'result');
 }
 function toxAnswer(key, value){
