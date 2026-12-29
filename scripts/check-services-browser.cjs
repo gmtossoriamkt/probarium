@@ -420,10 +420,11 @@ const server=http.createServer((req,res)=>{
     await main.locator('.page-intro a[href="#final-cta"]').click();
     assert.equal(new URL(page.url()).hash,'#final-cta');
     assert(await page.locator('#final-cta form').isVisible());
-    await main.locator('a[href="/blog/tehnicheskie-i-klinicheskie-ispytaniya-poryadok/"]').click();
+    await main.locator('a[href="/registraciya-medizdeliy/#stages-h2"]').click();
     await page.waitForLoadState('load');
-    assert.equal(new URL(page.url()).pathname,'/blog/tehnicheskie-i-klinicheskie-ispytaniya-poryadok/');
-    assert(await page.locator('h1').isVisible());
+    assert.equal(new URL(page.url()).pathname,'/registraciya-medizdeliy/');
+    assert.equal(new URL(page.url()).hash,'#stages-h2');
+    assert(await page.locator('#stages-h2').isVisible());
     console.log('Home + IVD + clinical data rights + project brief + roadmap',width);
   }
   assert.deepEqual(writes,[]);
