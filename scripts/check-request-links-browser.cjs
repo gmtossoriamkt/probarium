@@ -128,6 +128,31 @@ const server=http.createServer((req,res)=>{
      assert(await nojs.locator('main #final-cta form[method="POST"]').isVisible());
      console.log('Static fallback OK',source);
    }
+   // These are actual contextual article links, not JS-only routes or menu links.
+   const ems='/tehnicheskie-ispytaniya-medizdeliy/ems/';
+   const tox='/doklinicheskie-issledovaniya/toksikologiya-medizdeliy/';
+   const serviceLinks=[
+     ['dannye-ce-mark-dlya-registracii-v-rossii',ems],
+     ['klinicheskie-ispytaniya-medizdeliya-pod-klyuch',ems],
+     ['stoimost-klinicheskih-ispytanij-medizdeliya',ems],
+     ['stoimost-klinicheskih-ispytanij-medizdeliya',tox],
+     ['obosnovanie-ekvivalentnosti-medizdeliya',tox],
+     ['ki-dlya-analoga',tox]
+   ];
+   for(const [p,width] of [[page,390],[nojs,1440]]){
+     await p.setViewportSize({width,height:850});
+     for(const [slug,target] of serviceLinks){
+       assert.equal((await p.goto(origin+'/blog/'+slug+'/',{waitUntil:'load'})).status(),200);
+       const link=p.locator('.article-body a[href="'+target+'"]');
+       assert.equal(await link.count(),1,'contextual anchor '+slug+' '+target);
+       assert(await link.isVisible(),slug+' visible service link');
+       await link.click();
+       await p.waitForLoadState('load');
+       assert.equal(p.url(),origin+target);
+       assert(await p.locator('main #final-cta form[method="POST"]').isVisible());
+       console.log('Article contextual service link OK',width,slug,target);
+     }
+   }
    assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
