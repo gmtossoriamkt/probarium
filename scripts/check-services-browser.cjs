@@ -427,6 +427,72 @@ const server=http.createServer((req,res)=>{
     assert(await page.locator('#stages-h2').isVisible());
     console.log('Home + IVD + clinical data rights + project brief + roadmap',width);
   }
+
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    const focusIs=async sel=>assert(await page.locator(sel).evaluate(el=>document.activeElement===el),'Focus '+sel+' at '+width);
+    const keyActivate=async sel=>{await page.locator(sel).focus();await page.keyboard.press('Enter');};
+    const clinical='/podbor-ispytaniy/',technical='/podbor-tehispytaniy/';
+    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:850}});
+    await nojs.route('**/*',route=>{
+      const req=route.request();if(req.method()!=='GET')writes.push(req.method()+' '+req.url());
+      return req.method()==='GET'&&new URL(req.url()).origin===origin?route.continue():route.abort();
+    });
+    try{
+      for(const [path,count] of [[clinical,8],[technical,9]]){
+        assert.equal((await nojs.goto(origin+path,{waitUntil:'load'})).status(),200);
+        assert.equal(await nojs.locator('.option-btn:visible').count(),0);
+        assert.equal(await nojs.locator('main .fallback-table tbody tr:visible').count(),count);
+        await nojs.locator('noscript a[href="#fallback-h2"]').click();
+        assert.equal(new URL(nojs.url()).hash,'#fallback-h2');
+        assert(await nojs.locator('#fallback-h2').isVisible());
+        assert.equal(await nojs.locator('main .table-wrap[role="region"][tabindex="0"]').count(),path===clinical?1:2);
+        await nojs.locator('noscript a[href="/kontakty/?service=selection#final-cta"]').click();
+        await nojs.waitForLoadState('load');
+        assert.equal(new URL(nojs.url()).pathname,'/kontakty/');
+        assert.equal(new URL(nojs.url()).hash,'#final-cta');
+        assert(await nojs.locator('#final-cta form').isVisible());
+      }
+    }finally{await nojs.close();}
+    assert.equal((await page.goto(origin+clinical,{waitUntil:'load'})).status(),200);
+    await keyActivate('button[onclick="answer(\'ivd\',\'no\')"]');
+    await focusIs('#wizard .wizard-step[data-step="2"] h3');
+    await page.keyboard.press('Tab');
+    await focusIs('button[onclick="answer(\'analog\',\'yes\')"]');
+    await page.keyboard.press('Enter');
+    await focusIs('#wizard .wizard-step[data-step="3"] h3');
+    await keyActivate('#wizard .wizard-step[data-step="3"] .wizard-back');
+    await focusIs('#wizard .wizard-step[data-step="2"] h3');
+    await page.keyboard.press('Tab');await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');await page.keyboard.press('Enter');
+    await focusIs('#result-title');
+    assert.equal(await page.locator('#result-cta').getAttribute('href'),'/kontakty/?service=clinical-data#final-cta');
+    await page.keyboard.press('Tab');await focusIs('#result-cta');
+    await Promise.all([page.waitForURL(u=>u.pathname==='/kontakty/'&&u.searchParams.get('service')==='clinical-data'),page.keyboard.press('Enter')]);
+    assert(await page.locator('#final-cta form').isVisible());
+    assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Анализ клинических данных'));
+    assert.equal((await page.goto(origin+technical,{waitUntil:'load'})).status(),200);
+    await keyActivate('button[onclick="techAnswer(\'active\',\'yes\')"]');
+    await focusIs('#wizardTech .wizard-step[data-step="2"] h3');
+    await keyActivate('#wizardTech .wizard-step[data-step="2"] .wizard-back');
+    await focusIs('#wizardTech .wizard-step[data-step="1"] h3');
+    await keyActivate('button[onclick="techAnswer(\'active\',\'yes\')"]');
+    await page.keyboard.press('Tab');await page.keyboard.press('Enter');
+    await focusIs('#techResultTitle');
+    await keyActivate('#wizardTech button[onclick="techRestart()"]');
+    await focusIs('#wizardTech .wizard-step[data-step="1"] h3');
+    await keyActivate('#typeToxBtn');
+    await keyActivate('button[onclick="toxAnswer(\'contact\',\'yes\')"]');
+    await focusIs('#wizardTox .wizard-step[data-step="2"] h3');
+    await page.keyboard.press('Tab');await page.keyboard.press('Enter');
+    await focusIs('#toxResultTitle');
+    await page.keyboard.press('Tab');await focusIs('#toxResultCta');
+    assert.equal(await page.locator('#toxResultCta').getAttribute('href'),'/kontakty/?service=toxicology#final-cta');
+    await Promise.all([page.waitForURL(u=>u.pathname==='/kontakty/'&&u.searchParams.get('service')==='toxicology'),page.keyboard.press('Enter')]);
+    assert(await page.locator('#final-cta form').isVisible());
+    assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Токсикология медизделий'));
+    console.log('Keyboard wizard navigation and no-JS lead route',width);
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
