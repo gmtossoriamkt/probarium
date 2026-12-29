@@ -216,6 +216,39 @@ const server=http.createServer((req,res)=>{
       console.log('Unavailable client portal: no credentials, existing consultation reachable',width,portal);
     }
   }
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const endpoint of ['/registraciya-medizdeliy/','/klinicheskie-ispytaniya-medizdeliy/','/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka/','/o-kompanii/']){
+      assert.equal((await page.goto(origin+endpoint,{waitUntil:'load'})).status(),200);
+      const main=page.locator('main');
+      assert(await main.locator('h1').isVisible());
+      const words=await main.textContent();
+      assert(!/аккредитованных (?:клинических )?баз|Доступ к аккредитованным базам/i.test(words),endpoint);
+      assert(!words.includes('до получения положительного заключения'),endpoint);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal overflow: '+endpoint+' at '+width);
+      if(endpoint==='/registraciya-medizdeliy/'){
+        const steps=main.locator('section[aria-labelledby="stages-h2"]');
+        assert((await steps.textContent()).includes('право медорганизации'));
+        assert((await steps.textContent()).includes('1 января 2027 года'));
+        assert.equal(await steps.locator('a[href="https://www.roszdravnadzor.gov.ru/medproducts/questions/faq/c6438/302"]').count(),1);
+        await steps.locator('a[href="/klinicheskie-bazy/#eligibility-h2"]').click();
+        await page.waitForLoadState('load');
+        assert.equal(new URL(page.url()).pathname,'/klinicheskie-bazy/');
+        assert.equal(new URL(page.url()).hash,'#eligibility-h2');
+        assert(await page.locator('#eligibility-h2').isVisible());
+        await page.goto(origin+endpoint,{waitUntil:'load'});
+        await steps.locator('a[href="/tehnicheskie-ispytaniya-medizdeliy/"]').click();
+        await page.waitForLoadState('load');
+        assert.equal(new URL(page.url()).pathname,'/tehnicheskie-ispytaniya-medizdeliy/');
+      }
+      if(endpoint==='/klinicheskie-ispytaniya-medizdeliy/s-uchastiem-cheloveka/'){
+        const faq=await main.locator('.faq-item').evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+        const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+        assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),faq);
+      }
+      console.log('Clinical site selection distinction',width,endpoint);
+    }
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
