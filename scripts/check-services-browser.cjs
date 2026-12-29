@@ -493,6 +493,55 @@ const server=http.createServer((req,res)=>{
     assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Токсикология медизделий'));
     console.log('Keyboard wizard navigation and no-JS lead route',width);
   }
+
+  // Organic-search landing: existing commercial and editorial entry points,
+  // crawlable static text and existing inquiry destination (no POST).
+  const samd='/klinicheskie-ispytaniya-medizdeliy/klinicheskaya-validaciya-po/';
+  const samdSources=['/klinicheskie-ispytaniya-medizdeliy/','/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh/','/tehnicheskie-ispytaniya-medizdeliy/validaciya-po/','/uslugi/','/blog/klinicheskaya-validaciya-ii-medizdeliya/','/blog/dataset-dlya-klinicheskoy-validacii-ii/'];
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const source of samdSources){
+      assert.equal((await page.goto(origin+source,{waitUntil:'load'})).status(),200);
+      const link=page.locator('main a[href="'+samd+'"]');
+      assert.equal(await link.count(),1,source);
+      await Promise.all([page.waitForURL(u=>u.pathname===samd),link.click()]);
+      assert(await page.locator('h1').isVisible());
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://probarium.ru'+samd);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'SaMD landing overflow '+width);
+      console.log('SaMD topical source route',width,source);
+    }
+    assert.equal(await page.locator('main form').count(),0);
+    assert.equal(await page.locator('.table-wrap[aria-labelledby="difference-h2"]').getAttribute('tabindex'),'0');
+    assert.equal(await page.locator('main .faq-item').count(),5);
+    const visible=await page.locator('main .faq-item').evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+    const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+    assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),visible);
+    assert.equal(await page.locator('#source-h2').count(),1);
+    await page.locator('main .intro-actions a[href="#project-brief-h2"]').click();
+    assert.equal(new URL(page.url()).hash,'#project-brief-h2');
+    assert(await page.locator('#project-brief-h2').isVisible());
+    const cta=page.locator('section[aria-labelledby="project-brief-h2"] a[href="/kontakty/?service=clinical-data#final-cta"]');
+    await Promise.all([page.waitForURL(u=>u.pathname==='/kontakty/'&&u.searchParams.get('service')==='clinical-data'),cta.click()]);
+    assert(await page.locator('#final-cta form').isVisible());
+    assert((await page.locator('#final-cta form [name="message"]').inputValue()).includes('Анализ клинических данных'));
+    console.log('SaMD brief + qualified inquiry route',width);
+  }
+  const nojsSamd=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:850}});
+  try{
+    await nojsSamd.route('**/*',route=>{
+      const req=route.request();if(req.method()!=='GET')writes.push(req.method()+' '+req.url());
+      return req.method()==='GET'&&new URL(req.url()).origin===origin?route.continue():route.abort();
+    });
+    assert.equal((await nojsSamd.goto(origin+samd,{waitUntil:'load'})).status(),200);
+    assert(await nojsSamd.locator('h1').isVisible());
+    assert(await nojsSamd.locator('#project-brief-h2').isVisible());
+    assert.equal(await nojsSamd.locator('main .table-wrap tbody tr').count(),4);
+    assert.equal(await nojsSamd.locator('main .faq-item').count(),5);
+    await Promise.all([nojsSamd.waitForURL(u=>u.pathname==='/kontakty/'),nojsSamd.locator('main .intro-actions a[href="/kontakty/?service=clinical-data#final-cta"]').first().click()]);
+    assert(await nojsSamd.locator('#final-cta form').isVisible());
+    console.log('SaMD crawlable content without JavaScript');
+  }finally{await nojsSamd.close();}
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
