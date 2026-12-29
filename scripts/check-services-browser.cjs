@@ -375,6 +375,57 @@ const server=http.createServer((req,res)=>{
       console.log('Glossary local search + no-JS + document path',width);
     }finally{await nojs.close();}
   }
+
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    assert.equal((await page.goto(origin+'/',{waitUntil:'load'})).status(),200);
+    const main=page.locator('main');
+    assert((await main.locator('.hero-subtitle').textContent()).includes('клинический центр или испытательную лабораторию'));
+    assert(!(await main.textContent()).includes('аккредитованные центры-партнёры'));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage overflow '+width);
+    await main.locator('a[href="/klinicheskie-bazy/#eligibility-h2"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/klinicheskie-bazy/');
+    assert.equal(new URL(page.url()).hash,'#eligibility-h2');
+    assert(await page.locator('#eligibility-h2').isVisible());
+    const ivd='/klinicheskie-ispytaniya-medizdeliy/in-vitro/';
+    assert.equal((await page.goto(origin+ivd,{waitUntil:'load'})).status(),200);
+    assert.equal(await page.locator('main #project-brief-h2').count(),1);
+    assert(!(await main.textContent()).includes('биоматериала из аккредитованных лабораторий'));
+    assert(!(await main.textContent()).includes('от нескольких десятков образцов на аналит'));
+    const visible=await main.locator('.faq-item').evaluateAll(nodes=>nodes.map(n=>({q:n.querySelector('summary').textContent,a:n.querySelector('p').textContent})));
+    const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)).find(n=>n['@type']==='FAQPage'));
+    assert.deepEqual(schema.mainEntity.map(n=>({q:n.name,a:n.acceptedAnswer.text})),visible);
+    assert.equal(await main.locator('a[href="https://www.roszdravnadzor.gov.ru/medproducts/clinical/requirements"]').count(),1);
+    assert.equal(await main.locator('a[href="https://roszdravnadzor.gov.ru/services/test_clinical"]').count(),1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'IVD overflow '+width);
+    await main.locator('.intro-actions a[href="#project-brief-h2"]').click();
+    assert.equal(new URL(page.url()).hash,'#project-brief-h2');
+    assert(await page.locator('#project-brief-h2').isVisible());
+    const brief=main.locator('section[aria-labelledby="project-brief-h2"]');
+    assert.equal(await brief.locator('.segment').count(),4);
+    await brief.locator('a[href="#final-cta"]').click();
+    assert.equal(new URL(page.url()).hash,'#final-cta');
+    assert(await page.locator('#final-cta form').isVisible());
+    const analysis='/klinicheskie-ispytaniya-medizdeliy/analiz-dannyh/';
+    assert.equal((await page.goto(origin+analysis,{waitUntil:'load'})).status(),200);
+    assert(!(await main.textContent()).includes('аккредитованных клинических баз'));
+    await main.locator('section[aria-labelledby="bases-h2"] a[href="/licenzii-sertifikaty/#documents-h2"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/licenzii-sertifikaty/');
+    assert.equal(new URL(page.url()).hash,'#documents-h2');
+    assert.equal((await page.goto(origin+'/dorozhnaya-karta/',{waitUntil:'load'})).status(),200);
+    assert((await main.locator('.page-intro').textContent()).includes('не обязательная линейная последовательность'));
+    assert.equal(await main.locator('.table-wrap[aria-labelledby="fallback-h2"]').getAttribute('tabindex'),'0');
+    await main.locator('.page-intro a[href="#final-cta"]').click();
+    assert.equal(new URL(page.url()).hash,'#final-cta');
+    assert(await page.locator('#final-cta form').isVisible());
+    await main.locator('a[href="/blog/tehnicheskie-i-klinicheskie-ispytaniya-poryadok/"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/blog/tehnicheskie-i-klinicheskie-ispytaniya-poryadok/');
+    assert(await page.locator('h1').isVisible());
+    console.log('Home + IVD + clinical data rights + project brief + roadmap',width);
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
