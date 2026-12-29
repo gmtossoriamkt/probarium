@@ -249,6 +249,41 @@ const server=http.createServer((req,res)=>{
       console.log('Clinical site selection distinction',width,endpoint);
     }
   }
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    const proof='/licenzii-sertifikaty/#documents-h2';
+    for(const endpoint of ['/uslugi/','/tehnicheskie-ispytaniya-medizdeliy/','/razrabotka-dokumentatsii/','/kejsy/']){
+      assert.equal((await page.goto(origin+endpoint,{waitUntil:'load'})).status(),200);
+      assert.equal(await page.locator('main a[href="/data-room/"]').count(),0);
+      const link=page.locator('main a[href="'+proof+'"]');
+      assert.equal(await link.count(),1,endpoint);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),endpoint);
+      await link.click();
+      await page.waitForLoadState('load');
+      assert.equal(new URL(page.url()).pathname,'/licenzii-sertifikaty/');
+      assert.equal(new URL(page.url()).hash,'#documents-h2');
+      assert(await page.locator('#documents-h2').isVisible());
+      assert.equal(await page.locator('main a[href="/data-room/"]').count(),0);
+      assert.equal(await page.locator('main a[href="https://www.roszdravnadzor.gov.ru/opendata/7710537160-organizations"]').count(),1);
+      assert.equal(await page.locator('main a[href="https://roszdravnadzor.gov.ru/services/test_clinical"]').count(),1);
+      assert.equal(await page.locator('main a[href="https://pub.fsa.gov.ru/ral"]').count(),1);
+      await page.locator('section[aria-labelledby="documents-h2"] a[href="#final-cta"]').click();
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('#final-cta form').isVisible());
+      console.log('Vendor evidence and live inquiry route',width,endpoint);
+    }
+    await page.goto(origin+'/uslugi/',{waitUntil:'load'});
+    await page.locator('section[aria-labelledby="proof-h2"] a[href="/komanda/#directions-h2"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/komanda/');
+    assert(await page.locator('#directions-h2').isVisible());
+    assert.equal(await page.locator('section[aria-labelledby="directions-h2"] .segment strong a').count(),4);
+    await page.locator('section[aria-labelledby="directions-h2"] .segment strong a[href="/registraciya-medizdeliy/#audit-result-h2"]').click();
+    await page.waitForLoadState('load');
+    assert.equal(new URL(page.url()).pathname,'/registraciya-medizdeliy/');
+    assert(await page.locator('#audit-result-h2').isVisible());
+    console.log('Team directions linked to service',width);
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
