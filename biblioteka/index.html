@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://probarium.ru/assets/og/probarium-og-1200x630.jpg">
 <link rel="canonical" href="https://probarium.ru/biblioteka/">
-<link rel="stylesheet" href="biblioteka.css?v=2">
+<link rel="stylesheet" href="biblioteka.css?v=3">
 
 </head>
 <body>
@@ -68,14 +68,20 @@
   </section>
 
   <div class="lib-controls">
-    <label class="lib-search">
-      <span aria-hidden="true">&#128269;</span>
-      <input type="text" id="libSearch" placeholder="Найти документ по названию или номеру">
-    </label>
+    <div class="lib-search-row">
+      <label class="lib-search">
+        <span aria-hidden="true">&#128269;</span>
+        <input type="search" id="libSearch" aria-label="Поиск документа по названию или номеру" aria-describedby="libSearchHint" placeholder="Найти документ по названию или номеру">
+      </label>
+      <button type="button" id="libSearchClear" class="lib-search-clear" disabled>Очистить</button>
+    </div>
+    <p id="libSearchHint" class="lib-search-hint">Например: № 421н, ПП РФ № 1684, ИСО 14155.</p>
     <div class="lib-chips" id="libChips" role="tablist" aria-label="Категории документов"></div>
   </div>
 
-  <p class="lib-count" id="libCount" aria-live="polite"></p>
+  <p class="lib-count" id="libCount" aria-live="polite">Загрузка документов…</p>
+  <p class="lib-empty" id="libLoadError" role="status" hidden>Не удалось загрузить список документов. Попробуйте обновить страницу или откройте <a href="/npa/">перечень НПА</a>.</p>
+  <noscript><p>Для поиска по библиотеке необходим JavaScript. Документы также доступны на странице <a href="/npa/">НПА и стандарты</a>.</p></noscript>
 
   <div class="lib-list" id="libList"></div>
 
@@ -107,7 +113,7 @@
 <div class="lib-legal">ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834 · <a href="/privacy/">Политика конфиденциальности</a> · <a href="/cookie/">Политика cookie</a> · <a href="/cookie/" data-cookie-settings>Настройки cookie</a></div>
 
 <script src="/assets/js/leads.js" data-captcha-only defer></script>
-<script src="biblioteka.js?v=5" defer></script>
+<script src="biblioteka.js?v=6" defer></script>
 <script src="/assets/js/cookie-banner.js" defer></script>
 
 </body>

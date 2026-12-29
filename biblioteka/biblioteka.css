@@ -30,7 +30,13 @@
 
 .lib-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 4px; }
 
-.lib-search { position: relative; display: block; }
+.lib-search-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.lib-search { position: relative; display:block; flex:1 1 200px; min-width:0; }
+.lib-search-clear { padding:10px 13px; min-height:44px; background:#fff; border:1px solid var(--lib-border); color:var(--lib-accent); border-radius:var(--lib-radius); font:inherit; font-size:13px; cursor:pointer; }
+.lib-search-clear:disabled { opacity:.55; cursor:default; }
+.lib-search-clear:focus-visible { outline:2px solid var(--lib-accent); outline-offset:2px; }
+.lib-search-hint { margin:0; font-size:13px; color:var(--lib-text-secondary); }
+#libLoadError a { color:var(--lib-accent); text-decoration:underline; }
 .lib-search span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--lib-text-muted); font-size: 15px; line-height: 1; }
 .lib-search input {
   width: 100%; box-sizing: border-box; padding: 10px 12px 10px 36px;
