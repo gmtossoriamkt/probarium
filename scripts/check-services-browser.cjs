@@ -284,6 +284,97 @@ const server=http.createServer((req,res)=>{
     assert(await page.locator('#audit-result-h2').isVisible());
     console.log('Team directions linked to service',width);
   }
+
+  for(const width of [320,375,1440]){
+    await page.setViewportSize({width,height:850});
+    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:850}});
+    await nojs.route('**/*',route=>{
+      const req=route.request();
+      if(req.method()!=='GET')writes.push(req.method()+' '+req.url());
+      return req.method()==='GET'&&new URL(req.url()).origin===origin?route.continue():route.abort();
+    });
+    const normalizeText=s=>s.replace(/\s+/g,' ').trim();
+    const rows=p=>p.locator('#range-table-body td').allTextContents().then(cells=>cells.map(normalizeText));
+    try{
+      assert.equal((await nojs.goto(origin+calc,{waitUntil:'load'})).status(),200);
+      assert.equal(await nojs.locator('#range-table-body tr').count(),5);
+      assert(await nojs.locator('noscript a[href="#range-h2"]').isVisible());
+      await nojs.locator('noscript a[href="#range-h2"]').click();
+      assert.equal(new URL(nojs.url()).hash,'#range-h2');
+      assert(await nojs.locator('#range-table-body tr').first().isVisible());
+      const staticRows=await rows(nojs);
+      assert.equal((await page.goto(origin+calc,{waitUntil:'load'})).status(),200);
+      await page.waitForFunction(()=>document.querySelector('#direction')?.options.length===5);
+      assert.deepEqual(await rows(page),staticRows);
+      assert.equal(await page.locator('.table-wrap[aria-labelledby="range-h2"]').getAttribute('tabindex'),'0');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'calculator overflow '+width);
+      if(width===320){
+        const base={analiz:300000,human:2500000,ivd:900000,ems:400000,software:600000};
+        const combinations=await page.evaluate(()=>{
+          const out=[];
+          const d=document.getElementById('direction'),c=document.getElementById('centers'),p=document.getElementById('doklinika');
+          for(const option of d.options)for(let n=1;n<=20;n++)for(const preclinical of [false,true]){
+            d.value=option.value;c.value=String(n);p.checked=preclinical;
+            out.push({dir:d.value,n,preclinical,count:calculate(),price:document.getElementById('price-out').textContent});
+          }
+          return out;
+        });
+        assert.equal(combinations.length,200);
+        for(const {dir,n,preclinical,count,price} of combinations){
+          const round=x=>Math.round(x/10000)*10000;
+          const lo=round(base[dir]*Math.max(1,n*.6)+(preclinical?1500000:0));
+          const hi=round(base[dir]*Math.max(1.4,n*1.1)+(preclinical?4000000:0));
+          assert.equal(count,n);
+          assert.equal(normalizeText(price),normalizeText('от '+lo.toLocaleString('ru-RU')+' до '+hi.toLocaleString('ru-RU')+' ₽'));
+        }
+      }
+      await page.locator('#direction').selectOption('human');
+      await page.locator('#doklinika').uncheck();
+      const centers=page.locator('#centers');
+      for(const [value,safe] of [['99','20'],['-1','1'],['2.5','2'],['','1']]){
+        await centers.fill(value);
+        assert.equal(await centers.getAttribute('aria-invalid'),'true');
+        assert(await page.locator('#centers-error').isVisible());
+        await centers.press('Tab');
+        assert.equal(await centers.inputValue(),safe);
+        assert.equal(await centers.getAttribute('aria-invalid'),'false');
+        assert(!(await page.locator('#centers-error').isVisible()));
+        const lo=Math.round(2500000*Math.max(1,Number(safe)*.6)/10000)*10000;
+        const hi=Math.round(2500000*Math.max(1.4,Number(safe)*1.1)/10000)*10000;
+        assert.equal(normalizeText(await page.locator('#price-out').textContent()),normalizeText('от '+lo.toLocaleString('ru-RU')+' до '+hi.toLocaleString('ru-RU')+' ₽'));
+      }
+      await page.locator('main .calc-result a[href="#final-cta"]').click();
+      assert.equal(new URL(page.url()).hash,'#final-cta');
+      assert(await page.locator('#final-cta form').isVisible());
+      console.log('Calculator fallback + normalized ranges + unchanged formula',width);
+      assert.equal((await nojs.goto(origin+'/glossariy/',{waitUntil:'load'})).status(),200);
+      assert.equal(await nojs.locator('#glossary-terms .segment:visible').count(),43);
+      assert(!(await nojs.locator('#glossary-search-controls').isVisible()));
+      assert.equal((await page.goto(origin+'/glossariy/',{waitUntil:'load'})).status(),200);
+      const query=page.locator('#glossary-query');
+      assert(await query.isVisible());
+      assert.equal(await page.locator('#glossary-terms .segment:visible').count(),43);
+      for(const q of ['gcp','ИРК','№ 29','Предел обнаружения']){
+        await query.fill(q);
+        const visible=await page.locator('#glossary-terms .segment:visible').count();
+        assert(visible>0&&visible<43,q);
+        assert.equal(await page.locator('#glossary-status').textContent(),'Найдено: '+visible+' из 43');
+        assert.equal(new URL(page.url()).search,'');
+      }
+      await query.fill('абракадабра_несуществующий_термин');
+      assert.equal(await page.locator('#glossary-terms .segment:visible').count(),0);
+      assert(await page.locator('#glossary-empty').isVisible());
+      await page.locator('#glossary-clear').click();
+      assert.equal(await query.inputValue(),'');
+      assert(await query.evaluate(el=>document.activeElement===el));
+      assert.equal(await page.locator('#glossary-terms .segment:visible').count(),43);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'glossary overflow '+width);
+      await page.locator('main .related-grid a[href="/biblioteka/"]').click();
+      await page.waitForLoadState('load');
+      assert.equal(new URL(page.url()).pathname,'/biblioteka/');
+      console.log('Glossary local search + no-JS + document path',width);
+    }finally{await nojs.close();}
+  }
   assert.deepEqual(writes,[]);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
