@@ -14,6 +14,7 @@ const ref = {
  Y:['Росздравнадзор: порядок клинических и клинико-лабораторных исследований по ЕАЭС','https://roszdravnadzor.gov.ru/medproducts/registrationEAEU/clinical'],
  S:['Росздравнадзор: где искать зарегистрированные медицинские изделия','https://roszdravnadzor.gov.ru/medproducts/registration/faq/c1034/54'],
  R:['ПП РФ от 30.11.2024 № 1684 — Росздравнадзор','https://roszdravnadzor.gov.ru/documents/86353'],
+ D:['Росздравнадзор: реестровая запись и выписка как подтверждение государственной регистрации по п. 25 Правил','https://roszdravnadzor.gov.ru/spec/news/50324'],
  T:['Решение Совета ЕЭК от 12.02.2016 № 28 — технические испытания медицинских изделий','https://docs.eaeunion.org/documents/306/2244/'],
  F:['Росздравнадзор: размещение сведений об испытаниях во ФГИС Росаккредитации (01.12.2026)','https://www.roszdravnadzor.gov.ru/medproducts/questions/faq/c6438/302'],
  N:['Приказ Минздрава России от 13.05.2026 № 421н — Росздравнадзор','https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431'],
@@ -134,8 +135,9 @@ const occupied=read('blog/index.html').includes('datetime="'+today+'"') || relea
 // Разовые выпуски по поручению редакции; остальные публикации остаются по расписанию.
 const editorialDec28=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-28' && next?.slug==='klinicheskiy-etap-registracii'
 const editorialDec29=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-29' && next?.slug==='tehnicheskie-i-klinicheskie-ispytaniya-poryadok'
-const editorialRelease=editorialDec29 || editorialDec28 || (process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy') || (today==='2026-12-24' && next?.slug==='reestr-razresheniy-ki-medizdeliy') || (today==='2026-12-25' && next?.slug==='sop-kliniki-dlya-ki')))
-if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && (now.slice(11,16)>='09:00' || editorialDec28 || editorialDec29) && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
+const editorialDec30=process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-30' && next?.slug==='registraciya-pod-klyuch-s-ki'
+const editorialRelease=editorialDec30 || editorialDec29 || editorialDec28 || (process.env.GITHUB_EVENT_NAME==='push' && ((today==='2026-12-22' && next?.slug==='proverka-pered-startom-ki') || (today==='2026-12-23' && next?.slug==='normativnaya-baza-ki-medizdeliy') || (today==='2026-12-24' && next?.slug==='reestr-razresheniy-ki-medizdeliy') || (today==='2026-12-25' && next?.slug==='sop-kliniki-dlya-ki')))
+if(!preview && next && (process.env.GITHUB_EVENT_NAME==='schedule' || editorialRelease || (process.env.GITHUB_EVENT_NAME==='push' && today==='2026-12-17' && !released.length)) && !occupied && today>='2026-12-17' && (now.slice(11,16)>='09:00' || editorialDec28 || editorialDec29 || editorialDec30) && [1,2,3,4,5].includes(new Date(today).getUTCDay())){
  released.push([next,today]);fresh=true
 }
 if(preview){
