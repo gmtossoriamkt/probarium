@@ -1,0 +1,24 @@
+Probarium local Google Fonts
+Fetched 2026-12-28 from official Google Fonts, using the Chrome 131 Linux user-agent.
+WOFF2 bytes are unchanged, including Google Fonts subsets. Original font family names,
+weights, styles, font-display and unicode ranges are preserved. Only src URLs in CSS
+are changed to paths on this origin. SHA256SUMS.txt covers all binary assets and OFL texts.
+
+CSS sources:
+site.css
+https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap
+404.css
+https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap
+classifier.css
+https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap
+
+Binary source for every WOFF2 here:
+https://fonts.gstatic.com/s/<same family/version/filename as relative path>
+
+Original license text by family:
+https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt
+
+Each font is licensed under the SIL Open Font License 1.1. The original
+license and copyright notice are provided in the respective family directory.

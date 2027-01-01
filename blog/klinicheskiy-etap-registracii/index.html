@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C232E">
+<title>Клинические испытания в регистрации медизделия: этапы</title>
+<meta name="description" content="Где клинические испытания в маршруте регистрации медизделия: схема для РФ и ЕАЭС, развилки для разных изделий, документы, контрольные точки и чек-лист.">
+<link rel="canonical" href="https://probarium.ru/blog/klinicheskiy-etap-registracii/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Клинические испытания в регистрации медизделия: этапы">
+<meta property="og:description" content="Где клинические испытания в маршруте регистрации медизделия: схема для РФ и ЕАЭС, развилки для разных изделий, документы, контрольные точки и чек-лист.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://probarium.ru/blog/klinicheskiy-etap-registracii/">
+<meta property="og:image" content="https://probarium.ru/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="660">
+<meta property="og:image:alt" content="Probarium">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://probarium.ru/assets/og-cover.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Probarium">
+<meta property="article:published_time" content="2026-12-28T09:00:00+03:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+03:00">
+<link rel="stylesheet" href="/assets/fonts/site.css?v=cf4ca05c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --blue-deep:#0F2A4D;
+  --blue-sky:#378ADD;
+  --blue-pale:#E6F1FB;
+  --gold:#B3701A;
+  --gold-pale:#FFFFFF;
+  --graphite:#2C2C2A;
+  --gray-text:#5F5E5A;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --border:#DCE2E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--graphite);background:var(--bg);line-height:1.6;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--blue-deep);font-weight:700;line-height:1.25;}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.skip-link{position:absolute;top:-40px;left:8px;background:var(--blue-deep);color:#fff;padding:8px 14px;border-radius:6px;z-index:100;}
+.skip-link:focus{top:8px;}
+
+header.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--blue-deep);font-family:'Space Grotesk',Arial,sans-serif;}
+.logo svg{flex-shrink:0;}
+nav.main-nav ul{list-style:none;display:flex;gap:28px;}
+nav.main-nav a{font-size:14px;font-weight:500;color:var(--graphite);}
+nav.main-nav a:hover, nav.main-nav a:focus-visible{color:var(--blue-deep);}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;}
+.btn-primary{background:var(--gold);color:var(--gold-pale);}
+.btn-primary:hover, .btn-primary:focus-visible{background:#9E620F;}
+.btn-outline{background:transparent;color:var(--blue-deep);border-color:var(--blue-deep);}
+.btn-outline:hover, .btn-outline:focus-visible{background:var(--blue-pale);}
+.header-cta{font-size:13px;padding:10px 18px;}
+
+.breadcrumbs{padding:16px 0 0;font-size:13px;color:var(--gray-text);}
+.breadcrumbs a{color:var(--blue-sky);}
+.breadcrumbs span[aria-current]{color:var(--graphite);}
+
+.page-intro{padding:28px 0 20px;}
+.page-intro h1{font-size:32px;max-width:760px;margin-bottom:16px;}
+.page-intro p.lead{font-size:16px;color:var(--gray-text);max-width:680px;margin-bottom:24px;}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+section{padding:48px 0;}
+.section-head{max-width:680px;margin:0 0 28px;}
+.section-head h2{font-size:24px;margin-bottom:8px;}
+.section-head p{color:var(--gray-text);font-size:14px;}
+
+details.faq-item{background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;margin-bottom:10px;}
+details.faq-item summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary::after{content:'+';float:right;font-weight:400;color:var(--blue-sky);}
+details.faq-item[open] summary::after{content:'\2212';}
+details.faq-item p{margin-top:10px;font-size:14px;color:var(--gray-text);}
+
+.final-cta{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px;
+  display:flex;gap:40px;flex-wrap:wrap;}
+.final-cta .copy{flex:1;min-width:260px;}
+.final-cta .copy h2{font-size:24px;margin-bottom:10px;}
+.final-cta .copy p{color:var(--gray-text);font-size:14px;max-width:400px;}
+.final-cta form{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;}
+.final-cta input, .final-cta select, .final-cta textarea{
+  padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--gray-text);}
+.consent input{width:16px;height:16px;margin-top:2px;flex-shrink:0;padding:0;}
+@media (max-width:374px){
+  .final-cta{padding:24px;}
+  .final-cta .copy,.final-cta form{min-width:0;flex-basis:100%;}
+}
+
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.related-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:14px;font-weight:600;color:var(--blue-deep);}
+.related-card:hover{border-color:var(--blue-sky);}
+
+footer{background:var(--white);border-top:1px solid var(--border);padding:40px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px;}
+.footer-col h3{font-size:13px;color:var(--graphite);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:13px;color:var(--gray-text);}
+.footer-col a:hover{color:var(--blue-deep);}
+.footer-col li.footer-social{display:flex;gap:12px;margin-top:14px;}
+.footer-col .footer-social a{display:inline-flex;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease;}
+.footer-col .footer-social a:hover,.footer-col .footer-social a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--gold);}
+@media (prefers-reduced-motion:reduce){.footer-col .footer-social a{transition:none;}.footer-col .footer-social a:hover{transform:none;}}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray-text);}
+
+@media (max-width:820px){
+  nav.main-nav{display:none;}
+  .page-intro h1{font-size:26px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0;}
+.burger span{display:block;width:100%;height:2.5px;background:var(--blue-deep);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:2px;background:var(--white);border-top:1px solid var(--border);padding:8px 24px 20px;}
+.mobile-nav a{padding:13px 0;font-size:15px;font-weight:500;color:var(--graphite);border-bottom:1px solid var(--border);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav.open{display:flex;}
+body.nav-open{overflow:hidden;}
+.logo svg{flex-shrink:0;}
+@media (max-width:1100px){
+  nav.main-nav{display:none;}
+  .header-cta{display:none;}
+  .burger{display:flex;}
+}
+
+.article-body{max-width:760px;}
+.article-body h2{font-size:22px;margin:32px 0 14px;}
+.article-body h3{font-size:17px;margin:22px 0 8px;color:var(--blue-deep);}
+.article-body p{font-size:15px;color:var(--graphite);margin-bottom:14px;}
+.article-body p.lead-note{font-size:13px;color:var(--gray-text);font-style:italic;margin-bottom:24px;}
+.article-body ul, .article-body ol{margin:0 0 16px 20px;font-size:15px;color:var(--graphite);}
+.article-body li{margin-bottom:8px;}
+.article-body strong{color:var(--blue-deep);}
+.article-body a.inline-link{color:var(--blue-sky);text-decoration:underline;}
+.article-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray-text);margin-bottom:8px;}
+.article-meta span{background:var(--blue-pale);color:#0C447C;padding:3px 10px;border-radius:12px;font-weight:600;}
+.warn-box{background:#FFF4E5;border:1px solid #F0C888;border-left:4px solid var(--gold);border-radius:8px;
+  padding:16px 20px;margin:8px 0 20px;}
+.warn-box strong{display:block;color:#9E620F;margin-bottom:6px;font-size:14px;}
+.warn-box p{font-size:14px;color:var(--graphite);margin-bottom:0;}
+.chain-box{background:var(--blue-pale);border:1px solid #C7DEF3;border-radius:8px;padding:16px 20px;margin:8px 0 20px;font-size:14px;}
+.article-body table{width:100%;border-collapse:collapse;font-size:14px;margin:0;}
+.article-body th, .article-body td{border:1px solid var(--border);padding:10px 12px;text-align:left;}
+.article-body th{background:var(--blue-pale);color:var(--blue-deep);font-weight:600;}
+.article-body table + p{margin-top:-6px;}
+.table-wrap{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch;}
+.table-wrap table{min-width:520px;}
+.article-body blockquote{border-left:4px solid var(--blue-sky);background:var(--blue-pale);border-radius:0 8px 8px 0;padding:12px 18px;margin:8px 0 18px;font-size:15px;color:var(--graphite);font-style:italic;}
+</style>
+<link rel="stylesheet" href="/assets/css/header-fx.css?v=7f39336e">
+<link rel="stylesheet" href="/assets/css/article.css?v=75d90ccb">
+<link rel="stylesheet" href="/assets/modern.css?v=57aa7092">
+<script defer src="/assets/modern.js?v=ef685544"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<!--pb:header-->
+<header class="site-header">
+  <div class="container header-row pb-hdr">
+    <a href="/" class="logo" aria-label="Probarium, на главную">
+      <svg width="44" height="44" viewBox="0 0 60 60" role="img" aria-hidden="true">
+        <path d="M15,18 C15,26 27,26 27,34 C27,42 15,42 15,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M27,18 C27,26 15,26 15,34 C15,42 27,42 27,50" fill="none" stroke="#0F2A4D" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="21" cy="26" r="3.4" fill="#B3701A"/><circle cx="21" cy="34" r="3.4" fill="#B3701A"/><circle cx="21" cy="42" r="3.4" fill="#B3701A"/>
+      </svg>
+      Probarium
+    </a>
+    <div class="pb-hdr-contacts">
+      <a class="pb-hdr-tel" href="tel:+79853169104" data-ym-goal="phone_click" aria-label="Позвонить: +7 985 316-91-04"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="pb-hdr-text">+7 985 316-91-04</span></a>
+      <a class="pb-hdr-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span class="pb-hdr-text">info@probarium.ru</span></a>
+      <a class="pb-hdr-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX"></a>
+    </div>
+    <a href="#final-cta" class="btn btn-primary header-cta">Оставить заявку</a>
+    <button type="button" class="pb-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pbMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="pb-menu-backdrop" hidden></div>
+<div class="pb-menu" id="pbMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <div class="pb-menu-top">
+    <button type="button" class="pb-menu-close" aria-label="Закрыть меню"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="pb-menu-body">
+    <nav class="pb-menu-nav" aria-label="Основная навигация">
+      <ul>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccServices">Услуги <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccServices" hidden>
+            <li><a class="pb-sub-link" href="/klinicheskie-ispytaniya-medizdeliy/">Клинические испытания МИ<small>Анализ данных, с участием человека, ИВД</small></a></li>
+            <li><a class="pb-sub-link" href="/doklinicheskie-issledovaniya/">Доклиника и токсикология<small>Биосовместимость, GLP</small></a></li>
+            <li><a class="pb-sub-link" href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания<small>Включая электробезопасность, ЭМС, ПО</small></a></li>
+            <li><a class="pb-sub-link" href="/registraciya-medizdeliy/">Регистрация МИ<small>РФ и ЕАЭС</small></a></li>
+            <li><a class="pb-sub-link" href="/razrabotka-dokumentatsii/">Разработка документации<small>Протоколы, отчёты, досье</small></a></li>
+            <li><a class="pb-sub-link" href="/uslugi/">Все услуги</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/dorozhnaya-karta/">Как мы работаем</a></li>
+        <li><a class="pb-menu-link" href="/kejsy/">Кейсы</a></li>
+        <li class="pb-acc">
+          <button type="button" class="pb-menu-link pb-acc-btn" aria-expanded="false" aria-controls="pbAccKnowledge">База знаний <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="pb-acc-list" id="pbAccKnowledge" hidden>
+            <li><a class="pb-sub-link" href="/npa/">НПА и стандарты</a></li>
+            <li><a class="pb-sub-link" href="/biblioteka/">Библиотека</a></li>
+            <li><a class="pb-sub-link" href="/blog/">Блог</a></li>
+            <li><a class="pb-sub-link" href="/glossariy/">Глоссарий</a></li>
+            <li><a class="pb-sub-link" href="/faq/">Вопросы и ответы</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-menu-link" href="/o-kompanii/">О компании</a></li>
+        <li><a class="pb-menu-link" href="/kontakty/">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="pb-menu-foot">
+      <div class="pb-menu-contacts">
+        <a class="pb-menu-tel" href="tel:+79853169104" data-ym-goal="phone_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 985 316-91-04</span></a>
+        <a class="pb-menu-mail" href="mailto:info@probarium.ru" data-ym-goal="email_click"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 9.75V17h16z"/></svg><span>info@probarium.ru</span></a>
+      </div>
+      <div class="pb-menu-msg">
+        <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram" class="pb-msg"><svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" class="pb-msg"><img src="/assets/img/max-icon.png" width="24" height="24" alt="MAX" loading="lazy"></a>
+      </div>
+      <a href="#final-cta" class="btn btn-primary pb-menu-cta">Оставить заявку</a>
+    </div>
+  </div>
+</div>
+<!--/pb:header-->
+<main id="main">
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> / <a href="/blog/">Блог</a> / <span aria-current="page">Клинические испытания в регистрации медизделия: этапы</span></nav>
+  <div class="container page-intro">
+    <div class="article-meta"><span>Клинические испытания медизделий</span><span>12 мин чтения</span><span>28 декабря 2026</span></div>
+    <p style="font-size:13px;color:var(--gray-text);margin-bottom:16px;">Редакция Probarium</p>
+    <h1>Клинические испытания в маршруте регистрации медицинского изделия: схема от назначения до РУ</h1>
+    <p class="lead">Клинические испытания (КИ) в регистрации медицинского изделия — не одна изолированная работа перед подачей досье. Клинические требования влияют на назначение, конструкцию, техническую документацию, подбор медицинской организации и итоговую экспертизу. Например, если производитель планирует заявить самостоятельное применение дома, а данные получены только у специалистов в стационаре, вопрос о применимости доказательств возникает уже при подготовке проекта. Ниже — карта решений для производителя, который хочет понимать, какие материалы подготовить, на каком этапе необходима клиника и как связать результат испытаний с регистрационным удостоверением (РУ). Нормативные источники сверены 28 декабря 2026 года.</p>
+  </div>
+  <section><div class="container article-body">
+
+<details class="toc" open><summary>Содержание</summary><ol><li><a href="#part-1">Суть в четырёх предложениях</a></li><li><a href="#part-2">Схема клинического этапа регистрации медицинского изделия</a></li><li><a href="#part-3">Когда клинические испытания нужны в национальном маршруте РФ</a></li><li><a href="#part-4">До или после подачи: три практические развилки ПП РФ № 1684</a></li><li><a href="#part-5">Как устроен клинический маршрут по правилам ЕАЭС</a></li><li><a href="#part-6">Какие документы подготовить до начала клинических работ</a></li><li><a href="#part-7">Как связать клинический отчёт с досье и инструкцией</a></li><li><a href="#part-8">Типичные ошибки на клиническом этапе регистрации</a></li><li><a href="#part-9">Чек-лист: готов ли клинический этап к регистрации</a></li></ol></details>
+<h2 id="part-1">Суть в четырёх предложениях</h2>
+<p>Клиническую стратегию для регистрации медицинского изделия определяют до начала дорогостоящих испытаний, исходя из назначения, рисков и имеющихся доказательств. В национальной процедуре действующий приказ Минздрава № 421н различает анализ и оценку клинических данных и испытания с участием человека, а для ИВД предусматривает отдельный порядок. Если по ПП РФ № 1684 требуется разрешение регистрирующего органа на клинические испытания с участием человека, клиническая работа располагается между этапами экспертизы, а в иных применимых процедурах результаты обычно формируются до подачи комплекта на регистрацию. В ЕАЭС действуют собственные правила регистрации и клинических исследований, поэтому наличие клинического отчёта само по себе не гарантирует ни полноту доказательств, ни выдачу РУ.</p>
+<h2 id="part-2">Схема клинического этапа регистрации медицинского изделия</h2>
+<p>Начните не с заказа исследования, а с вопроса, какое изделие заявитель намерен регистрировать и какие утверждения в его инструкции предстоит подтвердить. Ответ формирует маршрут, а результаты предыдущих работ становятся входными данными для следующего этапа. Ниже — проектная схема, а не обязательный универсальный регуляторный график.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Этап</th><th scope="col">Что проверяет команда</th><th scope="col">Результат</th></tr></thead><tbody><tr><td>1. Назначение и конфигурация</td><td>Модели, пользователи, показания, среда применения, версия ПО и принадлежности</td><td>Согласованный предмет регистрации</td></tr><tr><td>2. Регуляторный маршрут</td><td>Требования РФ или ЕАЭС, форма клинических доказательств и необходимость разрешений</td><td>План работ с обоснованием развилок</td></tr><tr><td>3. Доказательства до клиники</td><td>Технические результаты, риски, токсикология по применимости, клинические данные и их ограничения</td><td>Перечень закрытых вопросов и пробелов</td></tr><tr><td>4. Клинические работы</td><td>Анализ данных или предусмотренные испытания, программа, медицинская организация, необходимые решения</td><td>Согласованные клинические выводы и документы</td></tr><tr><td>5. Сборка досье</td><td>Тождество изделия, выводов, назначения и инструкции, реквизиты документов</td><td>Комплект для соответствующего этапа регистрации</td></tr><tr><td>6. Регуляторная экспертиза</td><td>Достаточность и полнота доказательств по применимым правилам</td><td>Решение о регистрации либо иной предусмотренный процедурой исход</td></tr></tbody></table></div>
+<p>В проектном календаре оставьте время на уточнение назначения, получение результатов испытаний, согласования, исправление выявленных несоответствий и сборку досье. Указанная схема не означает, что все испытания выполняются последовательно: проект программы и подбор центра часто возможны параллельно с подготовкой документации, но начало процедур зависит от готовности и предусмотренных правил.</p>
+<h2 id="part-3">Когда клинические испытания нужны в национальном маршруте РФ</h2>
+<h3>Развилка по форме клинических доказательств</h3>
+<p>Клинические данные — сведения о применении изделия, которые позволяют оценивать его безопасность и эффективность. Клинические испытания — предусмотренная законом форма оценки соответствия, которая не всегда означает новый набор пациентов. Пункт 30 Порядка, утверждённого приказом Минздрава России от 13.05.2026 № 421н, для не-IVD изделий предусматривает исследования, в том числе на основе анализа и оценки данных, и (или) испытания с участием человека.</p>
+<p>Пункт 31 этого Порядка перечисляет основания именно для испытаний с участием человека. Среди них новый вид медицинского изделия, новые сложные методы и технологии, конструктивные изменения, влияющие на функциональное назначение или принцип действия, расширение показаний либо изменение цели применения, недостаточность данных для подтверждения эффективности и безопасности, а также установленные случаи использования контактирующих материалов. В иных случаях пункт предусматривает анализ и оценку клинических данных. Проверять следует полный текст основания и фактические параметры изделия, а не только название или класс риска.</p>
+<p>Разбирая проект, не используйте разговорную формулировку «клиника не нужна», когда речь идёт о возможности анализа уже имеющихся клинических данных. Форма подтверждения меняется, но необходимость доказать заявленное назначение остаётся.</p>
+<p>Приказ № 421н вступил в силу 1 сентября 2026 года. Для испытаний, заявления на проведение которых были представлены в испытательную лабораторию (центр) или медицинскую организацию до этой даты, его пункт 3 предусматривает переход по прежнему порядку. При анализе уже начатых проектов проверяйте фактическую дату заявления исполнителю, а не дату обращения в регистрирующий орган.</p>
+<h2 id="part-4">До или после подачи: три практические развилки ПП РФ № 1684</h2>
+<h3>Если нужно разрешение на испытания с участием человека</h3>
+<p>Раздел II (пункты 63–86) ПП РФ от 30.11.2024 № 1684 описывает маршрут, когда подтверждение эффективности требует испытаний с участием человека и получения разрешения регистрирующего органа. Пункт 73 устанавливает два этапа экспертизы: на первом рассматривают заявление и документы для решения о возможности клинических испытаний, на втором оценивают полноту и результаты испытаний и исследований. Между ними заявитель обеспечивает проведение клинических испытаний после получения предусмотренных решений, в соответствии с применимыми правилами и условиями. Нельзя начинать исследовательские процедуры только потому, что клиника согласовала проект договора.</p>
+<h3>Если клинические результаты уже формируются до регистрации</h3>
+<p>Для изделий, подтверждение эффективности которых не требует испытаний с участием человека или получения разрешения регистрирующего органа на такие испытания, применяется раздел III (пункты 87–100) при отсутствии иной специальной процедуры. Пункты 93 и 95 показывают, что экспертиза заявления и оценка полноты результатов в таком маршруте устроены иначе, чем двухэтапная процедура. Это не освобождает заявителя от предоставления применимых клинических доказательств и иных документов. В пункте 31 Правил отдельно предусмотрены исключения из получения разрешения для отечественных изделий, регистрируемых по пунктам 101–109, ИВД, программного обеспечения и соответствующих специальных процедур. Для отечественных изделий с участием человека отдельно проверяется необходимость предусмотренного заключения совета по этике.</p>
+<h3>Если изделие относится к специальному виду</h3>
+<p>Для изделий диагностики in vitro следует смотреть раздел VI приказа № 421н, а не автоматически переносить на них логику пунктов 30–31. Пункт 42 устанавливает клинико-лабораторные испытания в лабораторных условиях с использованием образцов биоматериала в рамках предусмотренных условий. Для программного обеспечения, являющегося медизделием, пункт 38 предусматривает работу с медицинскими данными, верифицированными медицинской организацией, или данными, получаемыми при исследовании с участием человека, по применимости. Для ПО с ИИ пункты 39 «г» и «д» выделяют оценку клинической связи, валидации и результатов безопасного и эффективного применения.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ситуация</th><th scope="col">Что поставить в календарь</th><th scope="col">Что не следует предполагать</th></tr></thead><tbody><tr><td>Раздел II ПП № 1684</td><td>Первый этап экспертизы, предусмотренные решения, КИ, второй этап</td><td>Разрешение уже есть при подаче или выдаётся самой клиникой</td></tr><tr><td>Раздел III</td><td>Сбор применимых результатов до подачи, одновременная экспертиза полноты материалов</td><td>Отсутствие разрешения означает отсутствие клинических доказательств</td></tr><tr><td>Отечественное изделие, ИВД, ПО, специальный маршрут</td><td>Проверка применимого раздела и особых процедур по конкретному изделию</td><td>Одинаковый комплект и последовательность для всех видов изделий</td></tr></tbody></table></div>
+<p>Оба условия для выбора двухэтапной процедуры важны: необходимость работы с участием человека и необходимость разрешения регистрирующего органа. Название медицинского изделия, класс риска и страна производства используются как исходные сведения, но их нельзя превращать в автоматическое правило без проверки.</p>
+<h2 id="part-5">Как устроен клинический маршрут по правилам ЕАЭС</h2>
+<p>Для регистрации по союзным правилам применяют Решение Совета ЕЭК от 12.02.2016 № 46 о регистрации и экспертизе, а требования к клиническим и клинико-лабораторным испытаниям содержатся в Решении Совета ЕЭК № 29 с учётом изменений, в частности Решения Совета ЕЭК от 26.01.2024 № 7. Пункт 3 Правил по Решению № 29 в изменённой редакции предусматривает определение общих требований, которые необходимо подтвердить клиническими данными, поиск относящихся к назначению сведений, оценку их пригодности, проведение исследования по аспектам, для которых доказательств недостаточно, и обоснованный итоговый отчёт для не-IVD изделий.</p>
+<p>Изучайте также специальные основания для собственного исследования, применимость данных по другим изделиям, требования к программному обеспечению и ИВД в соответствующих разделах документа. Отчёт для национальной регистрации может быть полезен как исходный материал, но его наличие не означает, что клиническая часть досье автоматически пригодна для ЕАЭС. Сначала составьте карту требований союзной процедуры и оцените, какие источники действительно относятся к заявляемому назначению и отвечают её условиям. Для уже начатых исследований проверьте переходные положения применимой редакции.</p>
+<h2 id="part-6">Какие документы подготовить до начала клинических работ</h2>
+<p>Первый комплект для обсуждения с клинической командой формируйте как рабочие версии документов — без персональных данных пациентов и коммерческой информации, которая пока не нужна для выбора маршрута. Описывайте изделие так, чтобы специалист мог понять, кто им пользуется, в каких условиях и что именно должно быть доказано.</p>
+<ul><li>Проект назначения и показаний, противопоказаний и ограничений применения.</li><li>Перечень моделей и принадлежностей, версия конструкции и ПО, описание вариантов комплектации.</li><li>Проект эксплуатационной и технической документации, результаты технических и токсикологических работ по применимости.</li><li>Актуальный анализ рисков и сведения о клинической безопасности, включая известные неблагоприятные результаты.</li><li>Перечень имеющихся публикаций, клинических отчётов и сведений о сопоставимых изделиях с ограничениями применимости.</li><li>Черновой план исследования, если оно требуется, с вопросами к предполагаемой площадке и перечнем зависимостей.</li></ul>
+<p>Это не закрытый нормативный список. Состав документов, требуемых для обращения в медицинскую организацию и в регистрирующий орган, определяется конкретной процедурой: для национальных испытаний смотрите, в частности, пункты 32 и 43 приказа № 421н, а для регистрации — применимые разделы ПП № 1684.</p>
+<h2 id="part-7">Как связать клинический отчёт с досье и инструкцией</h2>
+<h3>Условный пример: диагностический прибор для двух условий применения</h3>
+<p>Представим прибор, который планируют применять в медицинской организации и самостоятельно дома. Технический протокол подтверждает точность при заданных условиях, а имеющиеся клинические данные относятся к работе обученного специалиста. Для домашнего применения нужно отдельно понять, какие утверждения подтверждены, сохраняет ли пользователь точность и безопасность, как риск ошибки учтён в инструкции и есть ли для этого достаточные данные. Это иллюстрация метода анализа, а не реальный проект и не вывод о том, какая форма испытаний обязательна.</p>
+<p>Создайте рабочую матрицу доказательств: по каждому заявлению из инструкции укажите исследованный образец, конкретный документ и раздел, ограничения и дальнейшее решение. Если в ходе подготовки изменяется конфигурация, не заменяйте автоматически название старого образца новым в отчёте. Оцените влияние изменения на результаты и необходимость дополнительного подтверждения по применимым требованиям.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Утверждение или риск</th><th scope="col">Какое подтверждение есть</th><th scope="col">Следующий шаг</th></tr></thead><tbody><tr><td>Измерение заявленного параметра в кабинете</td><td>Технический протокол и данные для специалиста</td><td>Сопоставить исследованные условия с инструкцией</td></tr><tr><td>Самостоятельное измерение дома</td><td>Имеются только данные специалиста</td><td>Оценить пробел в доказательствах и определить необходимые дополнительные данные</td></tr><tr><td>Ошибка при неправильной установке датчика</td><td>Анализ рисков с мерами контроля</td><td>Проверить, что применимые меры и предупреждения поддержаны доказательствами</td></tr><tr><td>Новый вариант комплектации</td><td>В отчёте указан предыдущий вариант</td><td>Оценить сопоставимость и влияние изменений до подачи</td></tr></tbody></table></div>
+<p>В национальной процедуре пункты 40–41 приказа № 421н связывают результаты КИ с соответствием изделия, технической и эксплуатационной документации, назначению и показаниям, подтверждением качества, безопасности и эффективности. Поэтому итоговый документ нельзя проверять отдельно от регистрируемой версии инструкции. Подпункты «з» и «и» пункта 39 предусматривают акт оценки результатов и внесение сведений в АИС регистрирующего органа для соответствующих клинических испытаний. Проверьте, кто ответственен за предусмотренную передачу результатов и как идентификаторы акта сопоставлены с досье. Не считайте внутреннюю записку о завершении исследования или оплаченный договор доказательством выполнения этих требований.</p>
+<h2 id="part-8">Типичные ошибки на клиническом этапе регистрации</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ошибка</th><th scope="col">Риск для регистрации</th><th scope="col">Как предупредить</th></tr></thead><tbody><tr><td>Заказать исследование до определения назначения</td><td>Изученная популяция или условия не подтверждают будущую инструкцию</td><td>Зафиксировать назначение и параметры применимости до согласования программы</td></tr><tr><td>Считать положительный протокол испытаний эквивалентом РУ</td><td>Экспертиза может выявить несоответствия в других документах</td><td>Проверить клинику вместе с технической документацией и остальным досье</td></tr><tr><td>Перенести вывод отчёта на новую модель без оценки</td><td>Исследованный образец не тождествен заявляемому</td><td>Составить реестр изменений и оценить их влияние</td></tr><tr><td>Применить требования национального маршрута к ЕАЭС без сверки</td><td>Клинический комплект не соответствует союзным условиям</td><td>Привязать каждое доказательство к актуальной процедуре</td></tr><tr><td>Считать срок регистрации календарём клинического проекта</td><td>Упущено время на согласования, проведение исследования и сборку материалов</td><td>Отдельно учитывать этапы и зависимость между ними</td></tr></tbody></table></div>
+<p>До подачи назначьте ответственных за клинические материалы, техническую документацию и сводный комплект. На контрольном совещании попросите их пройти от заявления в инструкции к конкретному подтверждающему документу и обратно — от указанного в отчёте ограничения к итоговой инструкции. Пустые или спорные строки матрицы должны обозначать работу, которую предстоит выполнить, а не скрываться общими формулировками.</p>
+<h2 id="part-9">Чек-лист: готов ли клинический этап к регистрации</h2>
+<ul><li>Подтверждены выбранная юрисдикция и применимый порядок, включая переходные правила.</li><li>Определены тип изделия, модели, версия, назначение и предполагаемые пользователи.</li><li>Обоснована соответствующая форма клинических доказательств, а необходимые согласования, разрешения и этическая оценка учтены в календаре.</li><li>Имеющиеся данные сопоставлены с заявляемым назначением, ограничения зафиксированы.</li><li>Документы площадки, программа и фактическая конфигурация изделия согласованы по применимости.</li><li>Результаты испытаний, акты, отчёты, записи и версия инструкции сверены между собой.</li><li>Проверены предусмотренные действия по передаче сведений в регистрирующий орган.</li><li>Нерешённые вопросы, ответственные и график доработок зафиксированы до следующего этапа.</li></ul>
+<p>Для предварительного обсуждения не требуется обещать определённую дату получения РУ. Полезнее согласовать, какие вопросы клинической стратегии ещё открыты, какие работы возможны параллельно и где находятся зависимости, способные повлиять на проект. Для конкретного изделия решение устанавливается по применимым нормативным требованиям и материалам проекта.</p>
+<p>Для подготовки переговоров с исполнителем посмотрите <a class="inline-link" href="/klinicheskie-ispytaniya-medizdeliy/#docs-h2">исходный комплект для организации клинических испытаний</a>.</p>
+<p>Если нужно исследование на площадке, уточните <a class="inline-link" href="/klinicheskie-bazy/#prepare-h2">что необходимо для подбора клинической базы</a>.</p>
+<p>Если документы уже собраны, но неясно, как увязать их с маршрутом регистрации, ознакомьтесь с тем, <a class="inline-link" href="/registraciya-medizdeliy/#audit-result-h2">какие результаты даёт аудит регистрационного досье</a>.</p>
+<h2 id="faq">Частые вопросы</h2>
+<details class="faq-item"><summary>Клинические испытания проводят до подачи заявления на регистрационное удостоверение или после?</summary><p>Зависит от применимого раздела ПП № 1684. Если процедура требует разрешения регистрирующего органа на испытания с участием человека, работа связана с первым и вторым этапами экспертизы. При других процедурах обычно формируют применимые результаты до подачи регистрационного комплекта.</p></details>
+<details class="faq-item"><summary>Можно ли заменить испытания с участием человека анализом клинических данных?</summary><p>Это возможно лишь в случаях, предусмотренных применимыми правилами. Для не-IVD изделий в национальной процедуре основания испытаний с участием человека перечислены в пункте 31 приказа № 421н.</p></details>
+<details class="faq-item"><summary>Клиническое заключение означает, что изделие получит РУ?</summary><p>Нет. Результаты клинической оценки входят в общую доказательную базу, а решение принимает регистрирующий орган по результатам предусмотренной процедуры.</p></details>
+<details class="faq-item"><summary>Можно ли использовать клинический отчёт для регистрации в ЕАЭС после российской регистрации?</summary><p>Сначала оценивают его пригодность по Правилам ЕАЭС: применимость к версии и назначению изделия, достаточность данных и соблюдение условий конкретной процедуры. Российское РУ само по себе не гарантирует пригодности отчёта для союзного досье.</p></details>
+<details class="faq-item"><summary>Что делать, если после клинических испытаний поменялась инструкция или модель?</summary><p>Зафиксируйте отличия от исследованной конфигурации, оцените влияние на безопасность и эффективность и пересмотрите применимость доказательств. Определите необходимость дополнительных работ до подачи досье.</p></details>
+<h2 id="sources">Источники</h2><ul>
+<li><a href="https://roszdravnadzor.gov.ru/documents/86353">ПП РФ от 30.11.2024 № 1684 — Росздравнадзор</a></li>
+<li><a href="https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct/documents/91431">Приказ Минздрава России от 13.05.2026 № 421н — Росздравнадзор</a></li>
+<li><a href="https://docs.eaeunion.org/documents/306/2245/">Правила ЕАЭС, решение Совета ЕЭК № 29</a></li>
+<li><a href="https://docs.eaeunion.org/documents/435/8137/">Решение Совета ЕЭК от 26.01.2024 № 7</a></li>
+<li><a href="https://docs.eaeunion.org/documents/306/2370/">Решение Совета ЕЭК от 12.02.2016 № 46</a></li>
+<li><a href="https://roszdravnadzor.gov.ru/medproducts/registrationEAEU/clinical">Росздравнадзор: порядок клинических и клинико-лабораторных исследований по ЕАЭС</a></li>
+<li><a href="https://roszdravnadzor.gov.ru/spec/news/44716">Росздравнадзор: передача результатов клинических испытаний в АИС</a></li>
+</ul>
+
+</div></section>
+<section aria-labelledby="related-h2" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container"><div class="section-head"><h2 id="related-h2">Смежные разделы</h2></div>
+      <div class="related-grid"><a class="related-card" href="/blog/nuzhny-li-ki/">Нужны ли КИ вашему медизделию: полный разбор 2026</a>
+<a class="related-card" href="/blog/gap-analiz-klinicheskoj-chasti-dosye-eaes/">Гэп-анализ клинической части досье под ЕАЭС: как найти пробелы до подачи</a>
+<a class="related-card" href="/blog/skolko-dlyatsya-ki-medizdeliya-sroki-po-etapam/">Сколько длятся КИ медизделия: реальные сроки по этапам</a></div></div>
+  </section>
+
+<!--enh:next-->
+  <section class="next-steps" aria-labelledby="next-h2">
+    <div class="container">
+      <h2 id="next-h2">Что делать дальше</h2>
+      <div class="next-grid">
+        <div class="next-card"><h3>Клинические испытания медицинских изделий</h3><p>Формы испытаний, этапы и условия работы — на странице услуги.</p><a href="/klinicheskie-ispytaniya-medizdeliy/" class="btn btn-outline" data-goal="service_from_article">Перейти к услуге</a></div>
+        <div class="next-card"><h3>Обсудить проект</h3><p>Расскажите об изделии — менеджер свяжется и предложит маршрут испытаний.</p><a href="#cta-form" class="btn btn-primary" data-goal="article_cta_click" data-prefill="Вопрос из статьи: Клинические испытания в регистрации медизделия: этапы" data-need="Не знаю, нужна консультация">Оставить заявку</a></div>
+        <div class="next-card"><h3>Рассчитать стоимость</h3><p>Ориентировочный расчёт по направлению испытаний — в калькуляторе.</p><a href="/kalkulyator/" class="btn btn-outline" data-goal="calc_from_article">Открыть калькулятор</a></div>
+      </div>
+    </div>
+  </section>
+<!--/enh:next-->
+
+  <section id="final-cta">
+    <div class="container">
+      <div class="final-cta">
+        <div class="copy">
+          <h2>Обсудить проект с Probarium</h2><p>Для обсуждения клинического этапа регистрации подготовьте назначение изделия, предполагаемый маршрут, список моделей, имеющиеся результаты и основные вопросы. Probarium поможет сопоставить клиническую часть с регистрационным планом, определить пробелы в материалах и сформировать перечень дальнейших работ по применимым требованиям. Не отправляйте персональные данные пациентов через форму заявки.</p>
+          <p style="margin-top:14px;"><a href="/kontakty/" class="btn btn-outline" data-goal="article_cta_click">Обсудить проект →</a></p>
+        </div>
+        <form id="cta-form" aria-label="Форма заявки на консультацию" action="https://functions.yandexcloud.net/d4e389n57q1ils09t0f3" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с сайта Probarium (blog/klinicheskiy-etap-registracii)">
+          <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="source_url" value="https://probarium.ru/blog/klinicheskiy-etap-registracii/">
+          <input type="hidden" name="source_article" value="Клинические испытания в регистрации медизделия: этапы">
+          <!--lf:fields-->
+          <label class="lf-label" for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          <label class="lf-label" for="company">Компания (необязательно)</label>
+          <input id="company" name="company" type="text" placeholder="Компания или ИП" autocomplete="organization">
+          <label class="lf-label" for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Телефон" autocomplete="tel" aria-describedby="lf-contact-hint">
+          <label class="lf-label" for="email">Рабочая почта</label>
+          <input id="email" name="email" type="email" placeholder="Рабочая почта" autocomplete="email" aria-describedby="lf-contact-hint">
+          <p class="lf-hint" id="lf-contact-hint">Достаточно одного из двух: телефон или email</p>
+          <label class="lf-label" for="need">Направление</label>
+          <select id="need" name="need">
+            <option>Клинические испытания</option>
+            <option>Доклиника и токсикология</option>
+            <option>Технические испытания</option>
+            <option selected>Не знаю, нужна консультация</option>
+          </select>
+          <p class="lf-hint">Чем точнее данные, тем конкретнее будет первый разговор. Не знаете ответа: выберите «Не знаю», разберёмся вместе.</p>
+          <label class="lf-label" for="product_type">Тип изделия</label>
+          <select id="product_type" name="product_type">
+            <option value="">Что за изделие (необязательно)</option>
+            <option>Медицинское изделие (оборудование, расходные материалы)</option>
+            <option>Программное обеспечение, в том числе с ИИ</option>
+            <option>Диагностика in vitro (ИВД)</option>
+            <option>Имплантируемое изделие</option>
+            <option>Другое</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="lf-label" for="risk_class">Класс потенциального риска</label>
+          <select id="risk_class" name="risk_class">
+            <option value="">Класс потенциального риска (необязательно)</option>
+            <option>1</option>
+            <option>2а</option>
+            <option>2б</option>
+            <option>3</option>
+            <option>Не знаю</option>
+          </select>
+          <label class="lf-label" for="stage">Этап проекта</label>
+          <select id="stage" name="stage">
+            <option value="">На каком вы этапе (необязательно)</option>
+            <option>Идея или концепт</option>
+            <option>Есть образец или прототип</option>
+            <option>Идут технические испытания</option>
+            <option>Готовим досье на регистрацию</option>
+            <option>Получили замечания экспертизы</option>
+            <option>Другое</option>
+          </select>
+          <label class="lf-label" for="message">Ваша задача (необязательно)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Например: нужна ли клиническая оценка, нужны ли испытания с участием человека, что отвечать на замечания экспертизы."></textarea>
+          <!--/lf:fields-->
+          <label class="consent">
+            <input type="checkbox" name="consent_pd" value="yes" required>
+            <span>Даю согласие на обработку персональных данных (имя, компания, email, телефон, текст сообщения) в целях связи со мной по заявке и подготовки коммерческого предложения, в соответствии с <a href="/privacy/" style="text-decoration:underline;">Политикой обработки персональных данных</a></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent_offer" value="yes" required>
+            <span>Принимаю условия <a href="/oferta/" style="text-decoration:underline;">публичной оферты</a></span>
+          </label>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <!--lf:steps--><ol class="lf-steps"><li>Менеджер свяжется с вами в течение 2 рабочих дней.</li><li>Разберём изделие и предложим подходящую форму испытаний.</li><li>После уточнения исходных данных пришлём расчёт сроков и стоимости.</li></ol><!--/lf:steps-->
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Услуги</h3>
+        <ul>
+          <li><a href="/klinicheskie-ispytaniya-medizdeliy/">КИ медизделий</a></li>
+          <li><a href="/doklinicheskie-issledovaniya/">Доклиника и токсикология</a></li>
+          <li><a href="/tehnicheskie-ispytaniya-medizdeliy/">Технические испытания</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Компания</h3>
+        <ul>
+          <li><a href="/o-kompanii/">О компании</a></li>
+          <li><a href="/komanda/">Команда</a></li>
+          <li><a href="/licenzii-sertifikaty/">Партнёры и аккредитованные центры</a></li>
+          <li><a href="/kejsy/">Кейсы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="/npa/">НПА</a></li>
+          <li><a href="/reestry/">Реестры</a></li>
+          <li><a href="/glossariy/">Глоссарий</a></li>
+          <li><a href="/blog/">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <ul>
+          <li><a href="tel:+79853169104">+7 985 316-91-04</a></li>
+          <li><a href="mailto:info@probarium.ru">info@probarium.ru</a></li>
+          <li class="footer-social">
+            <a href="https://t.me/tandelovtat" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="40" height="40" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#29A9EB"/><path fill="#fff" d="M177 66l-23 118c-2 8-6 10-13 6l-38-28-18 17c-2 2-4 4-8 4l3-38 68-62c3-3-1-4-4-2l-84 53-37-11c-8-3-8-8 2-12l144-56c7-2 13 2 8 12z"/></svg></a>
+            <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/assets/img/max-icon.png" width="40" height="40" alt="MAX" style="border-radius:9px;"></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Probarium, клиническое подразделение ГМТ · ООО «Глобальные Медицинские Технологии», ИНН 9710131540, ОГРН 1247700287834</span>
+      <span>
+        <a href="/privacy/">Конфиденциальность</a> ·
+        <a href="/cookie/">Cookie</a> ·
+        <a href="/cookie/" data-cookie-settings>Настройки cookie</a> ·
+        <a href="/terms/">Соглашение</a> ·
+        <a href="/disclaimer/">Отказ от ответственности</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Клинические испытания в маршруте регистрации медицинского изделия: схема от назначения до РУ",
+  "description": "Где клинические испытания в маршруте регистрации медизделия: схема для РФ и ЕАЭС, развилки для разных изделий, документы, контрольные точки и чек-лист.",
+  "inLanguage": "ru",
+  "image": [
+    "https://probarium.ru/assets/og-cover.jpg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Probarium",
+    "url": "https://probarium.ru/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Probarium",
+    "url": "https://probarium.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://probarium.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://probarium.ru/blog/klinicheskiy-etap-registracii/"
+  },
+  "datePublished": "2026-12-28T09:00:00+03:00",
+  "dateModified": "2026-12-28T09:00:00+03:00"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://probarium.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://probarium.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Клинические испытания в маршруте регистрации медицинского изделия: схема от назначения до РУ",
+      "item": "https://probarium.ru/blog/klinicheskiy-etap-registracii/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Клинические испытания проводят до подачи заявления на регистрационное удостоверение или после?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Зависит от применимого раздела ПП № 1684. Если процедура требует разрешения регистрирующего органа на испытания с участием человека, работа связана с первым и вторым этапами экспертизы. При других процедурах обычно формируют применимые результаты до подачи регистрационного комплекта."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли заменить испытания с участием человека анализом клинических данных?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Это возможно лишь в случаях, предусмотренных применимыми правилами. Для не-IVD изделий в национальной процедуре основания испытаний с участием человека перечислены в пункте 31 приказа № 421н."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Клиническое заключение означает, что изделие получит РУ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Результаты клинической оценки входят в общую доказательную базу, а решение принимает регистрирующий орган по результатам предусмотренной процедуры."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли использовать клинический отчёт для регистрации в ЕАЭС после российской регистрации?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Сначала оценивают его пригодность по Правилам ЕАЭС: применимость к версии и назначению изделия, достаточность данных и соблюдение условий конкретной процедуры. Российское РУ само по себе не гарантирует пригодности отчёта для союзного досье."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что делать, если после клинических испытаний поменялась инструкция или модель?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Зафиксируйте отличия от исследованной конфигурации, оцените влияние на безопасность и эффективность и пересмотрите применимость доказательств. Определите необходимость дополнительных работ до подачи досье."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="/assets/js/header-fx.js?v=2d519155" defer></script>
+<script src="/assets/js/article-cta.js?v=026d0dd2" defer></script>
+<script src="/assets/js/leads.js?v=c3fc5e81" defer></script>
+<script src="/assets/js/cookie-banner.js?v=2aa6cad1" defer></script>
+</body>
+</html>
+
+
